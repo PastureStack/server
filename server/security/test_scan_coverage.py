@@ -111,8 +111,6 @@ class CoverageTest(unittest.TestCase):
         pins = {
             'usr/bin/docker-machine': 'MACHINE_DRIVER_BINARY_SHA256',
             'usr/bin/docker-machine-driver-packet': 'PACKET_DRIVER_BINARY_SHA256',
-            'usr/bin/compose-executor.real': 'COMPOSE_EXECUTOR_BINARY_SHA256',
-            'usr/bin/host-provisioner.real': 'HOST_PROVISIONER_BINARY_SHA256',
         }
         self.assertEqual(set(OPENPGP_VEX_BINARY_SHA256), set(pins))
         for target, name in pins.items():
@@ -128,33 +126,44 @@ class CoverageTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(validate_vex_payloads(report, Path(folder)), 0)
 
-    def test_compose_openpgp_review_binds_exact_new_payload_and_positive_controls(self):
-        recipe = (Path(__file__).resolve().parents[1] / 'Dockerfile.web-compose-release').read_text(encoding='utf-8')
-        versions = set(re.findall(r'^ARG COMPOSE_EXECUTOR_VERSION=(0\.14\.[0-9]+)$', recipe, re.M))
-        self.assertEqual(len(versions), 1)
-        version = versions.pop()
-        review = json.loads((Path(__file__).parent / ('reviews/compose-' + version + '-openpgp.json')).read_bytes())
-        scope, artifact = review['scope'], review['artifact']
-        self.assertIn((scope['executable'], scope['module']), OPENPGP_VEX_SCOPE)
-        self.assertEqual(scope['advisory'], 'GO-2026-5932')
-        self.assertEqual(scope['decision'], 'not_affected')
-        self.assertEqual(scope['justification'], 'vulnerable_code_not_present')
-        self.assertFalse(scope['moduleDeclaredFixed'])
-        self.assertFalse(scope['newConsumerOrScopeAllowed'])
-        self.assertEqual(OPENPGP_VEX_BINARY_SHA256[scope['executable']], artifact['binarySha256'])
-        self.assertEqual(artifact['releaseVersion'], version)
-        self.assertEqual(artifact['compiler'], 'go1.27.4')
-        self.assertTrue(artifact['releaseGzipAndOfficialTestedProductBytesIdentical'])
-        graph, symbols = review['sourceGraph'], review['symbolEvidence']
-        self.assertTrue(graph['officialGo127SourceGatePassed'])
-        self.assertFalse(graph['dependencyAndVendorGraphChangedFrom01440'])
-        self.assertEqual(graph['openpgp'], 0)
-        self.assertEqual(symbols['openpgpEmitted'], 0)
-        self.assertEqual(symbols['openpgpFunctionInlineNames'], 0)
-        for prefix in ('bcrypt', 'scrypt'):
-            self.assertGreater(graph[prefix], 0)
-            self.assertGreater(symbols[prefix + 'Emitted'], 0)
-            self.assertGreater(symbols[prefix + 'FunctionInlineNames'], 0)
+    def test_upstream_fixed_consumers_retire_only_exact_legacy_exceptions(self):
+        root = Path(__file__).parent
+        review = json.loads((root / 'reviews/crypto-0.59.0-upstream-fix.json').read_bytes())
+        advisory_bytes = (root / 'reviews/GO-2026-5932.json').read_bytes()
+        self.assertEqual(hashlib.sha256(advisory_bytes).hexdigest(), review['officialEvidenceSha256'])
+        advisory = json.loads(advisory_bytes)
+        self.assertEqual(advisory['id'], review['advisory'])
+        parent = next(item for item in advisory['affected'] if item['package']['name'] == 'golang.org/x/crypto')
+        self.assertEqual([event['fixed'] for entry in parent['ranges'] for event in entry['events'] if 'fixed' in event],
+                         [review['parentModuleFixedFrom']])
+        self.assertEqual(review['parentModuleFixedFrom'], '0.58.1-0.20261009181718-2f1f834330b2')
+        self.assertEqual(review['newVexExceptionsAdded'], 0)
+        self.assertTrue(review['splitOpenpgpModuleStillUnsafe'])
+        recipe = (root.parent / 'Dockerfile.web-compose-release').read_text(encoding='utf-8')
+        self.assertEqual(set(review['subjects']), {'usr/bin/compose-executor.real', 'usr/bin/host-provisioner.real'})
+        for target, subject in review['subjects'].items():
+            self.assertNotIn(target, OPENPGP_VEX_BINARY_SHA256)
+            self.assertFalse(any(path == target for path, _ in OPENPGP_VEX_SCOPE))
+            for suffix, field in [('VERSION', 'release'), ('COMMIT', 'source'),
+                                  ('BINARY_SHA256', 'binarySha256'), ('ARCHIVE_SHA256', 'archiveSha256')]:
+                values = set(re.findall(r'^ARG ' + subject['prefix'] + '_' + suffix + r'=(.+)$', recipe, re.M))
+                self.assertEqual(values, {subject[field]})
+            self.assertEqual(subject['module'], 'pkg:golang/golang.org/x/crypto@v0.59.0')
+            self.assertTrue(subject['splitOpenpgpModuleAbsent'])
+            self.assertEqual(subject['rawProductFindings'], 0)
+            for evidence in ('sbom', 'rawScan'):
+                self.assertTrue(subject[evidence]['url'].startswith('https://github.com/PastureStack/'))
+                self.assertRegex(subject[evidence]['sha256'], r'^[0-9a-f]{64}$')
+            # A regressed old module, or a newly reported issue in the updated
+            # executable, must block instead of inheriting the former exception.
+            for module in ('v0.56.0', 'v0.59.0'):
+                report = self.fixture(ROOT_BINARIES)
+                report['Results'].append({'Target': target, 'Type': 'gobinary',
+                    'Packages': [{'Name': 'golang.org/x/crypto', 'Version': module}],
+                    'Vulnerabilities': [{'VulnerabilityID': 'GO-2026-5932',
+                        'PkgIdentifier': {'PURL': 'pkg:golang/golang.org/x/crypto@' + module}}]})
+                with self.assertRaises(ValueError):
+                    validate_coverage(report, ROOT_BINARIES)
 
 
 if __name__ == '__main__':

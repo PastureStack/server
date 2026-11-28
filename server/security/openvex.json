@@ -353,15 +353,12 @@
       },
       "products": [
         {
-          "@id": "pkg:golang/golang.org/x/crypto@v0.56.0"
-        },
-        {
           "@id": "pkg:golang/golang.org/x/crypto@v0.58.0"
         }
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "GO-2026-5932 applies to the unmaintained golang.org/x/crypto/openpgp packages. The exact Linux Go 1.27.4 executables from machine-driver-bundle 0.16.8, host-provisioner 0.39.12, and compose-executor 0.14.46 have no OpenPGP entries in their complete function and inline-name tables. Both Machine bundle executables have linked and inline-only x/crypto/chacha20 positive controls. The release gate binds each path and module version to its reviewed binary SHA-256. The Compose record also verifies its vendor dependency graph and bcrypt/scrypt positive controls."
+      "impact_statement": "GO-2026-5932 applies to the unmaintained OpenPGP packages. Only the two unchanged, exact machine-driver bundle executables remain qualified by source and full function/inline-name evidence, including chacha20 positive controls and binary SHA256 binding. Compose 0.14.47 and Host Provisioner 0.39.13 use the upstream-fixed parent module v0.59.0 and are removed from this exception; the separately split OpenPGP module remains unsafe and is not allowed."
     },
     {
       "vulnerability": {
