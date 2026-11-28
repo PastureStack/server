@@ -49,6 +49,11 @@ class EngineDefaults(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'EngineAppConfigIdentityMismatch'):
                 owner.verify(source, VERSION, RANGE, 'v29.10.1')
 
+    def test_invalid_and_unbounded_version_is_rejected(self):
+        for version in ['0.183', '0.183.x', '0.' + '0' * 10000 + '.1', '０.183.396']:
+            with self.subTest(version=version[:30]), self.assertRaisesRegex(ValueError, 'EngineVersionRequired'):
+                owner.verify(archive(), version, RANGE, 'v29.10.1')
+
     def test_consumer_validates_actual_archive_before_assembly(self):
         docker = (ROOT / 'server/Dockerfile.web-compose-release').read_text()
         call = 'python3 /usr/local/bin/verify-engine-docker-defaults'
@@ -56,7 +61,7 @@ class EngineDefaults(unittest.TestCase):
         self.assertLess(docker.index('echo "${ORCHESTRATION_ENGINE_ARTIFACT_SHA256}  ${engine_archive}" | sha256sum -c -;'), docker.index(call))
         self.assertLess(docker.index(call), docker.index('FROM ${BASE_IMAGE}'))
         self.assertIn('--supported "${SUPPORTED_DOCKER_RANGE}" --newest "${NEWEST_DOCKER_VERSION}"', docker)
-        for line in ('ARG SUPPORTED_DOCKER_RANGE=' + RANGE, 'ARG NEWEST_DOCKER_VERSION=v29.10.1'):
+        for line in ('ARG SUPPORTED_DOCKER_RANGE="' + RANGE + '"', 'ARG NEWEST_DOCKER_VERSION=v29.10.1'):
             self.assertEqual(docker.splitlines().count(line), 1)
 
 

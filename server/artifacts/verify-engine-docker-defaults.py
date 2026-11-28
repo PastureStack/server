@@ -6,12 +6,12 @@ The caller must verify the outer release archive SHA256 first.
 import argparse
 import io
 import json
-import re
 from zipfile import ZipFile
 
 
 def verify(archive, version, supported, newest):
-    if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version):
+    parts = version.split('.') if isinstance(version, str) and len(version) <= 64 else []
+    if len(parts) != 3 or any(not part or not part.isascii() or not part.isdecimal() for part in parts):
         raise ValueError('EngineVersionRequired')
     member = 'WEB-INF/lib/cattle-app-config-' + version + '.jar'
     with ZipFile(archive) as outer:
