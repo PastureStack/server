@@ -21,7 +21,7 @@ COMPATIBILITY = 'COMPATIBILITY.md'
 COMPOSE = 'server/artifacts/compose/docker-compose.yml'
 IMAGE_REFERENCES = 'scripts/check-server-runtime-image-references.sh'
 FILES = {name: (REPO / name).read_text(encoding='utf-8') for name in (DOCKER, BUILD, ENGINE_ARCHIVE, VEX, VENDOR, COMPATIBILITY, COMPOSE, IMAGE_REFERENCES)}
-LB_IMAGE = 'ghcr.io/pasturestack/load-balancer-service:v0.9.35'
+LB_IMAGE = 'ghcr.io/pasturestack/load-balancer-service:v0.9.36'
 LB_DEFAULT_MARKERS = [
     'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE=' + LB_IMAGE,
     'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:' + LB_IMAGE,
@@ -42,11 +42,11 @@ WEB_SHA = '43fbf48ac556d9f798aed6d8f132c4f1fd5f906c561efd7d4dbd4a4ac2576eec'
 WEB_SOURCE = 'e59bfb76e90a0da24508ec447637d6cf87f8abf8'
 WEB_SBOM_SHA = 'c15801e3fc224a1e574f0661f9c0bd3baa6a0821259b013102b6eacc4d6eec2e'
 WEB_LOCK_SHA = '4226ad96deb75bb9efa831a7a5a58a22302cdf6da8e3142c3d32abdb2c3517a0'
-CATALOG_COMMIT = '8c1c28318580d5ec18c14a13b224ce0e02e40bf8'
-ENGINE_SHA = '0c446a67b9a11fb9018045be0b114b328365e4c3da314d1db6e4e4421d07fcfa'
-ENGINE_SOURCE = '9611a0abde9b8e13a21182b544b98cdac92b7c6a'
+CATALOG_COMMIT = 'fbca653267d2026a4a5b1a4311adb2670185495a'
+ENGINE_SHA = 'd354acd16b575580cb0fa89384e69f1c03519aabfa905e9b0bc897e395b0769c'
+ENGINE_SOURCE = '1f2012c0af91c7533d08da9d9ec8b2cba26f3d7d'
 OLD_COORDINATES = {
-    'v1.6.609': 'v1.6.521',
+    'v1.6.610': 'v1.6.521',
     '1.6.246': '1.6.181',
     WEB_SHA: '9199681f2c4311f3fbe8727fcf0f6fa136c9bafe9fbe9d13878c55df442a7a03',
     WEB_SOURCE: '7f2bdad0c90a3241693c2ddd4475202ababba550',
@@ -64,13 +64,13 @@ CATALOG_FIELDS = (
     ('LICENSE_SHA256', 'license_sha256', '0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594'),
 )
 LEGACY_ENGINE_COORDINATES = {
-    '0.183.395': '0.183.337',
+    '0.183.396': '0.183.337',
     ENGINE_SHA: '7e45189f2b57097efc7929c04ddf7767aebbe027d1b9f90023aa6711522c5c80',
     ENGINE_SOURCE: 'ba041fe312dfe97fc1e5144af576ddcf1b573d8e',
 }
 EXPECTED = {
     COMPATIBILITY_CODE: (COMPATIBILITY, PUBLISHED_508),
-    'SERVER_INCREMENTAL_RELEASE_DEFAULT_MISSING': (DOCKER, 'ARG SERVER_RELEASE_TAG=v1.6.609'),
+    'SERVER_INCREMENTAL_RELEASE_DEFAULT_MISSING': (DOCKER, 'ARG SERVER_RELEASE_TAG=v1.6.610'),
     'SERVER_INCREMENTAL_RELEASE_VERSION_MISSING': (DOCKER, 'org.opencontainers.image.version="${SERVER_RELEASE_TAG}"'),
     'SERVER_INCREMENTAL_RELEASE_RUNTIME_VERSION_MISSING': (DOCKER, 'ENV CATTLE_RANCHER_SERVER_VERSION=${SERVER_RELEASE_TAG}'),
     'SERVER_INCREMENTAL_WEB_CONSOLE_VERSION_MISSING': (DOCKER, 'ARG WEB_CONSOLE_RELEASE_TAG=1.6.246'),
@@ -85,8 +85,8 @@ EXPECTED = {
     'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_HASH_MISSING': (BUILD, 'web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-' + WEB_SHA + '}'),
     'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_LOCK_HASH_MISSING': (BUILD, 'web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-' + WEB_LOCK_SHA + '}'),
     'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_SBOM_HASH_MISSING': (BUILD, 'web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-' + WEB_SBOM_SHA + '}'),
-    'SERVER_INCREMENTAL_RELEASE_BUILD_VERSION_MISSING': (BUILD, 'image=${IMAGE:-pasturestack-validation/server:v1.6.609}'),
-    'SERVER_INCREMENTAL_RELEASE_BUILD_DEFAULT_MISSING': (BUILD, 'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.609}'),
+    'SERVER_INCREMENTAL_RELEASE_BUILD_VERSION_MISSING': (BUILD, 'image=${IMAGE:-pasturestack-validation/server:v1.6.610}'),
+    'SERVER_INCREMENTAL_RELEASE_BUILD_DEFAULT_MISSING': (BUILD, 'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.610}'),
     'SERVER_INCREMENTAL_RELEASE_BUILD_RUNTIME_VERSION_MISSING': (BUILD, 'CATTLE_RANCHER_SERVER_VERSION="${server_release_tag}"'),
     'SERVER_WEB_CONSOLE_RUNTIME_VERSION_GATE_MISSING': (BUILD, 'test "$(cat "${web_root}/VERSION.txt")" = "${WEB_CONSOLE_RELEASE_TAG}"'),
     'SERVER_VOLUME_NATIVE_READ_ONLY_BUILD_GATE_MISSING': (DOCKER, 'grep -F \'"volume.isNative" : "r"\' >/dev/null'),
@@ -107,18 +107,18 @@ for _upper, _lower, _value in CATALOG_FIELDS:
 CREATE_RESPONSE_CODES = ['SERVER_WEB_CREATE_IDENTITY_BUILD_GATE_MISSING','SERVER_WEB_CANONICAL_RECORD_BUILD_GATE_MISSING','SERVER_WEB_CREATE_IDENTITY_RUNTIME_GATE_MISSING','SERVER_WEB_CANONICAL_RECORD_RUNTIME_GATE_MISSING']
 ENGINE_EXPECTED = {
     'SERVER_INCREMENTAL_ENGINE_REPLACEMENT_MISSING': (DOCKER, 'release_engine_marker', (
-        'ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.395',
+        'ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.396',
         'ARG ORCHESTRATION_ENGINE_ARTIFACT=cattle.jar',
         'ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=' + ENGINE_SHA,
         'ARG ORCHESTRATION_ENGINE_COMMIT=' + ENGINE_SOURCE,
-        'ARG ORCHESTRATION_ENGINE_VERSION=0.183.395',
+        'ARG ORCHESTRATION_ENGINE_VERSION=0.183.396',
         'sh /usr/share/cattle/verify-engine-archive.sh "${archive}" "${ORCHESTRATION_ENGINE_VERSION}" "${ORCHESTRATION_ENGINE_ARTIFACT_SHA256}"',
         'cattle-resources-${ORCHESTRATION_ENGINE_VERSION}.jar',
         'cattle-app-config-${ORCHESTRATION_ENGINE_VERSION}.jar',
         'ENV CATTLE_CATTLE_VERSION=${ORCHESTRATION_ENGINE_RELEASE_TAG}',
     )),
     'SERVER_INCREMENTAL_ENGINE_BUILD_COORDINATE_MISSING': (BUILD, 'release_engine_build_marker', (
-        'orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.395}',
+        'orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.396}',
         'orchestration_engine_artifact=${ORCHESTRATION_ENGINE_ARTIFACT:-cattle.jar}',
         'orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-' + ENGINE_SHA + '}',
         'orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-' + ENGINE_SOURCE + '}',
@@ -146,10 +146,10 @@ INCREMENTAL_CONTRACTS = [
         "incremental_producer_marker",
         "server/Dockerfile.web-compose-release",
         [
-            "ARG HOST_PROVISIONER_VERSION=0.39.12",
-            "ARG HOST_PROVISIONER_COMMIT=9d2f0e8e8efe0e9bf6825bd76099071ced775897",
-            "ARG HOST_PROVISIONER_ARCHIVE_SHA256=ece20a9a82df61aecac6a1af72c1f075952a480cb76b416bf780c6195aa12473",
-            "ARG HOST_PROVISIONER_BINARY_SHA256=2ebf8c3ebe90b3cfe8196c34e00f5099f6f3d058f4a1104eb09e230ee71d95ab",
+            "ARG HOST_PROVISIONER_VERSION=0.39.13",
+            "ARG HOST_PROVISIONER_COMMIT=90ff25ab0b9b258f190ecc83726a12cfb60cbd18",
+            "ARG HOST_PROVISIONER_ARCHIVE_SHA256=3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b",
+            "ARG HOST_PROVISIONER_BINARY_SHA256=08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972",
             "ARG SECRET_DELIVERY_API_VERSION=0.3.5",
             "ARG SECRET_DELIVERY_API_COMMIT=b97466fd1cfc11253ca8e095a5016a2d44513f6d",
             "ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492",
@@ -158,18 +158,18 @@ INCREMENTAL_CONTRACTS = [
             "ARG USAGE_TELEMETRY_AGENT_COMMIT=88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0",
             "ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9",
             "ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca",
-            "ARG COMPOSE_EXECUTOR_COMMIT=c10fea6d53fd196c728aa11c15c7d055d461b907",
-            "ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=625004f26fdaa89d4ccdbae133c1ecac2ea993f810b1aa850615c4e8f622991b"
+            "ARG COMPOSE_EXECUTOR_COMMIT=e67eacd34020110a8b1ab635e24d17e34bcc47ca",
+            "ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797"
         ]
     ],
     [
         "incremental_producer_build_marker",
         "server/build-api-explorer-patch-image.sh",
         [
-            "host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.12}",
-            "host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-9d2f0e8e8efe0e9bf6825bd76099071ced775897}",
-            "host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-ece20a9a82df61aecac6a1af72c1f075952a480cb76b416bf780c6195aa12473}",
-            "host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-2ebf8c3ebe90b3cfe8196c34e00f5099f6f3d058f4a1104eb09e230ee71d95ab}",
+            "host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.13}",
+            "host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-90ff25ab0b9b258f190ecc83726a12cfb60cbd18}",
+            "host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b}",
+            "host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972}",
             "secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.5}",
             "secret_delivery_api_commit=${SECRET_DELIVERY_API_COMMIT:-b97466fd1cfc11253ca8e095a5016a2d44513f6d}",
             "secret_delivery_api_archive_sha256=${SECRET_DELIVERY_API_ARCHIVE_SHA256:-9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492}",
@@ -178,10 +178,10 @@ INCREMENTAL_CONTRACTS = [
             "usage_telemetry_agent_commit=${USAGE_TELEMETRY_AGENT_COMMIT:-88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0}",
             "usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9}",
             "usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}",
-            "compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.46}",
-            "compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-c10fea6d53fd196c728aa11c15c7d055d461b907}",
-            "compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-625004f26fdaa89d4ccdbae133c1ecac2ea993f810b1aa850615c4e8f622991b}",
-            "compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-a22985547fea122edd12606728d3bc5f98d9457ae5724d65a21ef3c36d62cab5}"
+            "compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.47}",
+            "compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-e67eacd34020110a8b1ab635e24d17e34bcc47ca}",
+            "compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797}",
+            "compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140}"
         ]
     ],
     [
@@ -551,7 +551,7 @@ def verify_load_balancer_contract(files, gate=GATE):
             raise AssertionError('CURRENT_LB_READBACK_GUARD_BYPASS')
     references = files[IMAGE_REFERENCES]
     for marker in (
-        'approved_balancer="${approved_registry}/load-balancer-service:v0.9.35"',
+        'approved_balancer="${approved_registry}/load-balancer-service:v0.9.36"',
         'historical_balancer="${approved_registry}/load-balancer-service:v0.9.27"',
         '"ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE=${approved_balancer}" \\\n    server/Dockerfile.web-compose-release',
         '"ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE=${historical_balancer}" \\\n    server/Dockerfile',
@@ -613,15 +613,15 @@ def verify(files, gate=GATE):
                 pipeline = r'(?:^|[;\n])\s*' + re.escape(marker) + r'(?=\s*(?:;|\n|$))'
                 if len(re.findall(pipeline, source)) != 1:
                     raise AssertionError('CURRENT_CATALOG_HASH_BYPASS')
-    if 'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.609"' not in gate:
+    if 'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.610"' not in gate:
         raise AssertionError('CURRENT_VEX_GATE_PIN_MISMATCH')
-    if '"$vendor_pending_fixture" v1.6.609 >/dev/null' not in gate:
+    if '"$vendor_pending_fixture" v1.6.610 >/dev/null' not in gate:
         raise AssertionError('CURRENT_VENDOR_GATE_PIN_MISMATCH')
-    if json.loads(files[VEX]).get('@id') != 'https://github.com/PastureStack/server/security/openvex/v1.6.609':
+    if json.loads(files[VEX]).get('@id') != 'https://github.com/PastureStack/server/security/openvex/v1.6.610':
         raise AssertionError('CURRENT_VEX_RELEASE_MISMATCH')
-    if json.loads(files[VENDOR]).get('release') != 'v1.6.609':
+    if json.loads(files[VENDOR]).get('release') != 'v1.6.610':
         raise AssertionError('CURRENT_VENDOR_RELEASE_MISMATCH')
-    if 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.609 base=v1.6.460 engine=0.183.395 web_console=1.6.246 catalog_service=0.20.20 ' not in gate:
+    if 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.610 base=v1.6.460 engine=0.183.396 web_console=1.6.246 catalog_service=0.20.20 ' not in gate:
         raise AssertionError('CURRENT_SUMMARY_MISMATCH')
     verify_incremental_contract(files, gate)
     verify_load_balancer_contract(files, gate)
@@ -636,11 +636,11 @@ def previous_gate(gate=GATE):
         if stale(marker) != marker:
             replacements["'" + marker + "' "] = "'" + stale(marker) + "' "
     replacements.update({
-        'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.609"':
+        'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.610"':
             'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.521"',
-        '"$vendor_pending_fixture" v1.6.609 >/dev/null':
+        '"$vendor_pending_fixture" v1.6.610 >/dev/null':
             '"$vendor_pending_fixture" v1.6.521 >/dev/null',
-        'SERVER_API_EXPLORER_PATCH_OK release=v1.6.609 base=v1.6.460 engine=0.183.395 web_console=1.6.246 catalog_service=0.20.20 ':
+        'SERVER_API_EXPLORER_PATCH_OK release=v1.6.610 base=v1.6.460 engine=0.183.396 web_console=1.6.246 catalog_service=0.20.20 ':
             'SERVER_API_EXPLORER_PATCH_OK release=v1.6.521 base=v1.6.460 engine=0.183.340 web_console=1.6.181 catalog_service=0.20.12 ',
     })
     for marker, stale_marker in replacements.items():
@@ -732,7 +732,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(2, len(calls.read_text(encoding='utf-8').splitlines()))
 
     def test_current_agent_defaults_keep_explicit_operator_overrides(self):
-        image = 'ghcr.io/pasturestack/node-agent:v1.2.36'
+        image = 'ghcr.io/pasturestack/node-agent:v1.2.37'
         final_stage = FILES[DOCKER].rsplit('\nFROM ', 1)[-1]
         for name in ('DEFAULT_CATTLE_AGENT_IMAGE', 'DEFAULT_CATTLE_BOOTSTRAP_REQUIRED_IMAGE'):
             self.assertEqual(final_stage.splitlines().count('ENV ' + name + '=' + image), 1)
@@ -753,10 +753,10 @@ class Tests(unittest.TestCase):
 
     def test_load_balancer_old_defaults_missing_copy_forced_override_and_disabled_readback_rejected(self):
         mutations = [
-            (DOCKER, FILES[DOCKER].replace(LB_DEFAULT_MARKERS[0], LB_DEFAULT_MARKERS[0].replace('v0.9.35', 'v0.9.27'))),
+            (DOCKER, FILES[DOCKER].replace(LB_DEFAULT_MARKERS[0], LB_DEFAULT_MARKERS[0].replace('v0.9.36', 'v0.9.27'))),
             (DOCKER, FILES[DOCKER].replace(LB_DEFAULT_MARKERS[2], '# ' + LB_DEFAULT_MARKERS[2])),
             (DOCKER, FILES[DOCKER] + '\nENV CATTLE_LB_INSTANCE_IMAGE=' + LB_IMAGE + '\n'),
-            (COMPOSE, FILES[COMPOSE].replace(LB_IMAGE, LB_IMAGE.replace('v0.9.35', 'v0.9.27'), 1)),
+            (COMPOSE, FILES[COMPOSE].replace(LB_IMAGE, LB_IMAGE.replace('v0.9.36', 'v0.9.27'), 1)),
             (BUILD, FILES[BUILD].replace(LB_RUNTIME_MARKERS[2], '# ' + LB_RUNTIME_MARKERS[2])),
             (BUILD, FILES[BUILD].replace(LB_RUNTIME_MARKERS[-1], LB_RUNTIME_MARKERS[-1] + ' || true')),
             (BUILD, FILES[BUILD].replace('. /usr/share/cattle/env_vars', '# no inherited environment readback')),
@@ -905,34 +905,34 @@ class Tests(unittest.TestCase):
     [
         "AUTHENTICATION_SERVICE",
         "authentication_service",
-        "0.4.47",
-        "621488e73a41257f053bf22237c833eda2035822",
-        "a3ec5a38d0ed497c881c020a9712acc7d5ac27bd15c4f279c1697d82be574ff3",
-        "f4e6db78d33483a799e52954c4afa0e780136d1d87fc09914369e54f5a9f8f05"
+        "0.4.48",
+        "3f8f08a0ba387990b521095f694537f1f5059094",
+        "99e17b267ce3534d31e228438216faf41be84c790f34ac052809034ef3f090a8",
+        "57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35"
     ],
     [
         "WEBSOCKET_PROXY",
         "websocket_proxy",
-        "0.23.19",
-        "bab79fd154ad1a2da6ba2c35227f9408a4c80b15",
-        "715705c0a6217e5f064dddff486b76af249fa52d710a37800567015da86cfb03",
-        "a3387ce01f70bac130e8b5665e263d7fc384ef7b4d37e18e43cb56f327494231"
+        "0.23.20",
+        "7f7423b659bfd9e931922740418527ad144bacfe",
+        "1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735",
+        "19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f"
     ],
     [
         "WEBHOOK_AUTOMATION_SERVICE",
         "webhook_automation_service",
-        "0.10.6",
-        "ae1eb711b786463d1b3619d6668a88f4909e37fe",
-        "0f4535bf6c47302c1766dcae57f202f49ff25e39da6baa35e06e5d3038f8b3cb",
-        "52e548ddb5905863dd1da713bfbd15491ef143fe98854d4759219f78b88f3912"
+        "0.10.7",
+        "f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7",
+        "54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f",
+        "5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256"
     ],
     [
         "COMPOSE_EXECUTOR",
         "compose_executor",
-        "0.14.46",
-        "c10fea6d53fd196c728aa11c15c7d055d461b907",
-        "625004f26fdaa89d4ccdbae133c1ecac2ea993f810b1aa850615c4e8f622991b",
-        "a22985547fea122edd12606728d3bc5f98d9457ae5724d65a21ef3c36d62cab5"
+        "0.14.47",
+        "e67eacd34020110a8b1ab635e24d17e34bcc47ca",
+        "874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797",
+        "41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140"
     ],
     [
         "VSPHERE_CLI_BUNDLE",
@@ -1036,7 +1036,7 @@ class Tests(unittest.TestCase):
                     with self.assertRaisesRegex(AssertionError, 'CURRENT_(?:INCREMENTAL|RUNTIME)_.*(?:MISMATCH|BYPASS)'):
                         verify_incremental_contract(dict(FILES, **{DOCKER: FILES[DOCKER].replace(marker, replacement)}))
         for upper, version, digest, binary in (
-            ('HOST_PROVISIONER', '0.39.12', '2ebf8c3ebe90b3cfe8196c34e00f5099f6f3d058f4a1104eb09e230ee71d95ab', '/usr/bin/host-provisioner.real'),
+            ('HOST_PROVISIONER', '0.39.13', '08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972', '/usr/bin/host-provisioner.real'),
             ('SECRET_DELIVERY_API', '0.3.5', '8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2', '/usr/bin/secret-delivery-api'),
             ('USAGE_TELEMETRY_AGENT', '0.4.5', '48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca', '/usr/bin/usage-telemetry-agent'),
         ):
@@ -1093,21 +1093,21 @@ class Tests(unittest.TestCase):
 
     def test_current_host_node_coordinates_match_official_original_bytes(self):
         coordinates = {
-            'HOST_API_VERSION': '0.38.11',
-            'HOST_API_RELEASE_TAG': 'v0.38.11',
-            'HOST_API_COMMIT': '7064ea851fc1506f6d8cfa228f534a538897441b',
-            'HOST_API_PACKAGE_ID': '7064ea851fc1506f6d8cfa228f534a53',
-            'HOST_API_ARCHIVE_SHA256': 'b3fac29cdcb59c2084fec005fbec0fcdb4be7fcece085dde4024996f5b11c1e0',
-            'HOST_API_BINARY_SHA256': '385922cbbcf6c9a9dadce61404873427f2c6e1405d723c7c5b2096be9eaefb53',
+            'HOST_API_VERSION': '0.38.12',
+            'HOST_API_RELEASE_TAG': 'v0.38.12',
+            'HOST_API_COMMIT': '7283936664b1e1783547a8c80117e8db8e4c301c',
+            'HOST_API_PACKAGE_ID': '7283936664b1e1783547a8c80117e8db',
+            'HOST_API_ARCHIVE_SHA256': '4761c2a9f79f683e11b72c27ccf8416df3b96391cfd918145ea6085fb556044a',
+            'HOST_API_BINARY_SHA256': 'a9bd3018172a3a988b2202fdb330c47d6744d647403669e1ca74bc5cbbe27e68',
             'HOST_API_APPLY_SHA256': '8a21f63099832afb571755011bbcf8d97710994a50c419b20700cbc31efced0f',
-            'NODE_AGENT_VERSION': '0.13.38',
-            'NODE_AGENT_COMMIT': '74c056372dc91780244707678cc5ca70c8def473',
-            'NODE_AGENT_PACKAGE_ID': '74c056372dc91780244707678cc5ca70',
-            'NODE_AGENT_ARCHIVE_SHA256': 'c30894c6f47c4195830ef8d8fa6b6b8266c39f80b1da9f4089f60c6dd6168b98',
-            'NODE_AGENT_BINARY_SHA256': '9a8e8d6e1275613674d768a037b279e5ab57693173c3a8bca43e7f86a974092f',
+            'NODE_AGENT_VERSION': '0.13.39',
+            'NODE_AGENT_COMMIT': 'e7eb552408b4b51e2ee07d390a7a9b407eaaa698',
+            'NODE_AGENT_PACKAGE_ID': 'e7eb552408b4b51e2ee07d390a7a9b40',
+            'NODE_AGENT_ARCHIVE_SHA256': '00e224e36b83e7d67e9bd52a3edc0bedc0a4024021fca3114fd11f5e47251930',
+            'NODE_AGENT_BINARY_SHA256': '729830dadb344417e33759c6185ad6617fd170a78b9d03fdd141224df3f201d6',
             'NODE_AGENT_APPLY_SHA256': 'dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9',
-            'NODE_AGENT_WINDOWS_ARCHIVE_SHA256': 'fac335a5397bc5acb644bd7e954a5aaf666ec9e5a49730379044dd1b03bf0324',
-            'NODE_AGENT_WINDOWS_BINARY_SHA256': 'b6ca5e7afea4d7076c2f168c93b975611796cd16684b8725fada2521529a4406',
+            'NODE_AGENT_WINDOWS_ARCHIVE_SHA256': 'f0dd572eb1d72382d18dd366eaa45a40e05f1c83cb0c394f80c9e4b3c16fb004',
+            'NODE_AGENT_WINDOWS_BINARY_SHA256': 'e703f13f2f16782014acf77bb3ea6b461347dac6723686b5495fb50419b36db8',
             'NODE_AGENT_WINDOWS_STARTUP_SHA256': 'e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca',
         }
         repeated = {'HOST_API_VERSION', 'HOST_API_COMMIT', 'HOST_API_PACKAGE_ID',
@@ -1381,7 +1381,7 @@ class Tests(unittest.TestCase):
 
     def test_previous_server566_engine367_web206_component_pins_cannot_mix(self):
         previous = {
-            'v1.6.609': 'v1.6.566', '1.6.246': '1.6.206', '0.183.395': '0.183.367',
+            'v1.6.610': 'v1.6.566', '1.6.246': '1.6.206', '0.183.396': '0.183.367',
             ENGINE_SHA: '4435aec3508fafeb1b1d88f455b7cef815c026957820b9127a391728130aa86c',
             ENGINE_SOURCE: '7cdacb4aad8cfbee3db239bb602a6a047da31fcf',
             WEB_SHA: 'c385bd89cb9458650259a9fc46baa5a46e60dd6a67fd116a3ed13bcf372a2075',
@@ -1423,12 +1423,12 @@ class Tests(unittest.TestCase):
 
     def test_previous_engine383_unknown_and_missing_coordinates_rejected(self):
         controls = (
-            ('previous383', {'0.183.395': '0.183.383',
+            ('previous383', {'0.183.396': '0.183.383',
                              ENGINE_SHA: 'c1ce37023c9ad6fa648f198189bf9fe0ca087dbd0e15b2b54caf9cfe30f82f9b',
                              ENGINE_SOURCE: '63c6a19c1d03172297c400ab3ad98bde3ed0da08'}),
-            ('unknown', {'0.183.395': '0.183.999',
+            ('unknown', {'0.183.396': '0.183.999',
                          ENGINE_SHA: '0' * 64, ENGINE_SOURCE: '0' * 40}),
-            ('missing', {'0.183.395': '', ENGINE_SHA: '', ENGINE_SOURCE: ''}),
+            ('missing', {'0.183.396': '', ENGINE_SHA: '', ENGINE_SOURCE: ''}),
         )
         for label, coordinates in controls:
             checked = 0
@@ -1451,7 +1451,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(7, checked)
 
     def test_historical_engine340_cannot_be_packaged(self):
-        old = {'0.183.395': '0.183.340',
+        old = {'0.183.396': '0.183.340',
                ENGINE_SHA: '5e5a1b908b43bf3824fc3bb2108bd661cd5199ce9bcfd187e0b18b5608a38cea',
                ENGINE_SOURCE: 'ff0a41e7676211043eb4f755a306a9e2a19abee1'}
         checked = 0
@@ -1472,13 +1472,13 @@ class Tests(unittest.TestCase):
 
     def test_engine352_actual_war_producer_and_previous351_350_boundary(self):
         candidate = (REPO / 'server/build-component-candidate.sh').read_text(encoding='utf-8')
-        self.assertIn('export SERVER_RELEASE_TAG=${SERVER_RELEASE_TAG:-v1.6.609}', candidate)
-        self.assertIn('export ORCHESTRATION_ENGINE_RELEASE_TAG=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.395}', candidate)
+        self.assertIn('export SERVER_RELEASE_TAG=${SERVER_RELEASE_TAG:-v1.6.610}', candidate)
+        self.assertIn('export ORCHESTRATION_ENGINE_RELEASE_TAG=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.396}', candidate)
         for old in (
-            {'0.183.395': '0.183.351',
+            {'0.183.396': '0.183.351',
              ENGINE_SHA: 'efd0e826364c551f782b281f081d53cadb48faa7d5c37c2f101e6f9c7d7f9ea6',
              ENGINE_SOURCE: '1befd83278618f9a5b7cdaf96522004dd89918ba'},
-            {'0.183.395': '0.183.350',
+            {'0.183.396': '0.183.350',
              ENGINE_SHA: '637ddaa42cd93c019b4d0813d7053b71dc42797a7f3ac2aa4b10fcc7e304cb31',
              ENGINE_SOURCE: '9c884710e5ea3d4136d80a870d9de9485674f3c3'},
             {ENGINE_SOURCE: '109f2623f00ca3a3a9079414a0f0f8bd23cd1eb2'},
@@ -1501,7 +1501,7 @@ class Tests(unittest.TestCase):
 
 
     def test_immediately_previous_engine341_cannot_be_packaged(self):
-        old = {'0.183.395': '0.183.341',
+        old = {'0.183.396': '0.183.341',
                ENGINE_SHA: '3ede1ad28b7a7e0754c4c953bd486162f7ffe0b2f76ce384ec485632af6b8e6d',
                ENGINE_SOURCE: 'b245cf778479445ded0786d3898b03fea153212e'}
         checked = 0
@@ -1522,7 +1522,7 @@ class Tests(unittest.TestCase):
 
 
     def test_immediately_previous_engine342_cannot_be_packaged(self):
-        old = {'0.183.395': '0.183.342',
+        old = {'0.183.396': '0.183.342',
                ENGINE_SHA: '3533f247392795329c92516a7966510aafbe81a52e3f922e5ec657a2071363b5',
                ENGINE_SOURCE: 'ddae4bb8e12806f70816f5782cd999eccd0f2ce6'}
         checked = 0
@@ -1543,7 +1543,7 @@ class Tests(unittest.TestCase):
 
 
     def test_immediately_previous_engine343_cannot_be_packaged(self):
-        old = {'0.183.395': '0.183.343',
+        old = {'0.183.396': '0.183.343',
                ENGINE_SHA: 'b29c0057f96dbae38bfe2c663c63bbe4c8b5c755b3090f39414aa51f9813025f',
                ENGINE_SOURCE: '5aa9d8978c75a7fe63330453c399a92716d88568'}
         checked = 0
@@ -1564,7 +1564,7 @@ class Tests(unittest.TestCase):
 
 
     def test_immediately_previous_engine344_cannot_be_packaged(self):
-        old = {'0.183.395': '0.183.344',
+        old = {'0.183.396': '0.183.344',
                ENGINE_SHA: 'ffafa4700156b74ec11bcae1b830738e49943f1a3b8b0565895ed6d7726eebf1',
                ENGINE_SOURCE: '72c42e6f2000301fe03ffd2442fb9ee89aee120c'}
         checked = 0
@@ -1584,7 +1584,7 @@ class Tests(unittest.TestCase):
         self.assertGreater(checked, 0)
 
     def test_immediately_previous_engine345_cannot_be_packaged(self):
-        old = {'0.183.395': '0.183.345',
+        old = {'0.183.396': '0.183.345',
                ENGINE_SHA: '780263c4a884527fa80a28b998ad4bda88b9ad6002a687f9f074602ecad46e62',
                ENGINE_SOURCE: 'd27d4ac73fa05ae43b9ae0c32875780e8a3765b1'}
         checked = 0
@@ -1604,7 +1604,7 @@ class Tests(unittest.TestCase):
         self.assertGreater(checked, 0)
 
     def test_immediately_previous_engine346_cannot_be_packaged(self):
-        old = {'0.183.395': '0.183.346',
+        old = {'0.183.396': '0.183.346',
                ENGINE_SHA: '9deeda5758b7f04135441a203092dd0308d90b65d25037b62ef4f9361d3cf806',
                ENGINE_SOURCE: 'e250e4a17958216c30c1f5d0d31f7b6418a968d5'}
         checked = 0
@@ -1702,9 +1702,9 @@ class Tests(unittest.TestCase):
 
     def test_proxy_binary_readback_uses_the_verified_component_parameter(self):
         for field, value in (
-            ('COMMIT', 'bab79fd154ad1a2da6ba2c35227f9408a4c80b15'),
-            ('ARCHIVE_SHA256', '715705c0a6217e5f064dddff486b76af249fa52d710a37800567015da86cfb03'),
-            ('BINARY_SHA256', 'a3387ce01f70bac130e8b5665e263d7fc384ef7b4d37e18e43cb56f327494231'),
+            ('COMMIT', '7f7423b659bfd9e931922740418527ad144bacfe'),
+            ('ARCHIVE_SHA256', '1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735'),
+            ('BINARY_SHA256', '19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f'),
         ):
             docker_marker = 'ARG WEBSOCKET_PROXY_' + field + '=' + value
             build_marker = 'websocket_proxy_' + field.lower() + '=${WEBSOCKET_PROXY_' + field + ':-' + value + '}'
@@ -1780,7 +1780,7 @@ class Tests(unittest.TestCase):
     def test_current_readme_status_specific_prose_does_not_block_publication_transition(self):
         common = GATE.split('for current_readme_marker in ', 1)[1].split('; do', 1)[0]
         self.assertNotIn('candidate', common)
-        self.assertNotIn('v1.6.609', common)
+        self.assertNotIn('v1.6.610', common)
         self.assertIn("grep -Fqi 'keep all three named volumes' README.md", GATE)
         status = GATE.split("if grep -Fxq '## Current source candidate' README.md; then", 1)[1]
         candidate, published = status.split("elif grep -Fxq '## Current release' README.md; then", 1)
@@ -1789,7 +1789,7 @@ class Tests(unittest.TestCase):
         self.assertIn('This candidate is not yet available', candidate)
         self.assertIn('SERVER_CURRENT_PUBLISHED_README_MISSING', published)
         self.assertNotIn('candidate', published)
-        self.assertNotIn('v1.6.609', published)
+        self.assertNotIn('v1.6.610', published)
 
 
 if __name__ == '__main__':
