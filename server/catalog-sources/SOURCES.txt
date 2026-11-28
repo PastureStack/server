@@ -1,12 +1,12 @@
 Bundled PastureStack Catalog source
 Source URL: https://github.com/PastureStack/catalog-templates.git
 Source branch: main
-Source commit: fbca653267d2026a4a5b1a4311adb2670185495a
+Source commit: e7aa3a4f91be9b88f2d62ebdbdd89483b2bab8cb
 Bundle: catalog-templates.bundle
-Bundle SHA-256: 20b53786cb7de7fd74f5c77fa173f36966903d7810e99b0a98faff97d7f76480
+Bundle SHA-256: ff4af215cd60b3fbe32f013ca29fd911ff82f36f5c77646bc85fcd71b0c41b64
 Bundle ref: refs/heads/pasturestack-catalog
 License: MIT
-License source: https://github.com/PastureStack/catalog-templates/blob/fbca653267d2026a4a5b1a4311adb2670185495a/LICENSES/MIT.txt
+License source: https://github.com/PastureStack/catalog-templates/blob/e7aa3a4f91be9b88f2d62ebdbdd89483b2bab8cb/LICENSES/MIT.txt
 License file: LICENSES/MIT.txt
 
 The bundle contains only this ref and its complete reachable Git history.
