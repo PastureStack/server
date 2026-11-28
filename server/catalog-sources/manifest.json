@@ -4,9 +4,9 @@
     {
       "url": "https://github.com/PastureStack/catalog-templates.git",
       "branch": "main",
-      "pinnedCommit": "fbca653267d2026a4a5b1a4311adb2670185495a",
+      "pinnedCommit": "e7aa3a4f91be9b88f2d62ebdbdd89483b2bab8cb",
       "bundle": "catalog-templates.bundle",
-      "sha256": "20b53786cb7de7fd74f5c77fa173f36966903d7810e99b0a98faff97d7f76480",
+      "sha256": "ff4af215cd60b3fbe32f013ca29fd911ff82f36f5c77646bc85fcd71b0c41b64",
       "requiredTemplates": [
         {
           "base": "infra",
@@ -127,6 +127,21 @@
           "base": "infra",
           "name": "vxlan-overlay-network",
           "revision": 11
+        },
+        {
+          "base": "infra",
+          "name": "amazon-ebs-storage",
+          "revision": 5
+        },
+        {
+          "base": "infra",
+          "name": "amazon-efs-storage",
+          "revision": 5
+        },
+        {
+          "base": "infra",
+          "name": "nfs-storage",
+          "revision": 5
         }
       ]
     }

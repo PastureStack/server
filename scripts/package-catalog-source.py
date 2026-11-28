@@ -21,36 +21,11 @@ import tempfile
 
 SOURCE_URL = 'https://github.com/PastureStack/catalog-templates.git'
 SOURCE_BRANCH = 'main'
-SOURCE_PIN = 'fbca653267d2026a4a5b1a4311adb2670185495a'
+SOURCE_PIN = 'e7aa3a4f91be9b88f2d62ebdbdd89483b2bab8cb'
 BUNDLE_NAME = 'catalog-templates.bundle'
 BUNDLE_REF = 'refs/heads/pasturestack-catalog'
 LICENSE_PATH = 'LICENSES/MIT.txt'
-REQUIRED_TEMPLATES = [
-    {'base': 'infra', 'name': 'healthcheck', 'revision': 7},
-    {'base': 'infra', 'name': 'ipsec-overlay', 'revision': 17},
-    {'base': 'infra', 'name': 'network-services', 'revision': 16},
-    {'base': 'infra', 'name': 'resource-scheduler', 'revision': 10},
-    {'base': 'infra', 'name': 'container-crontab', 'revision': 3},
-    {'base': 'infra', 'name': 'container-crontab', 'revision': 4},
-    {'base': 'infra', 'name': 'container-schedule', 'revision': 4},
-    {'base': 'infra', 'name': 'amazon-ebs-storage', 'revision': 4},
-    {'base': 'infra', 'name': 'amazon-efs-storage', 'revision': 4},
-    {'base': 'infra', 'name': 'container-crontab', 'revision': 5},
-    {'base': 'infra', 'name': 'container-schedule', 'revision': 5},
-    {'base': 'infra', 'name': 'ecr-credential-sync', 'revision': 5},
-    {'base': 'infra', 'name': 'healthcheck', 'revision': 8},
-    {'base': 'infra', 'name': 'ipsec-overlay', 'revision': 18},
-    {'base': 'infra', 'name': 'layer-2-flat-network', 'revision': 12},
-    {'base': 'infra', 'name': 'network-diagnostics', 'revision': 4},
-    {'base': 'infra', 'name': 'network-services', 'revision': 17},
-    {'base': 'infra', 'name': 'nfs-storage', 'revision': 4},
-    {'base': 'infra', 'name': 'per-host-subnet-network', 'revision': 10},
-    {'base': 'infra', 'name': 'resource-scheduler', 'revision': 11},
-    {'base': 'infra', 'name': 'route53-dns-sync', 'revision': 4},
-    {'base': 'infra', 'name': 'system-image-preloader', 'revision': 6},
-    {'base': 'infra', 'name': 'vault-volume-driver', 'revision': 7},
-    {'base': 'infra', 'name': 'vxlan-overlay-network', 'revision': 11},
-]
+REQUIRED_TEMPLATES = [{'base': 'infra', 'name': 'healthcheck', 'revision': 7}, {'base': 'infra', 'name': 'ipsec-overlay', 'revision': 17}, {'base': 'infra', 'name': 'network-services', 'revision': 16}, {'base': 'infra', 'name': 'resource-scheduler', 'revision': 10}, {'base': 'infra', 'name': 'container-crontab', 'revision': 3}, {'base': 'infra', 'name': 'container-crontab', 'revision': 4}, {'base': 'infra', 'name': 'container-schedule', 'revision': 4}, {'base': 'infra', 'name': 'amazon-ebs-storage', 'revision': 4}, {'base': 'infra', 'name': 'amazon-efs-storage', 'revision': 4}, {'base': 'infra', 'name': 'container-crontab', 'revision': 5}, {'base': 'infra', 'name': 'container-schedule', 'revision': 5}, {'base': 'infra', 'name': 'ecr-credential-sync', 'revision': 5}, {'base': 'infra', 'name': 'healthcheck', 'revision': 8}, {'base': 'infra', 'name': 'ipsec-overlay', 'revision': 18}, {'base': 'infra', 'name': 'layer-2-flat-network', 'revision': 12}, {'base': 'infra', 'name': 'network-diagnostics', 'revision': 4}, {'base': 'infra', 'name': 'network-services', 'revision': 17}, {'base': 'infra', 'name': 'nfs-storage', 'revision': 4}, {'base': 'infra', 'name': 'per-host-subnet-network', 'revision': 10}, {'base': 'infra', 'name': 'resource-scheduler', 'revision': 11}, {'base': 'infra', 'name': 'route53-dns-sync', 'revision': 4}, {'base': 'infra', 'name': 'system-image-preloader', 'revision': 6}, {'base': 'infra', 'name': 'vault-volume-driver', 'revision': 7}, {'base': 'infra', 'name': 'vxlan-overlay-network', 'revision': 11}, {'base': 'infra', 'name': 'amazon-ebs-storage', 'revision': 5}, {'base': 'infra', 'name': 'amazon-efs-storage', 'revision': 5}, {'base': 'infra', 'name': 'nfs-storage', 'revision': 5}]
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / 'server' / 'catalog-sources'
 RELEASE_DOCKERFILE = DEFAULT_OUTPUT.parent / 'Dockerfile.web-compose-release'
 FULL_SHA = re.compile(r'[0-9a-f]{40}\Z')
