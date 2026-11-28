@@ -1247,16 +1247,16 @@ for oidc_policy_contract_marker in \
         SERVER_INCREMENTAL_OIDC_POLICY_RUNTIME_GATE_MISSING
 done
 require_marker "$release_dockerfile" \
-    'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0' \
+    'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1' \
     SERVER_INCREMENTAL_ENGINE_DOCKER_RANGE_MISSING
 require_marker "$release_dockerfile" \
-    'newest.docker.version=v29.8.0' \
+    'newest.docker.version=v29.10.1' \
     SERVER_INCREMENTAL_ENGINE_NEWEST_DOCKER_MISSING
 require_marker "$build_script" \
-    "supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0'" \
+    "supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'" \
     SERVER_INCREMENTAL_BUILD_DOCKER_RANGE_MISSING
 require_marker "$build_script" \
-    'newest_docker_version=v29.8.0' \
+    'newest_docker_version=v29.10.1' \
     SERVER_INCREMENTAL_BUILD_NEWEST_DOCKER_MISSING
 require_marker "$release_dockerfile" \
     'if [ "${new_web_root}" != "${old_web_root}" ]; then' \
@@ -1347,10 +1347,10 @@ require_marker "$dockerfile" \
     'jar --update --file "${app_config_jar}" --date="${source_date_iso}"' \
     SERVER_DOCKER_SUPPORT_RUNTIME_PATCH_MISSING
 require_marker "$build_script" \
-    "supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0'" \
+    "supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'" \
     SERVER_DOCKER_SUPPORT_IMAGE_GATE_MISSING
 require_marker "$build_script" \
-    'newest_docker_version=v29.8.0' \
+    'newest_docker_version=v29.10.1' \
     SERVER_DOCKER_SUPPORT_IMAGE_GATE_MISSING
 require_marker "$dockerfile" \
     'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.27' \

@@ -46,6 +46,9 @@ COPY artifacts/component-input.txt /remote-input.txt
 FROM ${ARTIFACT_HELPER_IMAGE} AS release_artifacts
 
 ARG SOURCE_DATE_EPOCH
+ARG SUPPORTED_DOCKER_RANGE="~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1"
+ARG NEWEST_DOCKER_VERSION=v29.10.1
+COPY artifacts/verify-engine-docker-defaults.py /usr/local/bin/verify-engine-docker-defaults
 COPY --chmod=0755 artifacts/repair-host-api-sha256.sh /usr/local/bin/repair-host-api-sha256
 COPY --chmod=0755 artifacts/fetch-server-component.sh /usr/local/bin/fetch-server-component
 COPY --chmod=0755 artifacts/prepare-api-explorer.sh /usr/local/bin/prepare-api-explorer
@@ -420,6 +423,9 @@ RUN set -eux; \
     fetch_release_asset "${ORCHESTRATION_ENGINE_ASSET_API_URL:-$engine_release_url}" "$engine_release_url" \
         "${ORCHESTRATION_ENGINE_ARTIFACT}" "${ORCHESTRATION_ENGINE_ARTIFACT_SHA256}" "${engine_archive}"; \
     echo "${ORCHESTRATION_ENGINE_ARTIFACT_SHA256}  ${engine_archive}" | sha256sum -c -; \
+    python3 /usr/local/bin/verify-engine-docker-defaults --archive "${engine_archive}" \
+        --version "${ORCHESTRATION_ENGINE_RELEASE_TAG#v}" \
+        --supported "${SUPPORTED_DOCKER_RANGE}" --newest "${NEWEST_DOCKER_VERSION}"; \
     vsphere_archive=/tmp/vsphere-cli-bundle.tar.xz; \
     vsphere_listing=/tmp/vsphere-cli-bundle-files.txt; \
     vsphere_expected=/tmp/vsphere-cli-bundle-expected.txt; \
@@ -1212,9 +1218,9 @@ RUN set -eux; \
     unzip -p "${app_config_jar}" META-INF/cattle/iaas-api/defaults.properties | \
         grep -Fx 'auth.service.external.id.types=github_user,github_org,github_team,shibboleth_user,shibboleth_group,ldap_user,ldap_group,oidc_user,oidc_group' >/dev/null; \
     unzip -p "${app_config_jar}" META-INF/cattle/api-server/defaults.properties | \
-        grep -Fx 'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0' >/dev/null; \
+        grep -Fx 'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1' >/dev/null; \
     unzip -p "${app_config_jar}" META-INF/cattle/api-server/defaults.properties | \
-        grep -Fx 'newest.docker.version=v29.8.0' >/dev/null; \
+        grep -Fx 'newest.docker.version=v29.10.1' >/dev/null; \
     source_date_iso="$(date -u -d "@${SOURCE_DATE_EPOCH}" '+%Y-%m-%dT%H:%M:%SZ')"; \
     cd /tmp/pasturestack-server-overlays; \
     jar --update --file "${resources_jar}" --date="${source_date_iso}" \
