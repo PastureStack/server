@@ -31,7 +31,9 @@ case "$type" in
         mkdir -p "$output"
         tar --no-same-owner --no-same-permissions --strip-components=1 -xJf "$archive" -C "$output"
         test -s "$output/LICENSE" && test -s "$output/ORIGIN.md"
-        test "$(find "$output/licenses" -type f | wc -l)" -eq 35
+        test "$(find "$output/licenses" -type f | wc -l)" -eq 36
+        test -s "$output/licenses/golang.org/x/net/LICENSE"
+        test -s "$output/licenses/golang.org/x/crypto/LICENSE"
         version_flag=-v
         ;;
     secret-delivery-api|usage-telemetry-agent)

@@ -1389,7 +1389,7 @@ RUN set -eux; \
     /usr/bin/host-provisioner.real -v | grep -F "${HOST_PROVISIONER_VERSION}" >/dev/null; \
     test -s /usr/share/licenses/pasturestack/host-provisioner/LICENSE; \
     test -s /usr/share/licenses/pasturestack/host-provisioner/ORIGIN.md; \
-    test "$(find /usr/share/licenses/pasturestack/host-provisioner/licenses -type f | wc -l)" -eq 35; \
+    test "$(find /usr/share/licenses/pasturestack/host-provisioner/licenses -type f | wc -l)" -eq 36; \
     echo "${SECRET_DELIVERY_API_BINARY_SHA256}  /usr/bin/secret-delivery-api" | sha256sum -c -; \
     /usr/bin/secret-delivery-api --version | grep -F "v${SECRET_DELIVERY_API_VERSION}" >/dev/null; \
     ln -sfn secret-delivery-api /usr/bin/secrets-api; \

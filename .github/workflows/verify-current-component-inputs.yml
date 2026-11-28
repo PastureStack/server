@@ -36,3 +36,11 @@ jobs:
           python server/security/test_scan_coverage.py
           python scripts/test-render-server-release-notes.py
           bash scripts/check-server-source-gates.sh
+      - name: Verify original published component archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build --target release_artifacts \
+            --build-arg SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)" \
+            --tag "local/pasturestack/verified-components:${{ github.sha }}" \
+            --file server/Dockerfile.web-compose-release server
