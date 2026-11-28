@@ -1,0 +1,79 @@
+name: Verify published immutable runtime evidence
+on:
+  push:
+    branches: [verification/published-runtime-readback-20261129]
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: load-balancer-service
+            image: ghcr.io/pasturestack/load-balancer-service:v0.9.36@sha256:cec9fb3692acf1dfe16989ea545ff45a99a2c168fe595b48749248e308417c10
+          - component: network-plugin-manager
+            image: ghcr.io/pasturestack/network-plugin-manager:v0.8.26@sha256:e5de6fb87568249aabcb7ddc6b98032443134c9f538e7c26df72bf987b265116
+    env:
+      IMAGE: ${{ matrix.image }}
+      TRIVY: ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+    steps:
+      - name: Pull the exact published bytes without rebuilding
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence cache
+          docker pull "$IMAGE"
+          docker pull "$TRIVY"
+          docker image inspect "$IMAGE" > evidence/image-inspect.json
+          container=$(docker create "$IMAGE")
+          if docker cp "$container:/usr/share/pasturestack/security/ubuntu-backports" evidence/ubuntu-backports 2>/dev/null; then
+            (cd evidence/ubuntu-backports && sha256sum --check --strict SHA256SUMS)
+          fi
+          docker rm "$container" >/dev/null
+          docker run --rm -v "$PWD/cache:/root/.cache/trivy" "$TRIVY" image --download-db-only
+      - name: Scan and bind actual published runtime evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          scan() {
+            docker run --rm --network none -v /var/run/docker.sock:/var/run/docker.sock \
+              -v "$PWD/cache:/root/.cache/trivy" -v "$PWD/evidence:/evidence" "$TRIVY" "$@"
+          }
+          scan image --skip-db-update --offline-scan --scanners vuln,secret --list-all-pkgs --format json --output /evidence/runtime-raw.json "$IMAGE"
+          scan image --skip-db-update --offline-scan --format cyclonedx --output /evidence/runtime.cdx.json "$IMAGE"
+          if test -s evidence/ubuntu-backports/openvex.json; then
+            scan image --skip-db-update --offline-scan --scanners vuln,secret --list-all-pkgs --vex /evidence/ubuntu-backports/openvex.json --format json --output /evidence/runtime-effective.json "$IMAGE"
+          else
+            cp evidence/runtime-raw.json evidence/runtime-effective.json
+          fi
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('evidence');image=json.loads((p/'image-inspect.json').read_bytes())[0]
+          report=json.loads((p/'runtime-raw.json').read_bytes());effective=json.loads((p/'runtime-effective.json').read_bytes())
+          assert report.get('Metadata',{}).get('ImageID')==image['Id'] or report.get('ArtifactID')==image['Id']
+          assert report['Results'] and any(r.get('Type')=='gobinary' and r.get('Packages') for r in report['Results'])
+          findings=[v for r in effective['Results'] for v in r.get('Vulnerabilities',[]) if v.get('Status')!='not_affected']
+          blocked=[v for v in findings if v.get('Severity') in ('HIGH','CRITICAL') or v.get('FixedVersion')]
+          assert not blocked,[(v['VulnerabilityID'],v['PkgName'],v.get('FixedVersion')) for v in blocked]
+          assert not any(r.get('Secrets') for r in effective['Results'])
+          bom=json.loads((p/'runtime.cdx.json').read_bytes());assert bom['bomFormat']=='CycloneDX' and bom['components']
+          receipt={'testedImageId':image['Id'],'source':image['Config']['Labels']['org.opencontainers.image.revision'],
+                   'version':image['Config']['Labels']['org.opencontainers.image.version'],'applicableHighCritical':0,
+                   'applicableFixable':0,'secrets':0,'pendingMediumLowOccurrences':len(findings),
+                   'pendingCves':sorted({v['VulnerabilityID'] for v in findings}),
+                   'checksums':{x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in p.glob('*.json')}}
+          (p/'readback.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+      - name: Retain actual runtime reports
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: published-runtime-${{ matrix.component }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
