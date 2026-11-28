@@ -1,0 +1,16 @@
+{
+  "format": "pasturestack-reviewed-compose-release-v1",
+  "artifact": {
+    "releaseVersion": "0.14.47",
+    "source": "e67eacd34020110a8b1ab635e24d17e34bcc47ca",
+    "releaseGzipSha256": "874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797",
+    "binarySha256": "41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140",
+    "producerRun": 46180626808,
+    "officialCiArtifactZipSha256": "f0fd0ea642100d5b29d9f78969d4f6f0aea9cc35463dbfb6a5da876fffbe34ab",
+    "compiler": "go1.27.4",
+    "reproducibleArchive": true
+  },
+  "release": "https://github.com/PastureStack/compose-cli/releases/tag/v0.14.47",
+  "securityReview": "crypto-0.59.0-upstream-fix.json",
+  "newVexExceptionsAdded": 0
+}

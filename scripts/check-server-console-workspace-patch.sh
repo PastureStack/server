@@ -90,8 +90,10 @@ grep -F 'console_broker="${PASTURESTACK_CONSOLE_BROKER_BIN:-/usr/bin/pasturestac
   server/patches/websocket-proxy-wrapper.sh >/dev/null
 grep -F 'exec /usr/bin/s6-setuidgid cattle /usr/bin/pasturestack-console-broker' \
   server/console-broker/service/run >/dev/null
-grep -F 'github.com/gorilla/websocket v1.5.3' \
+grep -F 'github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4' \
   server/console-broker/go.mod >/dev/null
+grep -F 'golang.org/x/net v0.63.0' server/console-broker/go.mod >/dev/null
+grep -F 'toolchain go1.27.4' server/console-broker/go.mod >/dev/null
 grep -E '^[[:space:]]*maxUpstreamFrame[[:space:]]*=[[:space:]]*4 \* 1024 \* 1024$' \
   server/console-broker/broker.go >/dev/null
 grep -F 'X-PastureStack-Session-Secret' \

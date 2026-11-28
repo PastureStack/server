@@ -64,6 +64,7 @@ def fixture_environment():
                    "SECRET_DELIVERY_API_VERSION": "0.3.3",
                    "USAGE_TELEMETRY_AGENT_VERSION": "0.4.3", "CATALOG_SERVICE_VERSION": "0.20.14",
                    "AUTHENTICATION_SERVICE_VERSION": "0.4.44", "COMPOSE_EXECUTOR_VERSION": "0.14.38",
+                   "WEBHOOK_AUTOMATION_SERVICE_VERSION": "0.10.6",
                    "MACHINE_DRIVER_BUNDLE_VERSION": "0.16.5"}
     for name in COMMITS:
         environment[name] = hashlib.sha1(("unit-fixture-" + name).encode()).hexdigest()

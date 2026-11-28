@@ -4,25 +4,11 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'server/Dockerfile.web-compose-release'
-      - 'server/build-api-explorer-patch-image.sh'
-      - 'server/catalog-sources/**'
-      - 'server/artifacts/compose/**'
-      - 'server/security/check_scan_coverage.py'
-      - 'server/security/test_scan_coverage.py'
-      - 'server/security/reviews/**'
-      - 'server/security/openvex.json'
-      - 'server/security/vendor-pending.json'
+      - 'agent/**'
+      - 'agent-base/**'
+      - 'server/**'
+      - 'scripts/**'
       - 'docs/releases/server-*.md'
-      - 'scripts/render-server-release-notes.py'
-      - 'scripts/test-render-server-release-notes.py'
-      - 'scripts/check-server-api-explorer-patch.sh'
-      - 'scripts/check-server-runtime-image-references.sh'
-      - 'scripts/package-catalog-source.py'
-      - 'scripts/test-bundled-catalog-source.py'
-      - 'scripts/test-current-server-packaging-contract.py'
-      - 'scripts/test-server-component-native-api.py'
-      - 'scripts/test-cli-download-defaults536.py'
       - '.github/workflows/verify-current-component-inputs.yml'
   workflow_dispatch:
 
@@ -49,8 +35,4 @@ jobs:
           set -euo pipefail
           python server/security/test_scan_coverage.py
           python scripts/test-render-server-release-notes.py
-          bash scripts/check-server-api-explorer-patch.sh
-          bash scripts/check-server-runtime-image-references.sh
-          python scripts/test-server-component-native-api.py
-          python scripts/package-catalog-source.py --verify
-          python scripts/test-bundled-catalog-source.py
+          bash scripts/check-server-source-gates.sh
