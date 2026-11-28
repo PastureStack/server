@@ -8,6 +8,11 @@ on:
       - 'server/build-api-explorer-patch-image.sh'
       - 'server/catalog-sources/**'
       - 'server/artifacts/compose/**'
+      - 'server/security/check_scan_coverage.py'
+      - 'server/security/test_scan_coverage.py'
+      - 'server/security/reviews/**'
+      - 'server/security/openvex.json'
+      - 'server/security/vendor-pending.json'
       - 'scripts/check-server-api-explorer-patch.sh'
       - 'scripts/check-server-runtime-image-references.sh'
       - 'scripts/package-catalog-source.py'
@@ -39,6 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python server/security/test_scan_coverage.py
           bash scripts/check-server-api-explorer-patch.sh
           bash scripts/check-server-runtime-image-references.sh
           python scripts/test-server-component-native-api.py

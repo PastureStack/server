@@ -1,0 +1,49 @@
+{
+  "format": "pasturestack-upstream-module-fix-v1",
+  "advisory": "GO-2026-5932",
+  "officialEvidence": "https://vuln.go.dev/ID/GO-2026-5932.json",
+  "officialEvidenceSha256": "bde8769150ec1368d9a8dbd61fbbde52296de692c57147e02e3ae295e1981f11",
+  "parentModuleFixedFrom": "0.58.1-0.20261009181718-2f1f834330b2",
+  "splitOpenpgpModuleStillUnsafe": true,
+  "newVexExceptionsAdded": 0,
+  "subjects": {
+    "usr/bin/compose-executor.real": {
+      "prefix": "COMPOSE_EXECUTOR",
+      "release": "0.14.47",
+      "source": "e67eacd34020110a8b1ab635e24d17e34bcc47ca",
+      "binarySha256": "41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140",
+      "archiveSha256": "874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797",
+      "nativeRun": 46180626808,
+      "module": "pkg:golang/golang.org/x/crypto@v0.59.0",
+      "splitOpenpgpModuleAbsent": true,
+      "rawProductFindings": 0,
+      "sbom": {
+        "url": "https://github.com/PastureStack/compose-cli/releases/download/v0.14.47/product.cdx.json",
+        "sha256": "56e8ec76dec83a48267eb8d12720521785c016c677e6d51de23f5efc738aef6f"
+      },
+      "rawScan": {
+        "url": "https://github.com/PastureStack/compose-cli/releases/download/v0.14.47/product-security.json",
+        "sha256": "26dcc8aed19676915644e738920e21a413eeb574d4438a441d530505c9df818c"
+      }
+    },
+    "usr/bin/host-provisioner.real": {
+      "prefix": "HOST_PROVISIONER",
+      "release": "0.39.13",
+      "source": "90ff25ab0b9b258f190ecc83726a12cfb60cbd18",
+      "binarySha256": "08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972",
+      "archiveSha256": "3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b",
+      "nativeRun": 46174090022,
+      "module": "pkg:golang/golang.org/x/crypto@v0.59.0",
+      "splitOpenpgpModuleAbsent": true,
+      "rawProductFindings": 0,
+      "sbom": {
+        "url": "https://github.com/PastureStack/host-provisioner/releases/download/v0.39.13/product-sbom.cdx.json",
+        "sha256": "2e0b27766e7ef5b2508503080f6b1fa65eec40f6e8c18bcfc52f2476ad463432"
+      },
+      "rawScan": {
+        "url": "https://github.com/PastureStack/host-provisioner/releases/download/v0.39.13/product-security-raw.json",
+        "sha256": "8532f2ca5f62ff1ebaefbb29d4e023d131401bc797df8f0a8b2d377741bad36a"
+      }
+    }
+  }
+}
