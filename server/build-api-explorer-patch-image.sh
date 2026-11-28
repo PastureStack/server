@@ -928,7 +928,7 @@ EOF
     test "$(/usr/bin/compose-executor.real --version)" = \
         "pasturestack-compose version ${PASTURESTACK_COMPOSE_EXECUTOR_VERSION}"
     for ssh_binary in /usr/bin/host-provisioner.real /usr/bin/compose-executor.real; do
-        grep -aF "$(printf "dep\tgolang.org/x/crypto\tv0.56.0\t")" "${ssh_binary}" >/dev/null
+        grep -aF "$(printf "dep\tgolang.org/x/crypto\tv0.59.0\t")" "${ssh_binary}" >/dev/null
     done
     test "$(/usr/bin/catalog-service.real --version)" = "v${PASTURESTACK_CATALOG_SERVICE_VERSION}"
     test "$(/usr/bin/catalog-service-sqlite --version)" = "v${PASTURESTACK_CATALOG_SERVICE_VERSION}"

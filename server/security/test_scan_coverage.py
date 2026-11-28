@@ -140,6 +140,15 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(review['newVexExceptionsAdded'], 0)
         self.assertTrue(review['splitOpenpgpModuleStillUnsafe'])
         recipe = (root.parent / 'Dockerfile.web-compose-release').read_text(encoding='utf-8')
+        build = (root.parent / 'build-api-explorer-patch-image.sh').read_text(encoding='utf-8')
+        # The fixed-module decision must reach both native producer adoption
+        # and the assembled runtime readback, not only the VEX/recipe pins.
+        self.assertIn('for ssh_binary in /out/runtime-bin/host-provisioner.real /out/runtime-bin/compose-executor.real;', recipe)
+        self.assertIn("dep\\tgolang.org/x/crypto\\tv0.59.0\\t", recipe)
+        self.assertIn('for ssh_binary in /usr/bin/host-provisioner.real /usr/bin/compose-executor.real;', build)
+        self.assertRegex(build, r'(?m)^        grep -aF .*dep\\tgolang.org/x/crypto\\tv0\.59\.0\\t.* "\$\{ssh_binary\}" >/dev/null$')
+        self.assertNotIn('golang.org/x/crypto\\tv0.56.0', recipe)
+        self.assertNotIn('golang.org/x/crypto\\tv0.56.0', build)
         self.assertEqual(set(review['subjects']), {'usr/bin/compose-executor.real', 'usr/bin/host-provisioner.real'})
         for target, subject in review['subjects'].items():
             self.assertNotIn(target, OPENPGP_VEX_BINARY_SHA256)
