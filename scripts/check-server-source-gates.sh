@@ -34,6 +34,7 @@ run_gate offline_ubuntu_security_updates python3 scripts/test-offline-ubuntu-sec
 run_gate pcre2_official_backports python3 server/security/ubuntu-backports/test_pcre2_backport.py
 run_gate pcre2_runtime_verifier python3 scripts/test-pcre2-runtime-verifier.py
 run_gate engine_archive_contract python3 scripts/test-engine-archive-contract.py
+run_gate engine_docker_defaults python3 scripts/test-engine-docker-defaults.py
 run_gate runtime_contract_readback python3 scripts/test-runtime-contract-readback.py
 run_gate server_dev_dockerfile_downloads scripts/check-server-dev-dockerfile-downloads.sh
 run_gate install_cattle_binaries_downloads scripts/check-server-install-cattle-binaries-downloads.sh
