@@ -520,6 +520,10 @@ RUN set -eux; \
     install -m 0755 /out/usage-telemetry-agent/usage-telemetry-agent /out/runtime-bin/usage-telemetry-agent; \
     install -m 0755 /out/machine-driver-bundle/docker-machine /out/runtime-bin/docker-machine; \
     install -m 0755 /out/machine-driver-bundle/docker-machine-driver-packet /out/runtime-bin/docker-machine-driver-packet; \
+    for ssh_binary in /out/runtime-bin/host-provisioner.real /out/runtime-bin/compose-executor.real; do \
+        metadata="$(go version -m "${ssh_binary}")"; \
+        printf '%s\n' "${metadata}" | grep -F "$(printf 'dep\tgolang.org/x/crypto\tv0.59.0\t')" >/dev/null; \
+    done; \
     cp -a /out/machine-driver-bundle/licenses /out/runtime-licenses/machine-driver-bundle; \
     cp -a /out/catalog-service-licenses /out/runtime-licenses/catalog-service; \
     cp -a /out/host-provisioner-licenses /out/runtime-licenses/host-provisioner; \
