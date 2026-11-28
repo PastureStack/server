@@ -166,7 +166,7 @@ class BundledCatalogSourceTests(unittest.TestCase):
 
     def test_tracked_release_assets_are_self_contained_and_exact(self):
         source = PACKAGE.verify_package(REPO / 'server' / 'catalog-sources')
-        self.assertEqual(source['pinnedCommit'], '8c1c28318580d5ec18c14a13b224ce0e02e40bf8')
+        self.assertEqual(source['pinnedCommit'], 'fbca653267d2026a4a5b1a4311adb2670185495a')
         self.assertEqual(source['requiredTemplates'], [
             {'base': 'infra', 'name': 'healthcheck', 'revision': 7},
             {'base': 'infra', 'name': 'ipsec-overlay', 'revision': 17},
@@ -175,6 +175,23 @@ class BundledCatalogSourceTests(unittest.TestCase):
             {'base': 'infra', 'name': 'container-crontab', 'revision': 3},
             {'base': 'infra', 'name': 'container-crontab', 'revision': 4},
             {'base': 'infra', 'name': 'container-schedule', 'revision': 4},
+            {'base': 'infra', 'name': 'amazon-ebs-storage', 'revision': 4},
+            {'base': 'infra', 'name': 'amazon-efs-storage', 'revision': 4},
+            {'base': 'infra', 'name': 'container-crontab', 'revision': 5},
+            {'base': 'infra', 'name': 'container-schedule', 'revision': 5},
+            {'base': 'infra', 'name': 'ecr-credential-sync', 'revision': 5},
+            {'base': 'infra', 'name': 'healthcheck', 'revision': 8},
+            {'base': 'infra', 'name': 'ipsec-overlay', 'revision': 18},
+            {'base': 'infra', 'name': 'layer-2-flat-network', 'revision': 12},
+            {'base': 'infra', 'name': 'network-diagnostics', 'revision': 4},
+            {'base': 'infra', 'name': 'network-services', 'revision': 17},
+            {'base': 'infra', 'name': 'nfs-storage', 'revision': 4},
+            {'base': 'infra', 'name': 'per-host-subnet-network', 'revision': 10},
+            {'base': 'infra', 'name': 'resource-scheduler', 'revision': 11},
+            {'base': 'infra', 'name': 'route53-dns-sync', 'revision': 4},
+            {'base': 'infra', 'name': 'system-image-preloader', 'revision': 6},
+            {'base': 'infra', 'name': 'vault-volume-driver', 'revision': 7},
+            {'base': 'infra', 'name': 'vxlan-overlay-network', 'revision': 11},
         ])
 
     def test_verify_cli_works_from_unrelated_directory_and_leaves_assets_unchanged(self):

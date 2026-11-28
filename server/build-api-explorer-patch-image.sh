@@ -14,36 +14,36 @@ if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
 fi
 
 revision=${PASTURESTACK_SERVER_REVISION:-$(git rev-parse HEAD)}
-server_release_tag=${SERVER_RELEASE_TAG:-v1.6.609}
+server_release_tag=${SERVER_RELEASE_TAG:-v1.6.610}
 source_date_epoch=${SOURCE_DATE_EPOCH:-$(git show -s --format=%ct HEAD)}
 base_image=${BASE_IMAGE:-ghcr.io/pasturestack/server:v1.6.460@sha256:c855af8aea232dacc5bb6df68e2271d482c68b53c43ab0c108ec19118f5ab403}
 orchestration_engine_release_base_url=${ORCHESTRATION_ENGINE_RELEASE_BASE_URL:-https://github.com/PastureStack/orchestration-engine/releases/download}
-orchestration_engine_asset_api_url=${ORCHESTRATION_ENGINE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/733683735}
-orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.395}
+orchestration_engine_asset_api_url=${ORCHESTRATION_ENGINE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/805959870}
+orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.396}
 orchestration_engine_artifact=${ORCHESTRATION_ENGINE_ARTIFACT:-cattle.jar}
-orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-0c446a67b9a11fb9018045be0b114b328365e4c3da314d1db6e4e4421d07fcfa}
-orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-9611a0abde9b8e13a21182b544b98cdac92b7c6a}
+orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-d354acd16b575580cb0fa89384e69f1c03519aabfa905e9b0bc897e395b0769c}
+orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-1f2012c0af91c7533d08da9d9ec8b2cba26f3d7d}
 orchestration_engine_version=${orchestration_engine_release_tag#v}
 engine_readonly_schema_sha256=${ENGINE_READONLY_SCHEMA_SHA256:-7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233}
 engine_restricted_schema_sha256=${ENGINE_RESTRICTED_SCHEMA_SHA256:-f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51}
-host_api_version=${HOST_API_VERSION:-0.38.11}
+host_api_version=${HOST_API_VERSION:-0.38.12}
 host_api_package_mode=${HOST_API_PACKAGE_MODE:-producer}
 host_api_release_base_url=${HOST_API_RELEASE_BASE_URL:-https://github.com/PastureStack/host-api/releases/download}
-host_api_release_tag=${HOST_API_RELEASE_TAG:-v0.38.11}
-host_api_archive_sha256=${HOST_API_ARCHIVE_SHA256:-b3fac29cdcb59c2084fec005fbec0fcdb4be7fcece085dde4024996f5b11c1e0}
-host_api_package_id=${HOST_API_PACKAGE_ID:-7064ea851fc1506f6d8cfa228f534a53}
-host_api_binary_sha256=${HOST_API_BINARY_SHA256:-385922cbbcf6c9a9dadce61404873427f2c6e1405d723c7c5b2096be9eaefb53}
+host_api_release_tag=${HOST_API_RELEASE_TAG:-v0.38.12}
+host_api_archive_sha256=${HOST_API_ARCHIVE_SHA256:-4761c2a9f79f683e11b72c27ccf8416df3b96391cfd918145ea6085fb556044a}
+host_api_package_id=${HOST_API_PACKAGE_ID:-7283936664b1e1783547a8c80117e8db}
+host_api_binary_sha256=${HOST_API_BINARY_SHA256:-a9bd3018172a3a988b2202fdb330c47d6744d647403669e1ca74bc5cbbe27e68}
 host_api_apply_sha256=${HOST_API_APPLY_SHA256:-8a21f63099832afb571755011bbcf8d97710994a50c419b20700cbc31efced0f}
-host_api_commit=${HOST_API_COMMIT:-7064ea851fc1506f6d8cfa228f534a538897441b}
-node_agent_version=${NODE_AGENT_VERSION:-0.13.38}
+host_api_commit=${HOST_API_COMMIT:-7283936664b1e1783547a8c80117e8db8e4c301c}
+node_agent_version=${NODE_AGENT_VERSION:-0.13.39}
 node_agent_release_base_url=${NODE_AGENT_RELEASE_BASE_URL:-https://github.com/PastureStack/node-agent/releases/download}
-node_agent_commit=${NODE_AGENT_COMMIT:-74c056372dc91780244707678cc5ca70c8def473}
+node_agent_commit=${NODE_AGENT_COMMIT:-e7eb552408b4b51e2ee07d390a7a9b407eaaa698}
 node_agent_package_id=${NODE_AGENT_PACKAGE_ID:-${node_agent_commit:0:32}}
-node_agent_archive_sha256=${NODE_AGENT_ARCHIVE_SHA256:-c30894c6f47c4195830ef8d8fa6b6b8266c39f80b1da9f4089f60c6dd6168b98}
-node_agent_binary_sha256=${NODE_AGENT_BINARY_SHA256:-9a8e8d6e1275613674d768a037b279e5ab57693173c3a8bca43e7f86a974092f}
+node_agent_archive_sha256=${NODE_AGENT_ARCHIVE_SHA256:-00e224e36b83e7d67e9bd52a3edc0bedc0a4024021fca3114fd11f5e47251930}
+node_agent_binary_sha256=${NODE_AGENT_BINARY_SHA256:-729830dadb344417e33759c6185ad6617fd170a78b9d03fdd141224df3f201d6}
 node_agent_apply_sha256=${NODE_AGENT_APPLY_SHA256:-dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9}
-node_agent_windows_archive_sha256=${NODE_AGENT_WINDOWS_ARCHIVE_SHA256:-fac335a5397bc5acb644bd7e954a5aaf666ec9e5a49730379044dd1b03bf0324}
-node_agent_windows_binary_sha256=${NODE_AGENT_WINDOWS_BINARY_SHA256:-b6ca5e7afea4d7076c2f168c93b975611796cd16684b8725fada2521529a4406}
+node_agent_windows_archive_sha256=${NODE_AGENT_WINDOWS_ARCHIVE_SHA256:-f0dd572eb1d72382d18dd366eaa45a40e05f1c83cb0c394f80c9e4b3c16fb004}
+node_agent_windows_binary_sha256=${NODE_AGENT_WINDOWS_BINARY_SHA256:-e703f13f2f16782014acf77bb3ea6b461347dac6723686b5495fb50419b36db8}
 node_agent_windows_startup_sha256=${NODE_AGENT_WINDOWS_STARTUP_SHA256:-e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca}
 per_host_subnet_version=${PER_HOST_SUBNET_VERSION:-0.2.6}
 per_host_subnet_release_base_url=${PER_HOST_SUBNET_RELEASE_BASE_URL:-https://github.com/PastureStack/per-host-subnet/releases/download}
@@ -81,26 +81,26 @@ catalog_service_binary_sha256=${CATALOG_SERVICE_BINARY_SHA256:-acf89922925f62ce2
 catalog_service_sqlite_binary_sha256=${CATALOG_SERVICE_SQLITE_BINARY_SHA256:-c7e6c53d2382d7955edaf8b77869d6df3aa9e7cab2b7bf7646080791b3169e16}
 catalog_service_license_sha256=${CATALOG_SERVICE_LICENSE_SHA256:-0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594}
 authentication_service_release_base_url=${AUTHENTICATION_SERVICE_RELEASE_BASE_URL:-https://github.com/PastureStack/authentication-service/releases/download}
-authentication_service_version=${AUTHENTICATION_SERVICE_VERSION:-0.4.47}
-authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-621488e73a41257f053bf22237c833eda2035822}
-authentication_service_archive_sha256=${AUTHENTICATION_SERVICE_ARCHIVE_SHA256:-a3ec5a38d0ed497c881c020a9712acc7d5ac27bd15c4f279c1697d82be574ff3}
-authentication_service_binary_sha256=${AUTHENTICATION_SERVICE_BINARY_SHA256:-f4e6db78d33483a799e52954c4afa0e780136d1d87fc09914369e54f5a9f8f05}
+authentication_service_version=${AUTHENTICATION_SERVICE_VERSION:-0.4.48}
+authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-3f8f08a0ba387990b521095f694537f1f5059094}
+authentication_service_archive_sha256=${AUTHENTICATION_SERVICE_ARCHIVE_SHA256:-99e17b267ce3534d31e228438216faf41be84c790f34ac052809034ef3f090a8}
+authentication_service_binary_sha256=${AUTHENTICATION_SERVICE_BINARY_SHA256:-57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35}
 websocket_proxy_release_base_url=${WEBSOCKET_PROXY_RELEASE_BASE_URL:-https://github.com/PastureStack/websocket-proxy/releases/download}
-websocket_proxy_version=${WEBSOCKET_PROXY_VERSION:-0.23.19}
-websocket_proxy_commit=${WEBSOCKET_PROXY_COMMIT:-bab79fd154ad1a2da6ba2c35227f9408a4c80b15}
-websocket_proxy_archive_sha256=${WEBSOCKET_PROXY_ARCHIVE_SHA256:-715705c0a6217e5f064dddff486b76af249fa52d710a37800567015da86cfb03}
-websocket_proxy_binary_sha256=${WEBSOCKET_PROXY_BINARY_SHA256:-a3387ce01f70bac130e8b5665e263d7fc384ef7b4d37e18e43cb56f327494231}
+websocket_proxy_version=${WEBSOCKET_PROXY_VERSION:-0.23.20}
+websocket_proxy_commit=${WEBSOCKET_PROXY_COMMIT:-7f7423b659bfd9e931922740418527ad144bacfe}
+websocket_proxy_archive_sha256=${WEBSOCKET_PROXY_ARCHIVE_SHA256:-1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735}
+websocket_proxy_binary_sha256=${WEBSOCKET_PROXY_BINARY_SHA256:-19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f}
 webhook_automation_service_release_base_url=${WEBHOOK_AUTOMATION_SERVICE_RELEASE_BASE_URL:-https://github.com/PastureStack/webhook-automation-service/releases/download}
-webhook_automation_service_version=${WEBHOOK_AUTOMATION_SERVICE_VERSION:-0.10.6}
-webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-ae1eb711b786463d1b3619d6668a88f4909e37fe}
-webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-0f4535bf6c47302c1766dcae57f202f49ff25e39da6baa35e06e5d3038f8b3cb}
-webhook_automation_service_binary_sha256=${WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256:-52e548ddb5905863dd1da713bfbd15491ef143fe98854d4759219f78b88f3912}
+webhook_automation_service_version=${WEBHOOK_AUTOMATION_SERVICE_VERSION:-0.10.7}
+webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7}
+webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f}
+webhook_automation_service_binary_sha256=${WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256:-5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256}
 compose_executor_release_base_url=${COMPOSE_EXECUTOR_RELEASE_BASE_URL:-https://github.com/PastureStack/compose-cli/releases/download}
-compose_executor_asset_api_url=${COMPOSE_EXECUTOR_ASSET_API_URL:-https://api.github.com/repos/PastureStack/compose-cli/releases/assets/741756962}
-compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.46}
-compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-c10fea6d53fd196c728aa11c15c7d055d461b907}
-compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-625004f26fdaa89d4ccdbae133c1ecac2ea993f810b1aa850615c4e8f622991b}
-compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-a22985547fea122edd12606728d3bc5f98d9457ae5724d65a21ef3c36d62cab5}
+compose_executor_asset_api_url=${COMPOSE_EXECUTOR_ASSET_API_URL:-https://api.github.com/repos/PastureStack/compose-cli/releases/assets/805738586}
+compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.47}
+compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-e67eacd34020110a8b1ab635e24d17e34bcc47ca}
+compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797}
+compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140}
 vsphere_cli_bundle_release_base_url=${VSPHERE_CLI_BUNDLE_RELEASE_BASE_URL:-https://github.com/PastureStack/vsphere-cli-bundle/releases/download}
 machine_driver_bundle_release_base_url=${MACHINE_DRIVER_BUNDLE_RELEASE_BASE_URL:-https://github.com/PastureStack/machine-driver-bundle/releases/download}
 machine_driver_bundle_version=${MACHINE_DRIVER_BUNDLE_VERSION:-0.16.8}
@@ -118,10 +118,10 @@ vsphere_cli_bundle_commit=${VSPHERE_CLI_BUNDLE_COMMIT:-2388ea4277ed63f6b05d0a800
 vsphere_cli_bundle_archive_sha256=${VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256:-bc3fda8383746c4d9927eb0d91155df5ca43a689668f07bcc4621bf808bb9ec6}
 govc_binary_sha256=${GOVC_BINARY_SHA256:-7319102b997d19d3a1571b36485c52fd881a23338dfa0410546719b6d4719784}
 host_provisioner_release_base_url=${HOST_PROVISIONER_RELEASE_BASE_URL:-https://github.com/PastureStack/host-provisioner/releases/download}
-host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.12}
-host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-9d2f0e8e8efe0e9bf6825bd76099071ced775897}
-host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-ece20a9a82df61aecac6a1af72c1f075952a480cb76b416bf780c6195aa12473}
-host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-2ebf8c3ebe90b3cfe8196c34e00f5099f6f3d058f4a1104eb09e230ee71d95ab}
+host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.13}
+host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-90ff25ab0b9b258f190ecc83726a12cfb60cbd18}
+host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b}
+host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972}
 secret_delivery_api_release_base_url=${SECRET_DELIVERY_API_RELEASE_BASE_URL:-https://github.com/PastureStack/secret-delivery-api/releases/download}
 secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.5}
 secret_delivery_api_commit=${SECRET_DELIVERY_API_COMMIT:-b97466fd1cfc11253ca8e095a5016a2d44513f6d}
@@ -134,7 +134,7 @@ usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c33
 usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}
 supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0'
 newest_docker_version=v29.8.0
-image=${IMAGE:-pasturestack-validation/server:v1.6.609}
+image=${IMAGE:-pasturestack-validation/server:v1.6.610}
 build_options=()
 
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
@@ -406,14 +406,14 @@ image_environment=$(docker image inspect "$image" \
     --format '{{range .Config.Env}}{{println .}}{{end}}')
 for marker in \
     CATTLE_RANCHER_SERVER_VERSION="${server_release_tag}" \
-    CATTLE_RANCHER_CLI_VERSION=v0.6.20 \
+    CATTLE_RANCHER_CLI_VERSION=v0.6.21 \
     PASTURESTACK_CLI_RELEASE_BASE_URL=https://github.com/PastureStack/cli/releases/download \
     CATTLE_API_UI_VERSION=1.1.22 \
     CATTLE_CATTLE_VERSION="${orchestration_engine_release_tag}" \
-    DEFAULT_CATTLE_AGENT_IMAGE=ghcr.io/pasturestack/node-agent:v1.2.36 \
-    DEFAULT_CATTLE_BOOTSTRAP_REQUIRED_IMAGE=ghcr.io/pasturestack/node-agent:v1.2.36 \
-    DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.35 \
-    DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.35 \
+    DEFAULT_CATTLE_AGENT_IMAGE=ghcr.io/pasturestack/node-agent:v1.2.37 \
+    DEFAULT_CATTLE_BOOTSTRAP_REQUIRED_IMAGE=ghcr.io/pasturestack/node-agent:v1.2.37 \
+    DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.36 \
+    DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.36 \
     RC16_GO_AGENT_VERSION="${node_agent_version}" \
     RC16_PER_HOST_SUBNET_VERSION="${per_host_subnet_version}" \
     PASTURESTACK_PER_HOST_SUBNET_PRODUCER_COMMIT="${per_host_subnet_producer_commit}" \
@@ -508,18 +508,18 @@ for marker in \
     PASTURESTACK_MACHINE_DRIVER_BINARY_SHA256="${machine_driver_binary_sha256}" \
     PASTURESTACK_PACKET_DRIVER_BINARY_SHA256="${packet_driver_binary_sha256}" \
     PASTURESTACK_DOCKER_SUPPORT_POLICY=2026-08-28 \
-    PASTURESTACK_CATALOG_COMMIT=8c1c28318580d5ec18c14a13b224ce0e02e40bf8 \
-    'DEFAULT_CATTLE_CATALOG_URL={"catalogs":{"pasturestack":{"url":"https://github.com/PastureStack/catalog-templates.git","branch":"main","pinnedCommit":"8c1c28318580d5ec18c14a13b224ce0e02e40bf8"}}}' \
-    'CATTLE_CATALOG_URL={"catalogs":{"pasturestack":{"url":"https://github.com/PastureStack/catalog-templates.git","branch":"main","pinnedCommit":"8c1c28318580d5ec18c14a13b224ce0e02e40bf8"}}}'; do
+    PASTURESTACK_CATALOG_COMMIT=fbca653267d2026a4a5b1a4311adb2670185495a \
+    'DEFAULT_CATTLE_CATALOG_URL={"catalogs":{"pasturestack":{"url":"https://github.com/PastureStack/catalog-templates.git","branch":"main","pinnedCommit":"fbca653267d2026a4a5b1a4311adb2670185495a"}}}' \
+    'CATTLE_CATALOG_URL={"catalogs":{"pasturestack":{"url":"https://github.com/PastureStack/catalog-templates.git","branch":"main","pinnedCommit":"fbca653267d2026a4a5b1a4311adb2670185495a"}}}'; do
     test "$(grep -Fxc "$marker" <<<"$image_environment")" = 1
 done
 
 docker run --rm --network none --entrypoint sh "$image" -eu -c '
     . /usr/share/cattle/env_vars
     test -z "${CATTLE_LB_INSTANCE_IMAGE:-}${CATTLE_LB_INSTANCE_IMAGE_UUID:-}${RC16_LB_INSTANCE_IMAGE:-}${RC16_LB_INSTANCE_IMAGE_UUID:-}"
-    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE" = ghcr.io/pasturestack/load-balancer-service:v0.9.35
-    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID" = docker:ghcr.io/pasturestack/load-balancer-service:v0.9.35
-    test "$(grep -Fxc "  image: ghcr.io/pasturestack/load-balancer-service:v0.9.35" /usr/share/cattle/compose/docker-compose.yml)" = 2
+    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE" = ghcr.io/pasturestack/load-balancer-service:v0.9.36
+    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID" = docker:ghcr.io/pasturestack/load-balancer-service:v0.9.36
+    test "$(grep -Fxc "  image: ghcr.io/pasturestack/load-balancer-service:v0.9.36" /usr/share/cattle/compose/docker-compose.yml)" = 2
 '
 
 docker run --rm --entrypoint bash "$image" -lc '
@@ -890,12 +890,12 @@ docker run --rm --env "ORCHESTRATION_ENGINE_VERSION=${orchestration_engine_versi
             grep -F "\"${oidc_type}\"" >/dev/null
     done
     cat <<'"'"'EOF'"'"' | sha256sum -c -
-f4e6db78d33483a799e52954c4afa0e780136d1d87fc09914369e54f5a9f8f05  /usr/bin/authentication-service.real
-a22985547fea122edd12606728d3bc5f98d9457ae5724d65a21ef3c36d62cab5  /usr/bin/compose-executor.real
-2ebf8c3ebe90b3cfe8196c34e00f5099f6f3d058f4a1104eb09e230ee71d95ab  /usr/bin/host-provisioner.real
+57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35  /usr/bin/authentication-service.real
+41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140  /usr/bin/compose-executor.real
+08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972  /usr/bin/host-provisioner.real
 8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2  /usr/bin/secret-delivery-api
 48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca  /usr/bin/usage-telemetry-agent
-52e548ddb5905863dd1da713bfbd15491ef143fe98854d4759219f78b88f3912  /usr/bin/webhook-automation-service
+5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256  /usr/bin/webhook-automation-service
 EOF
     echo "${PASTURESTACK_GOVC_BINARY_SHA256}  /usr/bin/govc" | sha256sum -c -
     echo "${PASTURESTACK_WEBSOCKET_PROXY_BINARY_SHA256}  /usr/bin/websocket-proxy.real" | sha256sum -c -
@@ -917,7 +917,7 @@ EOF
     done
     test -x /usr/bin/pasturestack-console-broker
     grep -aF "go1.27.4" /usr/bin/pasturestack-console-broker >/dev/null
-    /usr/bin/authentication-service.real --version | grep -F "0.4.47" >/dev/null
+    /usr/bin/authentication-service.real --version | grep -F "0.4.48" >/dev/null
     for marker in \
         oidcAccessPolicyUpdate \
         LocalRecoveryRequired \
@@ -937,9 +937,9 @@ EOF
         /usr/share/licenses/pasturestack/catalog-service/SOURCES.txt >/dev/null
     /usr/bin/secret-delivery-api --version | grep -F "v0.3.5" >/dev/null
     /usr/bin/usage-telemetry-agent --version | grep -F "0.4.5" >/dev/null
-    /usr/bin/webhook-automation-service --version | grep -F "0.10.6" >/dev/null
+    /usr/bin/webhook-automation-service --version | grep -F "0.10.7" >/dev/null
     test "$(readlink -f /usr/bin/webhook-service)" = /usr/bin/webhook-automation-service
-    grep -Fx "Release source commit: ae1eb711b786463d1b3619d6668a88f4909e37fe" \
+    grep -Fx "Release source commit: f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7" \
         /usr/share/licenses/pasturestack/webhook-automation-service/webhook-automation-service-SOURCES.txt >/dev/null
     test "$(/usr/bin/govc version)" = "govc ${PASTURESTACK_VSPHERE_CLI_BUNDLE_VERSION}"
     test "$(/usr/bin/docker-machine version)" = "docker-machine version ${PASTURESTACK_MACHINE_DRIVER_BUNDLE_VERSION}, build 95d190cb"

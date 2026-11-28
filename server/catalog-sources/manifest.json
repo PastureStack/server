@@ -4,9 +4,9 @@
     {
       "url": "https://github.com/PastureStack/catalog-templates.git",
       "branch": "main",
-      "pinnedCommit": "8c1c28318580d5ec18c14a13b224ce0e02e40bf8",
+      "pinnedCommit": "fbca653267d2026a4a5b1a4311adb2670185495a",
       "bundle": "catalog-templates.bundle",
-      "sha256": "d9a678ef2c1dfd08a599b799cad57ac77cfc9b0f65a158ff1162702b571dccf5",
+      "sha256": "20b53786cb7de7fd74f5c77fa173f36966903d7810e99b0a98faff97d7f76480",
       "requiredTemplates": [
         {
           "base": "infra",
@@ -42,6 +42,91 @@
           "base": "infra",
           "name": "container-schedule",
           "revision": 4
+        },
+        {
+          "base": "infra",
+          "name": "amazon-ebs-storage",
+          "revision": 4
+        },
+        {
+          "base": "infra",
+          "name": "amazon-efs-storage",
+          "revision": 4
+        },
+        {
+          "base": "infra",
+          "name": "container-crontab",
+          "revision": 5
+        },
+        {
+          "base": "infra",
+          "name": "container-schedule",
+          "revision": 5
+        },
+        {
+          "base": "infra",
+          "name": "ecr-credential-sync",
+          "revision": 5
+        },
+        {
+          "base": "infra",
+          "name": "healthcheck",
+          "revision": 8
+        },
+        {
+          "base": "infra",
+          "name": "ipsec-overlay",
+          "revision": 18
+        },
+        {
+          "base": "infra",
+          "name": "layer-2-flat-network",
+          "revision": 12
+        },
+        {
+          "base": "infra",
+          "name": "network-diagnostics",
+          "revision": 4
+        },
+        {
+          "base": "infra",
+          "name": "network-services",
+          "revision": 17
+        },
+        {
+          "base": "infra",
+          "name": "nfs-storage",
+          "revision": 4
+        },
+        {
+          "base": "infra",
+          "name": "per-host-subnet-network",
+          "revision": 10
+        },
+        {
+          "base": "infra",
+          "name": "resource-scheduler",
+          "revision": 11
+        },
+        {
+          "base": "infra",
+          "name": "route53-dns-sync",
+          "revision": 4
+        },
+        {
+          "base": "infra",
+          "name": "system-image-preloader",
+          "revision": 6
+        },
+        {
+          "base": "infra",
+          "name": "vault-volume-driver",
+          "revision": 7
+        },
+        {
+          "base": "infra",
+          "name": "vxlan-overlay-network",
+          "revision": 11
         }
       ]
     }

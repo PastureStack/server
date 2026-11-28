@@ -1,0 +1,46 @@
+name: Verify current component inputs
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/Dockerfile.web-compose-release'
+      - 'server/build-api-explorer-patch-image.sh'
+      - 'server/catalog-sources/**'
+      - 'server/artifacts/compose/**'
+      - 'scripts/check-server-api-explorer-patch.sh'
+      - 'scripts/check-server-runtime-image-references.sh'
+      - 'scripts/package-catalog-source.py'
+      - 'scripts/test-bundled-catalog-source.py'
+      - 'scripts/test-current-server-packaging-contract.py'
+      - 'scripts/test-server-component-native-api.py'
+      - '.github/workflows/verify-current-component-inputs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  current-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14.9'
+          check-latest: false
+      - name: Verify affected current inputs and negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/check-server-api-explorer-patch.sh
+          bash scripts/check-server-runtime-image-references.sh
+          python scripts/test-current-server-packaging-contract.py
+          python scripts/test-server-component-native-api.py
+          python scripts/package-catalog-source.py --verify
+          python scripts/test-bundled-catalog-source.py
