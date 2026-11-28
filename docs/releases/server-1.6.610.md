@@ -1,10 +1,10 @@
-# Server 1.6.610
+# Server v1.6.610 candidate
 
 Refresh the affected runtime security components and bundle the matching
 Catalog source. Existing operator settings, named volumes, firewall backend,
 authentication and native workload process semantics are preserved.
 
-## Component inputs
+## Verified component inputs
 
 - Orchestration Engine 0.183.396: Go 1.27.4 Docker CLI 29.10.1, exact tested
   Docker Host 29.10.1 support and current bootstrap component defaults.
