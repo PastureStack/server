@@ -1,10 +1,10 @@
-# Server v1.6.612 candidate
+# Server v1.6.612
 
-## Candidate boundary
+Published image: `ghcr.io/pasturestack/server:v1.6.612@sha256:d008a0db43e4cc52ebb3d5a3d0d497c2768b484dd1bb40bb98a3b7d17b153147`.
 
-Prepared source only; no Server image or release has been published.
-New Server build, SBOM/security qualification and actual QA deployment remain
-required before claiming this candidate is accepted.
+Source commit: `5e6029ea7f5b320bdb5f408f397299512ac8f46f`.
+
+The release workflow passed its source, security, startup and restart checks before publishing this image. Deployment-specific acceptance is separate and is not claimed by these build results.
 
 ## Verified component inputs
 
