@@ -15,7 +15,8 @@ upstream history, authorship, licenses, and notices.
 
 [Server v1.6.611](https://github.com/PastureStack/server/releases/tag/v1.6.611)
 packages Engine `v0.183.396`, Web Console `1.6.246`, Compose `0.14.47`,
-Host API `0.38.12` and Agent wrapper `v1.2.37`. It includes the reviewed
+Host API `0.38.12`, Agent wrapper `v1.2.37` and optional Bridge `0.2.37`.
+It includes the reviewed
 Go 1.27.4 and Ubuntu security rebuilds. The Linux Node / Host API admission
 correction is prepared in [1.6.612](docs/releases/server-1.6.612.md); it must be
 published and adopted before that pairing is considered accepted.
