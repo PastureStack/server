@@ -13,13 +13,14 @@ upstream history, authorship, licenses, and notices.
 
 ## Current release
 
-[Server v1.6.611](https://github.com/PastureStack/server/releases/tag/v1.6.611)
-packages Engine `v0.183.396`, Web Console `1.6.246`, Compose `0.14.47`,
+[Server v1.6.612](https://github.com/PastureStack/server/releases/tag/v1.6.612)
+packages Engine `v0.183.397`, Web Console `1.6.246`, Compose `0.14.47`,
 Host API `0.38.12`, Agent wrapper `v1.2.37` and optional Bridge `0.2.37`.
 It includes the reviewed
-Go 1.27.4 and Ubuntu security rebuilds. The Linux Node / Host API admission
-correction is prepared in [1.6.612](docs/releases/server-1.6.612.md); it must be
-published and adopted before that pairing is considered accepted.
+Go 1.27.4 and Ubuntu security rebuilds. Linux Node `v0.13.40` admits the
+checksum-verified Host API `0.38.12`; packaging verifies this executable producer
+contract. Existing Hosts must adopt the new Node package through the normal
+authenticated Agent bootstrap before that runtime pairing is accepted.
 
 Catalog Service `v0.20.20` loads the verified bundled Catalog and retains
 historical revisions. Storage revision 5 aligns the NFS/EBS/EFS host and
@@ -30,7 +31,7 @@ their saved launch configurations.
 
 Matching default Catalog sources recover an empty cache or older index without
 GitHub access. Explicit operator URL, branch and pin overrides remain intact.
-See the [release note](docs/releases/server-1.6.611.md),
+See the [release note](docs/releases/server-1.6.612.md),
 [Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
 [compatibility contract](COMPATIBILITY.md). Publication, API version resolution,
 browser submission and actual workload acceptance are separate evidence.
@@ -69,7 +70,7 @@ Engine-verified project contexts; a caller-supplied project header is not a gran
 Delegated terminal/log access requires the verified Host API audit capability
 and a compatible Linux Node Agent lifecycle. Open a Key's audit from its action
 menu. See the [API Key guide](docs/api-keys.md) for policy and audit contracts.
-Maintained CLI `0.6.20` propagates rejected requests as nonzero errors. Legacy `0.6.14` can silently exit zero; see [client compatibility](COMPATIBILITY.md#maintained-cli-error-reporting) and check HTTP status explicitly for automation.
+Maintained CLI `0.6.21` propagates rejected requests as nonzero errors. Legacy `0.6.14` can silently exit zero; see [client compatibility](COMPATIBILITY.md#maintained-cli-error-reporting) and check HTTP status explicitly for automation.
 
 ## Optional AI collaboration
 
@@ -95,7 +96,7 @@ docker run -d --name pasturestack-server --restart unless-stopped -p 8080:8080 \
   -v pasturestack-cattle:/var/lib/cattle \
   -v pasturestack-mysql:/var/lib/mysql \
   -v pasturestack-mysqllog:/var/log/mysql \
-  ghcr.io/pasturestack/server:v1.6.611
+  ghcr.io/pasturestack/server:v1.6.612
 ```
 
 For HTTPS termination at a reverse proxy, set the exact public origin:
@@ -103,7 +104,7 @@ For HTTPS termination at a reverse proxy, set the exact public origin:
 ```yaml
 services:
   pasturestack-server:
-    image: ghcr.io/pasturestack/server:v1.6.611
+    image: ghcr.io/pasturestack/server:v1.6.612
     restart: unless-stopped
     ports:
       - "8080:8080"

@@ -1,5 +1,22 @@
 # Compatibility Contract
 
+## Server v1.6.612 published
+
+Immutable image `ghcr.io/pasturestack/server:v1.6.612@sha256:d008a0db43e4cc52ebb3d5a3d0d497c2768b484dd1bb40bb98a3b7d17b153147`.
+Producer `5e6029ea7f5b320bdb5f408f397299512ac8f46f`. Engine 0.183.397 selects Node 0.13.40 and Host API 0.38.12.
+The independently published Node executable exposes its required Host API
+producer version; native CI exercises the exact verified Host API package.
+Server assembly rejects an old, empty, malformed or failing producer contract.
+Agent wrapper 1.2.37, Web Console 1.6.246 and Catalog Service 0.20.20 remain.
+
+The normal protected checks, final-image security checks, clean-volume startup
+and restart passed before publication. No applicable High/Critical, available
+fix or secret finding remained; exact vendor-unfixed reviews retain the raw
+scanner findings and do not imply full browser dependency scan coverage.
+Deployment and per-module business acceptance are separate evidence. Preserve
+the previous Server image/container, data volumes, operator overrides and
+module-native rollback transactions. See the [release note](docs/releases/server-1.6.612.md).
+
 ## Server v1.6.611 published
 
 Immutable image `ghcr.io/pasturestack/server:v1.6.611@sha256:1e6a3847b07bcf1617dc0d917537cf5ee6be62493f9a8ade914f2ef856a7aaee`.
