@@ -1,6 +1,12 @@
 # Server v1.6.612 candidate
 
+## Candidate boundary
+
 Prepared source only; no Server image or release has been published.
+New Server build, SBOM/security qualification and actual QA deployment remain
+required before claiming this candidate is accepted.
+
+## Verified component inputs
 
 Correct the Linux Node / Host API producer pairing discovered during the
 security cohort's real three-host QA. Node 0.13.39 installed alongside Host API
@@ -25,9 +31,8 @@ origin, MFA and API Key authorization behavior are unchanged.
 Node's native Linux producer test passed seven cases against actual Host API
 0.38.12. The Server package verifier passed the matching contract and negative
 controls on Linux. Engine's complete native JDK 25 and required CodeQL checks
-passed; exact artifact evidence belongs to its own release. New Server build,
-SBOM/security qualification and actual QA deployment remain required before
-claiming this candidate is accepted.
+passed; exact artifact evidence belongs to its own release. Server deployment
+and affected native/UI workflow acceptance remain separate from component CI.
 
 The 1.6.611 QA receipts separately qualify Default system Stack native upgrade,
 independent rollback/finish/restart, NFS cross-host writes and data retention,
