@@ -573,7 +573,7 @@ python3 scripts/test-web-console-sbom.py
 python3 server/security/test_web_console_sbom_scan.py
 
 require_marker "$release_dockerfile" \
-    'ARG SERVER_RELEASE_TAG=v1.6.611' \
+    'ARG SERVER_RELEASE_TAG=v1.6.612' \
     SERVER_INCREMENTAL_RELEASE_DEFAULT_MISSING
 require_marker "$release_dockerfile" \
     'org.opencontainers.image.version="${SERVER_RELEASE_TAG}"' \
@@ -615,14 +615,14 @@ for release_host_marker in \
         SERVER_HOST_API_PRODUCER_IDENTITY_MISSING
 done
 for release_node_marker in \
-    'ARG NODE_AGENT_VERSION=0.13.39' \
-    'ARG NODE_AGENT_COMMIT=e7eb552408b4b51e2ee07d390a7a9b407eaaa698' \
-    'ARG NODE_AGENT_PACKAGE_ID=e7eb552408b4b51e2ee07d390a7a9b40' \
-    'ARG NODE_AGENT_ARCHIVE_SHA256=00e224e36b83e7d67e9bd52a3edc0bedc0a4024021fca3114fd11f5e47251930' \
-    'ARG NODE_AGENT_BINARY_SHA256=729830dadb344417e33759c6185ad6617fd170a78b9d03fdd141224df3f201d6' \
+    'ARG NODE_AGENT_VERSION=0.13.40' \
+    'ARG NODE_AGENT_COMMIT=1dbc1de3f7e6e01cbd04ee6bc8f1fa9efc960775' \
+    'ARG NODE_AGENT_PACKAGE_ID=1dbc1de3f7e6e01cbd04ee6bc8f1fa9e' \
+    'ARG NODE_AGENT_ARCHIVE_SHA256=f18a8039406fba7bdeba4c8b3fa9c1c7b5cf75b87476b6ca85baf5ef77598708' \
+    'ARG NODE_AGENT_BINARY_SHA256=60568606462e3fd8e948fb798251d3bcedb86dbb4026b62f46809f4e958abc76' \
     'ARG NODE_AGENT_APPLY_SHA256=dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9' \
-    'ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=f0dd572eb1d72382d18dd366eaa45a40e05f1c83cb0c394f80c9e4b3c16fb004' \
-    'ARG NODE_AGENT_WINDOWS_BINARY_SHA256=e703f13f2f16782014acf77bb3ea6b461347dac6723686b5495fb50419b36db8' \
+    'ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=605b122679d12586fa37b40dcde44efc10c4e2c7d50c0dded444b76733b80faa' \
+    'ARG NODE_AGENT_WINDOWS_BINARY_SHA256=d7a7969992f807d0e1ab2601a8808697a06e58cb31a879630a30a27c333f71ff' \
     'ARG NODE_AGENT_WINDOWS_STARTUP_SHA256=e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca'; do
     require_marker "$release_dockerfile" "$release_node_marker" \
         SERVER_NODE_AGENT_PRODUCER_IDENTITY_MISSING
@@ -1141,21 +1141,21 @@ require_marker "$build_script" \
     '--file server/Dockerfile.web-compose-release' \
     SERVER_INCREMENTAL_RELEASE_BUILD_PATH_MISSING
 require_marker "$build_script" \
-    'image=${IMAGE:-pasturestack-validation/server:v1.6.611}' \
+    'image=${IMAGE:-pasturestack-validation/server:v1.6.612}' \
     SERVER_INCREMENTAL_RELEASE_BUILD_VERSION_MISSING
 require_marker "$build_script" \
-    'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.611}' \
+    'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.612}' \
     SERVER_INCREMENTAL_RELEASE_BUILD_DEFAULT_MISSING
 require_marker "$build_script" \
     'CATTLE_RANCHER_SERVER_VERSION="${server_release_tag}"' \
     SERVER_INCREMENTAL_RELEASE_BUILD_RUNTIME_VERSION_MISSING
 for release_engine_marker in \
-    'ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.396' \
+    'ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.397' \
     'ARG ORCHESTRATION_ENGINE_ARTIFACT=cattle.jar' \
-    'ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=d354acd16b575580cb0fa89384e69f1c03519aabfa905e9b0bc897e395b0769c' \
-    'ARG ORCHESTRATION_ENGINE_COMMIT=1f2012c0af91c7533d08da9d9ec8b2cba26f3d7d' \
+    'ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=86f7921d0fd0499e391cd96d63431832bf6ecdcfaf49b8309a7ec366b4df59c5' \
+    'ARG ORCHESTRATION_ENGINE_COMMIT=3cb7f67ab59175b987dd6ab757102a7817889bed' \
     'COPY --from=release_artifacts /out/orchestration-engine.jar /tmp/orchestration-engine.jar' \
-    'ARG ORCHESTRATION_ENGINE_VERSION=0.183.396' \
+    'ARG ORCHESTRATION_ENGINE_VERSION=0.183.397' \
     'sh /usr/share/cattle/verify-engine-archive.sh "${archive}" "${ORCHESTRATION_ENGINE_VERSION}" "${ORCHESTRATION_ENGINE_ARTIFACT_SHA256}"' \
     'cattle-resources-${ORCHESTRATION_ENGINE_VERSION}.jar' \
     'cattle-app-config-${ORCHESTRATION_ENGINE_VERSION}.jar' \
@@ -1174,10 +1174,10 @@ for release_engine_marker in \
         SERVER_INCREMENTAL_ENGINE_REPLACEMENT_MISSING
 done
 for release_engine_build_marker in \
-    'orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.396}' \
+    'orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.397}' \
     'orchestration_engine_artifact=${ORCHESTRATION_ENGINE_ARTIFACT:-cattle.jar}' \
-    'orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-d354acd16b575580cb0fa89384e69f1c03519aabfa905e9b0bc897e395b0769c}' \
-    'orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-1f2012c0af91c7533d08da9d9ec8b2cba26f3d7d}' \
+    'orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-86f7921d0fd0499e391cd96d63431832bf6ecdcfaf49b8309a7ec366b4df59c5}' \
+    'orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-3cb7f67ab59175b987dd6ab757102a7817889bed}' \
     'CATTLE_CATTLE_VERSION="${orchestration_engine_release_tag}"' \
     'cattle-resources-${ORCHESTRATION_ENGINE_VERSION}.jar' \
     '< "${server_dir}/artifacts/verify-engine-archive.sh"'; do
@@ -1701,10 +1701,10 @@ fi
 if grep -Fxq '## Current source candidate' README.md; then
     for candidate_readme_marker in \
         '<a id="current-release"></a>' \
-        'Server `v1.6.611` is a prepared source candidate, not a published image.' \
+        'Server `v1.6.612` is a prepared source candidate, not a published image.' \
         'run them only after its official release' \
         'This candidate is not yet available' \
-        'ghcr.io/pasturestack/server:v1.6.611'; do
+        'ghcr.io/pasturestack/server:v1.6.612'; do
         require_marker README.md "$candidate_readme_marker" \
             SERVER_CURRENT_CANDIDATE_README_MISSING
     done
@@ -2332,7 +2332,7 @@ done
 jq -e '
   ["CVE-2026-107928","CVE-2026-107929","CVE-2026-86409","CVE-2026-86410","CVE-2026-86412","CVE-2026-86414","CVE-2026-87862","CVE-2026-87863","CVE-2026-87864","CVE-2026-87865","CVE-2026-92386","CVE-2026-92387","CVE-2026-92388","CVE-2026-92389","CVE-2026-92390","CVE-2026-92391","CVE-2026-92392","CVE-2026-94266"] as $curl_fixed_cves
   |   .["@context"] == "https://openvex.dev/ns/v0.2.0"
-  and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.611"
+  and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.612"
   and (.statements | length) == 59
   and ([.statements[] | select(.vulnerability.name == "CVE-2026-82560")] | length) == 1
   and any(.statements[];
@@ -2405,7 +2405,7 @@ jq -r '
   | @tsv
 ' "$runtime_vendor_pending" | LC_ALL=C sort -u >"$vendor_pending_fixture"
 bash "$vendor_pending_validator" "$runtime_vendor_pending" \
-    "$vendor_pending_fixture" v1.6.611 >/dev/null
+    "$vendor_pending_fixture" v1.6.612 >/dev/null
 bash scripts/test-vendor-pending-findings.sh >/dev/null
 rm -f "$vendor_pending_fixture"
 trap - EXIT
@@ -2495,7 +2495,7 @@ for release_readback_contract in \
 done
 
 for native_asset_marker in \
-    'ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/805959870' \
+    'ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/806498063' \
     'ARG COMPOSE_EXECUTOR_ASSET_API_URL=https://api.github.com/repos/PastureStack/compose-cli/releases/assets/805738586' \
     'ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/802787031' \
     'ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/802787016'; do
@@ -2509,4 +2509,4 @@ require_marker server/artifacts/fetch-server-component.sh 'Component response mu
 # Execute the shared archive verifier controls before starting an image build.
 python3 -B "$repo_root/scripts/test-engine-archive-contract.py"
 
-printf 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.611 base=v1.6.460 engine=0.183.396 web_console=1.6.246 catalog_service=0.20.20 webhook_automation_service=0.10.7 authentication_service=0.4.48 curl=8.18.0-1ubuntu2.8 freemarker=2.3.35 artifact_scan=required vendor_pending=exact-set role_matrix=qa-required locale_layout=qa-required\n'
+printf 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.612 base=v1.6.460 engine=0.183.397 web_console=1.6.246 catalog_service=0.20.20 webhook_automation_service=0.10.7 authentication_service=0.4.48 curl=8.18.0-1ubuntu2.8 freemarker=2.3.35 artifact_scan=required vendor_pending=exact-set role_matrix=qa-required locale_layout=qa-required\n'

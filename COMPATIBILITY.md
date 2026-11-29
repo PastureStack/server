@@ -1,5 +1,15 @@
 # Compatibility Contract
 
+## Server v1.6.611 published
+
+Immutable image `ghcr.io/pasturestack/server:v1.6.611@sha256:1e6a3847b07bcf1617dc0d917537cf5ee6be62493f9a8ade914f2ef856a7aaee`.
+Producer `52b099ecd7265d31f35afbc3797ed4025daf4a7e`. QA startup and restart
+passed with three preserved volumes and operator settings. Both phases completed
+170 exact Catalog API reads against the release pin. Native system Stack and
+NFS/LB acceptance is scoped to its actual module receipts. Linux Node 0.13.39
+rejects Host API 0.38.12; the pairing requires the separately prepared 1.6.612
+correction. See its release note before claiming Host API availability.
+
 ## Server v1.6.609 published
 
 Immutable image `ghcr.io/pasturestack/server:v1.6.609@sha256:ac237e999c735e93ad309f7bc57f346b0063cf5fe62e0930e6ff1bbd34f6641c`.

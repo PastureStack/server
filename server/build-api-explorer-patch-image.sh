@@ -14,15 +14,15 @@ if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
 fi
 
 revision=${PASTURESTACK_SERVER_REVISION:-$(git rev-parse HEAD)}
-server_release_tag=${SERVER_RELEASE_TAG:-v1.6.611}
+server_release_tag=${SERVER_RELEASE_TAG:-v1.6.612}
 source_date_epoch=${SOURCE_DATE_EPOCH:-$(git show -s --format=%ct HEAD)}
 base_image=${BASE_IMAGE:-ghcr.io/pasturestack/server:v1.6.460@sha256:c855af8aea232dacc5bb6df68e2271d482c68b53c43ab0c108ec19118f5ab403}
 orchestration_engine_release_base_url=${ORCHESTRATION_ENGINE_RELEASE_BASE_URL:-https://github.com/PastureStack/orchestration-engine/releases/download}
-orchestration_engine_asset_api_url=${ORCHESTRATION_ENGINE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/805959870}
-orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.396}
+orchestration_engine_asset_api_url=${ORCHESTRATION_ENGINE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/806498063}
+orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.397}
 orchestration_engine_artifact=${ORCHESTRATION_ENGINE_ARTIFACT:-cattle.jar}
-orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-d354acd16b575580cb0fa89384e69f1c03519aabfa905e9b0bc897e395b0769c}
-orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-1f2012c0af91c7533d08da9d9ec8b2cba26f3d7d}
+orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-86f7921d0fd0499e391cd96d63431832bf6ecdcfaf49b8309a7ec366b4df59c5}
+orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-3cb7f67ab59175b987dd6ab757102a7817889bed}
 orchestration_engine_version=${orchestration_engine_release_tag#v}
 engine_readonly_schema_sha256=${ENGINE_READONLY_SCHEMA_SHA256:-7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233}
 engine_restricted_schema_sha256=${ENGINE_RESTRICTED_SCHEMA_SHA256:-f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51}
@@ -35,15 +35,15 @@ host_api_package_id=${HOST_API_PACKAGE_ID:-7283936664b1e1783547a8c80117e8db}
 host_api_binary_sha256=${HOST_API_BINARY_SHA256:-a9bd3018172a3a988b2202fdb330c47d6744d647403669e1ca74bc5cbbe27e68}
 host_api_apply_sha256=${HOST_API_APPLY_SHA256:-8a21f63099832afb571755011bbcf8d97710994a50c419b20700cbc31efced0f}
 host_api_commit=${HOST_API_COMMIT:-7283936664b1e1783547a8c80117e8db8e4c301c}
-node_agent_version=${NODE_AGENT_VERSION:-0.13.39}
+node_agent_version=${NODE_AGENT_VERSION:-0.13.40}
 node_agent_release_base_url=${NODE_AGENT_RELEASE_BASE_URL:-https://github.com/PastureStack/node-agent/releases/download}
-node_agent_commit=${NODE_AGENT_COMMIT:-e7eb552408b4b51e2ee07d390a7a9b407eaaa698}
+node_agent_commit=${NODE_AGENT_COMMIT:-1dbc1de3f7e6e01cbd04ee6bc8f1fa9efc960775}
 node_agent_package_id=${NODE_AGENT_PACKAGE_ID:-${node_agent_commit:0:32}}
-node_agent_archive_sha256=${NODE_AGENT_ARCHIVE_SHA256:-00e224e36b83e7d67e9bd52a3edc0bedc0a4024021fca3114fd11f5e47251930}
-node_agent_binary_sha256=${NODE_AGENT_BINARY_SHA256:-729830dadb344417e33759c6185ad6617fd170a78b9d03fdd141224df3f201d6}
+node_agent_archive_sha256=${NODE_AGENT_ARCHIVE_SHA256:-f18a8039406fba7bdeba4c8b3fa9c1c7b5cf75b87476b6ca85baf5ef77598708}
+node_agent_binary_sha256=${NODE_AGENT_BINARY_SHA256:-60568606462e3fd8e948fb798251d3bcedb86dbb4026b62f46809f4e958abc76}
 node_agent_apply_sha256=${NODE_AGENT_APPLY_SHA256:-dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9}
-node_agent_windows_archive_sha256=${NODE_AGENT_WINDOWS_ARCHIVE_SHA256:-f0dd572eb1d72382d18dd366eaa45a40e05f1c83cb0c394f80c9e4b3c16fb004}
-node_agent_windows_binary_sha256=${NODE_AGENT_WINDOWS_BINARY_SHA256:-e703f13f2f16782014acf77bb3ea6b461347dac6723686b5495fb50419b36db8}
+node_agent_windows_archive_sha256=${NODE_AGENT_WINDOWS_ARCHIVE_SHA256:-605b122679d12586fa37b40dcde44efc10c4e2c7d50c0dded444b76733b80faa}
+node_agent_windows_binary_sha256=${NODE_AGENT_WINDOWS_BINARY_SHA256:-d7a7969992f807d0e1ab2601a8808697a06e58cb31a879630a30a27c333f71ff}
 node_agent_windows_startup_sha256=${NODE_AGENT_WINDOWS_STARTUP_SHA256:-e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca}
 per_host_subnet_version=${PER_HOST_SUBNET_VERSION:-0.2.6}
 per_host_subnet_release_base_url=${PER_HOST_SUBNET_RELEASE_BASE_URL:-https://github.com/PastureStack/per-host-subnet/releases/download}
@@ -134,7 +134,7 @@ usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c33
 usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}
 supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'
 newest_docker_version=v29.10.1
-image=${IMAGE:-pasturestack-validation/server:v1.6.611}
+image=${IMAGE:-pasturestack-validation/server:v1.6.612}
 build_options=()
 
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]]

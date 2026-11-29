@@ -53,6 +53,14 @@ if [[ $# == 8 ]]; then
         node-agent) expected_version="node-agent version v$8" ;;
     esac
     test "$("$root/bin/$component" --version)" = "$expected_version"
+    if [[ "$component" == node-agent && -n ${EXPECTED_HOST_API_PRODUCER_VERSION:-} ]]; then
+        [[ "$EXPECTED_HOST_API_PRODUCER_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+        # Read the producer contract from the hash-verified executable itself.
+        # Independent correct version strings must not hide an incompatible pair.
+        producer_version=$("$root/bin/$component" --host-api-producer-version)
+        test "$producer_version" = "$EXPECTED_HOST_API_PRODUCER_VERSION"
+        printf 'NODE_HOST_API_CONTRACT_OK host_api=%s\n' "$EXPECTED_HOST_API_PRODUCER_VERSION"
+    fi
     printf 'AGENT_NESTED_BINARY_OK component=%s go=%s version=%s\n' "$component" "$7" "$8"
 fi
 printf 'AGENT_PRODUCER_PACKAGE_OK component=%s package_id=%s\n' "$component" "$root"

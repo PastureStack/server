@@ -333,6 +333,36 @@ class ComponentRecipeTest(unittest.TestCase):
                 else:
                     self.assertFalse(trace.exists(), "invalid metadata must fail before executing even the owned script")
 
+    @unittest.skipUnless(os.name == "posix", "The producer executable contract uses the Linux source gate")
+    def test_packaged_node_must_admit_the_selected_host_api_producer(self):
+        verifier = ROOT / "server/artifacts/verify-agent-package.sh"
+        source = hashlib.sha1(b"unit-fixture-node-host-contract").hexdigest()
+        metadata = "owned-fixture: go1.27.4\n" + "".join(
+            "\tbuild\t" + key + "=" + value + "\n" for key, value in {
+                "CGO_ENABLED": "0", "GOOS": "linux", "GOARCH": "amd64", "GOAMD64": "v1",
+                "vcs.revision": source, "vcs.modified": "false"}.items())
+        for reported, exit_code, accepted in (("0.38.12", 0, True), ("0.38.11", 0, False),
+                                               ("", 0, False), ("0.38.12-extra", 0, False),
+                                               ("0.38.12", 9, False)):
+            with self.subTest(reported=reported, exit_code=exit_code), tempfile.TemporaryDirectory() as temporary:
+                directory = Path(temporary)
+                script = ("#!/bin/sh\ncase \"$1\" in\n"
+                          "--version) printf '%s\\n' 'node-agent version v0.13.40';;\n"
+                          "--host-api-producer-version) printf '%s\\n' " + shlex.quote(reported) +
+                          "; exit " + str(exit_code) + ";;\n*) exit 3;;\nesac\n").encode()
+                values = self.producer_archive(directory, component="node-agent", binary_script=script)
+                commands = directory / "commands"; commands.mkdir()
+                fake_go = commands / "go"
+                fake_go.write_text("#!/bin/sh\nprintf '%s' " + shlex.quote(metadata) + "\n", encoding="utf-8")
+                fake_go.chmod(0o755)
+                environment = dict(os.environ, PATH=str(commands) + os.pathsep + os.environ["PATH"],
+                                   EXPECTED_HOST_API_PRODUCER_VERSION="0.38.12")
+                result = subprocess.run(["bash", str(verifier), "node-agent", *map(str, values),
+                                         source, "1.27.4", "0.13.40"], env=environment,
+                                        text=True, capture_output=True)
+                self.assertEqual(accepted, result.returncode == 0, result.stderr)
+                self.assertEqual(accepted, "NODE_HOST_API_CONTRACT_OK host_api=0.38.12" in result.stdout)
+
     @unittest.skipUnless(os.name == "posix", "Build-only pruning uses the Linux source gate")
     def test_build_only_pruning_preserves_active_aliases_other_packages_and_rejects_unsafe_targets(self):
         helper = ROOT / "server/artifacts/prune-superseded-agent-packages.sh"

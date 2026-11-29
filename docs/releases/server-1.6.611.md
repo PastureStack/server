@@ -1,4 +1,4 @@
-# Server v1.6.611 candidate
+# Server v1.6.611
 
 Refresh the affected runtime security components and bundle the matching
 Catalog source. Existing operator settings, named volumes, firewall backend,
@@ -79,3 +79,7 @@ and unrelated AWS/KVM acceptance are outside this QA release qualification.
 ## Storage template correction
 
 Storage templates v0.11.3 (numeric revision 5) retain the published NFS/EBS/EFS driver v0.11.2 images and align the shared host/container volume root. The previous asymmetric bind could return a mountpoint that did not exist in Docker's host namespace. No existing directory or remote data is removed or moved. The release bundle preserves all old revisions and adds the three corrected exact revisions. Native NFS attachment, mounted-data and lifecycle acceptance must qualify this correction separately; AWS deployment is not inferred from NFS.
+
+## Publication and scoped QA
+
+Immutable image `ghcr.io/pasturestack/server:v1.6.611@sha256:1e6a3847b07bcf1617dc0d917537cf5ee6be62493f9a8ade914f2ef856a7aaee`. Producer `52b099ecd7265d31f35afbc3797ed4025daf4a7e`. QA8080 startup and restart passed; both phases completed 170 exact Catalog API reads. Default native system Stack and NFS/LB evidence is separate from the newly discovered Node 0.13.39 / Host API 0.38.12 admission mismatch. That mismatch is corrected in the prepared 1.6.612 release, not claimed fixed by 1.6.611.
