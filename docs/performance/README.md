@@ -20,7 +20,7 @@ evidence is not a performance benchmark; measure the actual workload.
 ```yaml
 services:
   pasturestack-server:
-    image: ghcr.io/pasturestack/server:v1.6.609
+    image: ghcr.io/pasturestack/server:v1.6.611
     restart: unless-stopped
     ports:
       - "8080:8080"

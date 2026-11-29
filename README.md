@@ -13,40 +13,27 @@ upstream history, authorship, licenses, and notices.
 
 ## Current release
 
-[Server v1.6.609](https://github.com/PastureStack/server/releases/tag/v1.6.609)
-packages Engine `v0.183.395`, Web Console `1.6.246`, optional Bridge `0.2.37`,
-and Compose `0.14.46`. New node registrations use Agent `v1.2.36`.
-Host Provisioner `v0.39.12` retires verified legacy registrations on upgrade.
+[Server v1.6.611](https://github.com/PastureStack/server/releases/tag/v1.6.611)
+packages Engine `v0.183.396`, Web Console `1.6.246`, Compose `0.14.47`,
+Host API `0.38.12`, Agent wrapper `v1.2.37` and optional Bridge `0.2.37`.
+It includes the reviewed
+Go 1.27.4 and Ubuntu security rebuilds. The Linux Node / Host API admission
+correction is prepared in [1.6.612](docs/releases/server-1.6.612.md); it must be
+published and adopted before that pairing is considered accepted.
 
-API Explorer `1.1.22` provides responsive request dialogs with clear field
-labels, inset controls and a reachable action footer. English and Traditional
-Chinese are supported; request semantics and API field identities are preserved.
+Catalog Service `v0.20.20` loads the verified bundled Catalog and retains
+historical revisions. Storage revision 5 aligns the NFS/EBS/EFS host and
+container volume roots without moving data. Managed LB `v0.9.36` contains
+HAProxy `3.4.9` and AWS-LC `5.15.0`. Existing system services require their
+native upgrade transactions; replacing the Server image alone does not update
+their saved launch configurations.
 
-Managed load-balancer image candidates use parsed image identity in Stack rows
-and service details, preserving custom images and digest pins. Native image
-upgrades preserve the previous primary and secondary launch configurations. Separately saved
-service-level metadata keeps its existing semantics. The LB editor retains
-existing labels during initialization and settings owned by other controls.
-A deployed nonempty dependent-sidekick case passed independent rollback and
-finish transactions with mounted data preserved; this does not qualify every
-secondary topology. See the
-[rollback boundary](docs/upgrades/README.md#native-load-balancer-upgrade-and-rollback).
-
-Catalog Service `v0.20.20` loads the verified default Catalog bundled in the
-image. It exposes the read-only legacy Container Crontab revision 3/4 path for
-in-place upgrades while retaining the service key, metadata checks and settings.
-New load balancers use Load Balancer Service `v0.9.35` with HAProxy `3.4.8`.
-Matching default sources recover an empty cache or older index without GitHub
-access or a manual source import. Custom sources retain their configured URL,
-branch, pin and access policy.
-
-An image update preserves an explicit operator Catalog pin. Installations that
-retain `CATTLE_CATALOG_URL` must select this release's reviewed pin to load
-these compatibility revisions. Clean installations use the new bundled defaults.
-See the [release note](docs/releases/server-1.6.609.md),
-[Catalog pin and lifecycle upgrade steps](docs/upgrades/README.md#legacy-container-crontab-migration)
-and [compatibility contract](COMPATIBILITY.md). Workload deployment acceptance
-remains separate from the publication checks.
+Matching default Catalog sources recover an empty cache or older index without
+GitHub access. Explicit operator URL, branch and pin overrides remain intact.
+See the [release note](docs/releases/server-1.6.611.md),
+[Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
+[compatibility contract](COMPATIBILITY.md). Publication, API version resolution,
+browser submission and actual workload acceptance are separate evidence.
 
 ## Component capabilities
 
@@ -108,7 +95,7 @@ docker run -d --name pasturestack-server --restart unless-stopped -p 8080:8080 \
   -v pasturestack-cattle:/var/lib/cattle \
   -v pasturestack-mysql:/var/lib/mysql \
   -v pasturestack-mysqllog:/var/log/mysql \
-  ghcr.io/pasturestack/server:v1.6.609
+  ghcr.io/pasturestack/server:v1.6.611
 ```
 
 For HTTPS termination at a reverse proxy, set the exact public origin:
@@ -116,7 +103,7 @@ For HTTPS termination at a reverse proxy, set the exact public origin:
 ```yaml
 services:
   pasturestack-server:
-    image: ghcr.io/pasturestack/server:v1.6.609
+    image: ghcr.io/pasturestack/server:v1.6.611
     restart: unless-stopped
     ports:
       - "8080:8080"
