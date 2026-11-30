@@ -202,6 +202,13 @@ exactly match the complete `component_assets` list in
 Every asset is verified against its SHA-256 value. Without this directory, the
 same hashes verify the versioned HTTPS release assets.
 
+## Security evidence
+
+Release SBOMs, raw findings and package-scoped dispositions describe different
+boundaries. [Browser coverage and pending fixes](docs/security/browser-dependency-coverage.md)
+records incomplete browser inputs and official distribution patch status.
+A successful lookup or zero finding count does not establish full coverage.
+
 ## Language and licensing
 
 The console packages thirteen locales, including Traditional Chinese for Taiwan.
