@@ -535,7 +535,7 @@ require_marker "$release_dockerfile" \
     SERVER_INCREMENTAL_RELEASE_BASE_MISSING
 for web_sbom_release_marker in \
     'COPY --chmod=0755 artifacts/verify-web-console-sbom.py /usr/local/bin/verify-web-console-sbom' \
-    'ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.246-runtime.cdx.json' \
+    'ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.249-runtime.cdx.json' \
     '"${WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT}" "${WEB_CONSOLE_RUNTIME_SBOM_SHA256}" "${web_sbom}";' \
     '--lock-sha256 "${WEB_CONSOLE_LOCK_SHA256}" --archive "${web_archive}"' \
     '--webmcp-ceiling enabled;' \
@@ -573,7 +573,7 @@ python3 scripts/test-web-console-sbom.py
 python3 server/security/test_web_console_sbom_scan.py
 
 require_marker "$release_dockerfile" \
-    'ARG SERVER_RELEASE_TAG=v1.6.612' \
+    'ARG SERVER_RELEASE_TAG=v1.6.613' \
     SERVER_INCREMENTAL_RELEASE_DEFAULT_MISSING
 require_marker "$release_dockerfile" \
     'org.opencontainers.image.version="${SERVER_RELEASE_TAG}"' \
@@ -631,22 +631,22 @@ require_marker "$publish_workflow" \
     'bash source/server/artifacts/verify-host-api-package.sh' \
     SERVER_HOST_API_PRODUCER_RELEASE_CHECK_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_RELEASE_TAG=1.6.246' \
+    'ARG WEB_CONSOLE_RELEASE_TAG=1.6.249' \
     SERVER_INCREMENTAL_WEB_CONSOLE_VERSION_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.246.tar.gz' \
+    'ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.249.tar.gz' \
     SERVER_INCREMENTAL_WEB_CONSOLE_ARTIFACT_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_ARTIFACT_SHA256=43fbf48ac556d9f798aed6d8f132c4f1fd5f906c561efd7d4dbd4a4ac2576eec' \
+    'ARG WEB_CONSOLE_ARTIFACT_SHA256=6a20dde400e76487ab2702974b8c00b57d2d613809b7da59609bd291354f3db2' \
     SERVER_INCREMENTAL_WEB_CONSOLE_HASH_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_COMMIT=e59bfb76e90a0da24508ec447637d6cf87f8abf8' \
+    'ARG WEB_CONSOLE_COMMIT=25a2ec9d65a490a38905fe2f5f2e2f25b480e064' \
     SERVER_INCREMENTAL_WEB_CONSOLE_COMMIT_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_LOCK_SHA256=4226ad96deb75bb9efa831a7a5a58a22302cdf6da8e3142c3d32abdb2c3517a0' \
+    'ARG WEB_CONSOLE_LOCK_SHA256=c11e1761582fc9aa9011eb69ab47ace23cedb4ed14f006f0d1675df3613b4305' \
     SERVER_INCREMENTAL_WEB_CONSOLE_LOCK_HASH_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=c15801e3fc224a1e574f0661f9c0bd3baa6a0821259b013102b6eacc4d6eec2e' \
+    'ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=c6d75164fbaee5653d1fb45e799f1788b0b31b868543f706ded9bb3b3039a206' \
     SERVER_INCREMENTAL_WEB_CONSOLE_SBOM_HASH_MISSING
 require_marker "$release_dockerfile" \
     "grep -aF 'hostsPage.permissionDenied'" \
@@ -655,22 +655,22 @@ require_marker "$release_dockerfile" \
     '"hostsPage.permissionDenied":"您沒有權限在此環境中新增主機。"' \
     SERVER_INCREMENTAL_WEB_CONSOLE_ZH_TW_PERMISSION_MESSAGE_MISSING
 require_marker "$build_script" \
-    'web_console_commit=${WEB_CONSOLE_COMMIT:-e59bfb76e90a0da24508ec447637d6cf87f8abf8}' \
+    'web_console_commit=${WEB_CONSOLE_COMMIT:-25a2ec9d65a490a38905fe2f5f2e2f25b480e064}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_COMMIT_MISSING
 require_marker "$build_script" \
-    'web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.246}' \
+    'web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.249}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_VERSION_MISSING
 require_marker "$build_script" \
-    'web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.246.tar.gz}' \
+    'web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.249.tar.gz}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_ARTIFACT_MISSING
 require_marker "$build_script" \
-    'web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-43fbf48ac556d9f798aed6d8f132c4f1fd5f906c561efd7d4dbd4a4ac2576eec}' \
+    'web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-6a20dde400e76487ab2702974b8c00b57d2d613809b7da59609bd291354f3db2}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_HASH_MISSING
 require_marker "$build_script" \
-    'web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-4226ad96deb75bb9efa831a7a5a58a22302cdf6da8e3142c3d32abdb2c3517a0}' \
+    'web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-c11e1761582fc9aa9011eb69ab47ace23cedb4ed14f006f0d1675df3613b4305}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_LOCK_HASH_MISSING
 require_marker "$build_script" \
-    'web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-c15801e3fc224a1e574f0661f9c0bd3baa6a0821259b013102b6eacc4d6eec2e}' \
+    'web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-c6d75164fbaee5653d1fb45e799f1788b0b31b868543f706ded9bb3b3039a206}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_SBOM_HASH_MISSING
 require_marker "$release_dockerfile" \
     'ARG CATALOG_SERVICE_VERSION=0.20.20' \
@@ -1141,21 +1141,21 @@ require_marker "$build_script" \
     '--file server/Dockerfile.web-compose-release' \
     SERVER_INCREMENTAL_RELEASE_BUILD_PATH_MISSING
 require_marker "$build_script" \
-    'image=${IMAGE:-pasturestack-validation/server:v1.6.612}' \
+    'image=${IMAGE:-pasturestack-validation/server:v1.6.613}' \
     SERVER_INCREMENTAL_RELEASE_BUILD_VERSION_MISSING
 require_marker "$build_script" \
-    'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.612}' \
+    'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.613}' \
     SERVER_INCREMENTAL_RELEASE_BUILD_DEFAULT_MISSING
 require_marker "$build_script" \
     'CATTLE_RANCHER_SERVER_VERSION="${server_release_tag}"' \
     SERVER_INCREMENTAL_RELEASE_BUILD_RUNTIME_VERSION_MISSING
 for release_engine_marker in \
-    'ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.397' \
+    'ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.398' \
     'ARG ORCHESTRATION_ENGINE_ARTIFACT=cattle.jar' \
-    'ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=86f7921d0fd0499e391cd96d63431832bf6ecdcfaf49b8309a7ec366b4df59c5' \
-    'ARG ORCHESTRATION_ENGINE_COMMIT=3cb7f67ab59175b987dd6ab757102a7817889bed' \
+    'ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=a5b8631dc07321e956fb9011d1482a6c5fd14d10f4ee8e641abdc1b9603fb4b6' \
+    'ARG ORCHESTRATION_ENGINE_COMMIT=39ab64f8b8d5f0ab289db813215667431b09c53f' \
     'COPY --from=release_artifacts /out/orchestration-engine.jar /tmp/orchestration-engine.jar' \
-    'ARG ORCHESTRATION_ENGINE_VERSION=0.183.397' \
+    'ARG ORCHESTRATION_ENGINE_VERSION=0.183.398' \
     'sh /usr/share/cattle/verify-engine-archive.sh "${archive}" "${ORCHESTRATION_ENGINE_VERSION}" "${ORCHESTRATION_ENGINE_ARTIFACT_SHA256}"' \
     'cattle-resources-${ORCHESTRATION_ENGINE_VERSION}.jar' \
     'cattle-app-config-${ORCHESTRATION_ENGINE_VERSION}.jar' \
@@ -1174,10 +1174,10 @@ for release_engine_marker in \
         SERVER_INCREMENTAL_ENGINE_REPLACEMENT_MISSING
 done
 for release_engine_build_marker in \
-    'orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.397}' \
+    'orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.398}' \
     'orchestration_engine_artifact=${ORCHESTRATION_ENGINE_ARTIFACT:-cattle.jar}' \
-    'orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-86f7921d0fd0499e391cd96d63431832bf6ecdcfaf49b8309a7ec366b4df59c5}' \
-    'orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-3cb7f67ab59175b987dd6ab757102a7817889bed}' \
+    'orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-a5b8631dc07321e956fb9011d1482a6c5fd14d10f4ee8e641abdc1b9603fb4b6}' \
+    'orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-39ab64f8b8d5f0ab289db813215667431b09c53f}' \
     'CATTLE_CATTLE_VERSION="${orchestration_engine_release_tag}"' \
     'cattle-resources-${ORCHESTRATION_ENGINE_VERSION}.jar' \
     '< "${server_dir}/artifacts/verify-engine-archive.sh"'; do
@@ -1311,8 +1311,8 @@ require_marker "$dockerfile" \
 # official updated package and independently pinned bytes.
 for bootstrap_dockerfile in "$dockerfile" "$core_dockerfile" "$release_dockerfile"; do
     if [ "$bootstrap_dockerfile" = "$release_dockerfile" ]; then
-        ca_bootstrap_url='https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.04.2_all.deb'
-        ca_bootstrap_hash='a7e3bf769aec16ba21ca39cba180d6d311dafcbae68346a05f137c5cc26c9ca6'
+        ca_bootstrap_url='https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1_all.deb'
+        ca_bootstrap_hash='58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a'
     else
         ca_bootstrap_url='https://snapshot.ubuntu.com/ubuntu/20261104T000000Z/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.04.1_all.deb'
         ca_bootstrap_hash='5b6326f1932cfd7be57130561dc78192f09ed9f58bfbe6606ed0c50510c3b6cd'
@@ -1364,21 +1364,23 @@ require_marker "$dockerfile" \
 # These checks own the current assembly; the historical patch recipe above
 # remains pinned to the original 1.1.18 artifact.
 for current_lb_default_marker in \
-    'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.36' \
-    'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.36' \
-    'COPY artifacts/compose/ /usr/share/cattle/compose/'; do
+    'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.38' \
+    'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.38' \
+    'COPY artifacts/compose/ /usr/share/cattle/compose/' \
+    'ENV DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UPGRADE=ghcr.io/pasturestack/load-balancer-service:v0.9.38'; do
     require_marker "$release_dockerfile" "$current_lb_default_marker" SERVER_CURRENT_LB_DEFAULT_MISSING
 done
 for current_lb_runtime_marker in \
-    'DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.36' \
-    'DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.36' \
+    'DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.38' \
+    'DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.38' \
     'test -z "${CATTLE_LB_INSTANCE_IMAGE:-}${CATTLE_LB_INSTANCE_IMAGE_UUID:-}${RC16_LB_INSTANCE_IMAGE:-}${RC16_LB_INSTANCE_IMAGE_UUID:-}"' \
-    'test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE" = ghcr.io/pasturestack/load-balancer-service:v0.9.36' \
-    'test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID" = docker:ghcr.io/pasturestack/load-balancer-service:v0.9.36' \
-    'test "$(grep -Fxc "  image: ghcr.io/pasturestack/load-balancer-service:v0.9.36" /usr/share/cattle/compose/docker-compose.yml)" = 2'; do
+    'test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE" = ghcr.io/pasturestack/load-balancer-service:v0.9.38' \
+    'test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID" = docker:ghcr.io/pasturestack/load-balancer-service:v0.9.38' \
+    'test "$(grep -Fxc "  image: ghcr.io/pasturestack/load-balancer-service:v0.9.38" /usr/share/cattle/compose/docker-compose.yml)" = 2' \
+    'test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UPGRADE" = ghcr.io/pasturestack/load-balancer-service:v0.9.38'; do
     require_marker "$build_script" "$current_lb_runtime_marker" SERVER_CURRENT_LB_RUNTIME_GATE_MISSING
 done
-if [ "$(grep -Fxc '  image: ghcr.io/pasturestack/load-balancer-service:v0.9.36' server/artifacts/compose/docker-compose.yml)" -ne 2 ]; then
+if [ "$(grep -Fxc '  image: ghcr.io/pasturestack/load-balancer-service:v0.9.38' server/artifacts/compose/docker-compose.yml)" -ne 2 ]; then
     echo SERVER_CURRENT_LB_COMPOSE_REFERENCE_MISMATCH >&2
     exit 1
 fi
@@ -1698,17 +1700,17 @@ if ! grep -Fqi 'keep all three named volumes' README.md; then
     exit 1
 fi
 # The earlier install proof validates the actual candidate/published body and identities.
-if grep -Fxq '## Current source candidate' README.md; then
+if grep -Eq $'^## Current source candidate\r?$' README.md; then
     for candidate_readme_marker in \
         '<a id="current-release"></a>' \
-        'Server `v1.6.612` is a prepared source candidate, not a published image.' \
+        'Server `v1.6.613` is a prepared source candidate, not a published image.' \
         'run them only after its official release' \
         'This candidate is not yet available' \
-        'ghcr.io/pasturestack/server:v1.6.612'; do
+        'ghcr.io/pasturestack/server:v1.6.613'; do
         require_marker README.md "$candidate_readme_marker" \
             SERVER_CURRENT_CANDIDATE_README_MISSING
     done
-elif grep -Fxq '## Current release' README.md; then
+elif grep -Eq $'^## Current release\r?$' README.md; then
     require_marker README.md '## Current release' SERVER_CURRENT_PUBLISHED_README_MISSING
 else
     echo SERVER_CURRENT_README_STATUS_MISSING >&2
@@ -1873,7 +1875,9 @@ for release_curl_security_marker in \
     'FROM ${UBUNTU_SECURITY_IMAGE} AS runtime_security_packages' \
     'ARG UBUNTU_RUNTIME_SECURITY_SNAPSHOT=20261002T000000Z' \
     'ARG CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.8' \
-    'ARG OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.7' \
+    'ARG OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8' \
+    'ARG UBUNTU_CURRENT_SECURITY_SNAPSHOT=20261203T200000Z' \
+    'PASTURESTACK_SECURITY_SNAPSHOT=${UBUNTU_CURRENT_SECURITY_SNAPSHOT}' \
     'COPY --from=runtime_security_packages /out/ /tmp/pasturestack-runtime-security/' \
     'sha256sum -c SHA256SUMS' \
     'dpkg -i packages/*.deb' \
@@ -1885,7 +1889,7 @@ for release_curl_security_marker in \
     'sha256sum -c /usr/share/pasturestack/security/openssl-runtime.sha256' \
     'ENV PASTURESTACK_OPENSSL_VERSION=3.5.5' \
     'ENV PASTURESTACK_OPENSSL_PACKAGE_VERSION=${OPENSSL_PACKAGE_VERSION}' \
-    'ENV PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=${UBUNTU_RUNTIME_SECURITY_SNAPSHOT}'; do
+    'ENV PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=${UBUNTU_CURRENT_SECURITY_SNAPSHOT}'; do
     require_marker "$release_dockerfile" "$release_curl_security_marker" \
         SERVER_INCREMENTAL_CURL_SECURITY_REFRESH_MISSING
 done
@@ -1928,9 +1932,9 @@ for release_curl_official_deb_marker in \
         SERVER_CURL_OFFICIAL_FIXED_DEB_PIN_MISSING
 done
 for release_libdbi_security_marker in \
-    'ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.4' \
-    'ADD --checksum=sha256:3040f61cc06ebf363e5895db4cc2c7a2db8951296d39d4ef5fa0fc3fd364654e' \
-    'https://security.ubuntu.com/ubuntu/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.4_amd64.deb' \
+    'ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5' \
+    'ADD --checksum=sha256:cb7ec6ccd000de34a320de9362d10f7e07bf4c1603a74a5c47153d2003ad8829' \
+    'https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.5_amd64.deb' \
     'cp /tmp/libdbi-perl.deb "/out/packages/libdbi-perl_${LIBDBI_PERL_PACKAGE_VERSION}_amd64.deb"' \
     'dpkg-deb --extract "${package_file}" /tmp/libdbi-perl-runtime' \
     'usr/lib/x86_64-linux-gnu/perl5/5.40/DBI.pm' \
@@ -1942,7 +1946,7 @@ for release_libdbi_security_marker in \
         SERVER_LIBDBI_PERL_OFFICIAL_SECURITY_REFRESH_MISSING
 done
 for runtime_libdbi_security_marker in \
-    'PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.4' \
+    'PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5' \
     'sha256sum -c /usr/share/pasturestack/security/libdbi-perl-runtime.sha256' \
     'test "$(wc -l < /usr/share/pasturestack/security/libdbi-perl-runtime.sha256)" -eq 2' \
     'Unexpected DBI runtime version'; do
@@ -2122,8 +2126,8 @@ require_marker "$build_script" \
     'openssl version | grep -E "^OpenSSL 3\\.5\\.5 .*\\(Library: OpenSSL 3\\.5\\.5 "' \
     SERVER_OPENSSL_IMAGE_VERSION_GATE_MISSING
 for openssl_image_marker in \
-    'PASTURESTACK_OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.7' \
-    'PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=20261002T000000Z' \
+    'PASTURESTACK_OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8' \
+    'PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=20261203T200000Z' \
     'sha256sum -c /usr/share/pasturestack/security/openssl-runtime.sha256' \
     'test "$(wc -l < /usr/share/pasturestack/security/openssl-runtime.sha256)" -eq 7' \
     'ldd -r "$target"' \
@@ -2164,7 +2168,13 @@ for fixed_package_gate in \
     'version_at_least util-linux 2.41.3-3ubuntu2.2'; do
     require_marker "$dockerfile" "$fixed_package_gate" \
         SERVER_UBUNTU_FIXED_VERSION_GATE_MISSING
-    require_marker "$build_script" "$fixed_package_gate" \
+    # The retained bootstrap recipe has its historical minimum. Final runtime
+    # checks must instead match the current reviewed offline overlay lock.
+    fixed_package="${fixed_package_gate#version_at_least }"
+    fixed_package="${fixed_package%% *}"
+    runtime_version="$(awk -F= -v package="$fixed_package" '$1 == package {sub(/\r$/, "", $2); print $2}' server/security/ubuntu-security-packages.lock)"
+    test -n "$runtime_version"
+    require_marker "$build_script" "version_at_least $fixed_package $runtime_version" \
         SERVER_UBUNTU_RUNTIME_VERSION_GATE_MISSING
 done
 require_marker "$dockerfile" \
@@ -2332,7 +2342,7 @@ done
 jq -e '
   ["CVE-2026-107928","CVE-2026-107929","CVE-2026-86409","CVE-2026-86410","CVE-2026-86412","CVE-2026-86414","CVE-2026-87862","CVE-2026-87863","CVE-2026-87864","CVE-2026-87865","CVE-2026-92386","CVE-2026-92387","CVE-2026-92388","CVE-2026-92389","CVE-2026-92390","CVE-2026-92391","CVE-2026-92392","CVE-2026-94266"] as $curl_fixed_cves
   |   .["@context"] == "https://openvex.dev/ns/v0.2.0"
-  and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.612"
+  and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.613"
   and (.statements | length) == 59
   and ([.statements[] | select(.vulnerability.name == "CVE-2026-82560")] | length) == 1
   and any(.statements[];
@@ -2405,7 +2415,7 @@ jq -r '
   | @tsv
 ' "$runtime_vendor_pending" | LC_ALL=C sort -u >"$vendor_pending_fixture"
 bash "$vendor_pending_validator" "$runtime_vendor_pending" \
-    "$vendor_pending_fixture" v1.6.612 >/dev/null
+    "$vendor_pending_fixture" v1.6.613 >/dev/null
 bash scripts/test-vendor-pending-findings.sh >/dev/null
 rm -f "$vendor_pending_fixture"
 trap - EXIT
@@ -2495,10 +2505,10 @@ for release_readback_contract in \
 done
 
 for native_asset_marker in \
-    'ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/806498063' \
+    'ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/829161776' \
     'ARG COMPOSE_EXECUTOR_ASSET_API_URL=https://api.github.com/repos/PastureStack/compose-cli/releases/assets/805738586' \
-    'ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/802787031' \
-    'ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/802787016'; do
+    'ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/828421274' \
+    'ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/828421197'; do
     require_marker "$release_dockerfile" "$native_asset_marker" SERVER_OFFICIAL_ASSET_API_COORDINATE_MISSING
 done
 require_marker server/artifacts/fetch-server-component.sh "--header 'Accept: application/octet-stream' --header 'Range: bytes=0-'" SERVER_OFFICIAL_ASSET_API_HEADERS_MISSING
@@ -2509,4 +2519,4 @@ require_marker server/artifacts/fetch-server-component.sh 'Component response mu
 # Execute the shared archive verifier controls before starting an image build.
 python3 -B "$repo_root/scripts/test-engine-archive-contract.py"
 
-printf 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.612 base=v1.6.460 engine=0.183.397 web_console=1.6.246 catalog_service=0.20.20 webhook_automation_service=0.10.7 authentication_service=0.4.48 curl=8.18.0-1ubuntu2.8 freemarker=2.3.35 artifact_scan=required vendor_pending=exact-set role_matrix=qa-required locale_layout=qa-required\n'
+printf 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.613 base=v1.6.460 engine=0.183.398 web_console=1.6.249 catalog_service=0.20.20 webhook_automation_service=0.10.7 authentication_service=0.4.48 curl=8.18.0-1ubuntu2.8 freemarker=2.3.35 artifact_scan=required vendor_pending=exact-set role_matrix=qa-required locale_layout=qa-required\n'

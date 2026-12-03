@@ -436,6 +436,10 @@ jobs:
           docker inspect "$CANDIDATE_NAME" --format '{{range .Config.Env}}{{println .}}{{end}}' |
             grep -Fx 'PROXY_PLATFORM_PUBLIC_ORIGIN=https://stack.example.test' >/dev/null
           assert_public_proxy_contract before-restart
+          python3 source/scripts/verify-default-lb.py \
+            --expected-creation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
+            --expected-recommendation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
+            | tee "$evidence/lb-defaults-before-restart.json"
           first_contract_attempts="$public_proxy_contract_attempts"
 
           docker restart "$CANDIDATE_NAME" >/dev/null
@@ -445,6 +449,10 @@ jobs:
             --manifest source/server/catalog-sources/manifest.json --version "$RELEASE_TAG" \
             | tee "$evidence/catalog-restart.txt"
           assert_public_proxy_contract after-restart
+          python3 source/scripts/verify-default-lb.py \
+            --expected-creation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
+            --expected-recommendation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
+            | tee "$evidence/lb-defaults-after-restart.json"
           restart_contract_attempts="$public_proxy_contract_attempts"
           test "$(docker inspect "$CANDIDATE_NAME" --format '{{.State.Running}}')" = true
           http_code="$(curl -sS --max-time 3 -o "$RUNNER_TEMP/ping-body" \
@@ -901,6 +909,8 @@ jobs:
               release-notes.md \
               reverse-proxy-after-restart.txt \
               reverse-proxy-before-restart.txt \
+              lb-defaults-before-restart.json \
+              lb-defaults-after-restart.json \
               sbom-identity.txt \
               security-summary.txt \
               server.openvex.json \
@@ -943,6 +953,8 @@ jobs:
             "$evidence/release-notes.md" \
             "$evidence/reverse-proxy-after-restart.txt" \
             "$evidence/reverse-proxy-before-restart.txt" \
+            "$evidence/lb-defaults-before-restart.json" \
+            "$evidence/lb-defaults-after-restart.json" \
             "$evidence/sbom-identity.txt" \
             "$evidence/security-summary.txt" \
             "$evidence/server.openvex.json" \

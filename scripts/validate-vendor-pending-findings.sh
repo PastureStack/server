@@ -17,7 +17,7 @@ test -f "$unresolved"
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 
-jq -e --arg release "$release_tag" --arg today "$today" '
+if ! jq -e --arg release "$release_tag" --arg today "$today" '
   .schemaVersion == 1
   and .release == $release
   and .policy.allowedSeverities == ["LOW", "MEDIUM"]
@@ -38,7 +38,11 @@ jq -e --arg release "$release_tag" --arg today "$today" '
           ((.name | type) == "string" and (.name | length) > 0)
           and ((.installedVersion | type) == "string" and (.installedVersion | length) > 0)))
   and (([.findings[].vulnerabilityId] | unique | length) == (.findings | length))
-' "$tracker" >/dev/null
+' "$tracker" >/dev/null; then
+    printf 'SERVER_VENDOR_PENDING_TRACKER_INVALID_OR_EXPIRED tracker=%s release=%s today=%s\n' \
+        "$tracker" "$release_tag" "$today" >&2
+    exit 1
+fi
 
 if awk -F '\t' '
     NF != 6 { bad=1 }

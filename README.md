@@ -36,6 +36,26 @@ See the [release note](docs/releases/server-1.6.612.md),
 [compatibility contract](COMPATIBILITY.md). Publication, API version resolution,
 browser submission and actual workload acceptance are separate evidence.
 
+## Prepared update
+
+Server `v1.6.613` is a prepared source candidate, not a published image.
+It packages Web Console `1.6.249`, Engine `v0.183.398` and managed LB `v0.9.38`
+with HAProxy `3.5.0` (stable), AWS-LC `5.15.0` and Lua `5.4.8`.
+The creation default and the upgrade recommendation are independent. Ordinary
+managed LB updates only move to a newer version; explicit rollback and historical
+version selection remain available. Custom images and digest pins are preserved.
+
+Image-only browser upgrades use the native action without service PUT, preserving
+custom configuration, stored certificate selections and primary/secondary rollback
+snapshots. API certificate renewal uses the controller's existing apply/retry path.
+
+Installation examples continue to use the published release until this candidate
+passes the native release workflow and its image is read back.
+See the [candidate scope](docs/releases/server-1.6.613.md),
+[Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
+[compatibility contract](COMPATIBILITY.md). Component publication, API resolution,
+browser submission and live workload acceptance are separate evidence.
+
 ## Component capabilities
 
 Browser users can select an environment by name and review switching context or

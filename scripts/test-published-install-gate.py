@@ -1,6 +1,10 @@
 """Offline, in-memory checks of the changed published-install contract only."""
 import pathlib
 import re
+import subprocess
+import tempfile
+import shutil
+import os
 import unittest
 from unittest.mock import patch
 
@@ -70,6 +74,24 @@ def verify(files):
 
 
 class Tests(unittest.TestCase):
+    def test_actual_shell_header_dispatch_accepts_lf_and_crlf(self):
+        # Execute the actual dispatch, not a second Python implementation.
+        block=SCRIPT.split('# The earlier install proof validates the actual candidate/published body and identities.\n',1)[1].split('\nfor historical_v481_marker',1)[0]
+        shell=shutil.which('sh' if os.name=='nt' else 'bash')
+        self.assertIsNotNone(shell,'A native shell is required for the actual dispatch test')
+        with tempfile.TemporaryDirectory() as directory:
+            readme=pathlib.Path(directory)/'README.md'
+            probe=pathlib.Path(directory)/'header-probe.sh'
+            probe.write_text('set -euo pipefail\nrequire_marker() { grep -F -- "$2" "$1" >/dev/null; }\n'+block,encoding='utf-8',newline='\n')
+            for ending in ('\n','\r\n'):
+                readme.write_bytes(('## Current release'+ending).encode())
+                result=subprocess.run([shell,probe.resolve().as_posix()],cwd=directory,capture_output=True)
+                self.assertEqual(result.returncode,0,result.stderr.decode())
+            for heading in ('## Current release extra','Current release','## Prepared update'):
+                readme.write_text(heading+'\n')
+                result=subprocess.run([shell,probe.resolve().as_posix()],cwd=directory,capture_output=True)
+                self.assertNotEqual(result.returncode,0)
+                self.assertIn(b'SERVER_CURRENT_README_STATUS_MISSING',result.stderr)
     def test_checked_out_install_documents_match_actual_latest_publication(self):
         readme = (REPO / 'README.md').read_text(encoding='utf-8')
         tags = set(re.findall(r'https://github\.com/PastureStack/server/releases/tag/(v[0-9]+\.[0-9]+\.[0-9]+)', readme))

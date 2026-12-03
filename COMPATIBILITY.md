@@ -1,6 +1,22 @@
 # Compatibility Contract
 
-## Server v1.6.612 published
+## Server v1.6.613 source candidate
+
+Not yet published or deployed. Web Console1.6.249 and LB0.9.38 are separately
+published; Engine0.183.398 requires its complete native gate and immutable JAR.
+The packaged LB creation defaults and independent update recommendation target
+0.9.38 / HAProxy3.5.0. Ordinary updates are strictly monotonic, while native
+rollback and historical reconstruction are separate supported paths. Custom
+images and digest pins are not automatically replaced.
+
+Build checks verify the actual Engine public-setting contract, Web archive/SBOM,
+three LB default values, native readback and both bundled Compose references.
+The old Web246 QA lifecycle is carried only in its original scope; new Web249
+whitespace/nullable-control regressions and Engine downgrade rejection remain
+pending deployment. See the [candidate note](docs/releases/server-1.6.613.md).
+
+
+## Server v1.6.612 published baseline
 
 Immutable image `ghcr.io/pasturestack/server:v1.6.612@sha256:d008a0db43e4cc52ebb3d5a3d0d497c2768b484dd1bb40bb98a3b7d17b153147`.
 Producer `5e6029ea7f5b320bdb5f408f397299512ac8f46f`. Engine 0.183.397 selects Node 0.13.40 and Host API 0.38.12.
