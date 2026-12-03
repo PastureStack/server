@@ -2168,7 +2168,13 @@ for fixed_package_gate in \
     'version_at_least util-linux 2.41.3-3ubuntu2.2'; do
     require_marker "$dockerfile" "$fixed_package_gate" \
         SERVER_UBUNTU_FIXED_VERSION_GATE_MISSING
-    require_marker "$build_script" "$fixed_package_gate" \
+    # The retained bootstrap recipe has its historical minimum. Final runtime
+    # checks must instead match the current reviewed offline overlay lock.
+    fixed_package="${fixed_package_gate#version_at_least }"
+    fixed_package="${fixed_package%% *}"
+    runtime_version="$(awk -F= -v package="$fixed_package" '$1 == package {sub(/\r$/, "", $2); print $2}' server/security/ubuntu-security-packages.lock)"
+    test -n "$runtime_version"
+    require_marker "$build_script" "version_at_least $fixed_package $runtime_version" \
         SERVER_UBUNTU_RUNTIME_VERSION_GATE_MISSING
 done
 require_marker "$dockerfile" \

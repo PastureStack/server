@@ -1817,6 +1817,24 @@ class Tests(unittest.TestCase):
         self.assertNotIn('candidate', published)
         self.assertNotIn('v1.6.613', published)
 
+    def test_actual_package_gate_keeps_bootstrap_separate_from_current_runtime(self):
+        block='for fixed_package_gate in '+GATE.split('for fixed_package_gate in ',1)[1].split('\ndone',1)[0]+'\ndone\n'
+        shell=shutil.which('sh' if os.name=='nt' else 'bash')
+        self.assertIsNotNone(shell)
+        with tempfile.TemporaryDirectory() as directory:
+            root=pathlib.Path(directory)
+            (root/'server/security').mkdir(parents=True)
+            (root/'server/security/ubuntu-security-packages.lock').write_bytes((REPO/'server/security/ubuntu-security-packages.lock').read_bytes())
+            (root/'bootstrap').write_bytes((REPO/'server/Dockerfile').read_bytes())
+            script=root/'probe.sh'
+            script.write_text('set -euo pipefail\ndockerfile=bootstrap\nbuild_script=runtime\nrequire_marker() { grep -F -- "$2" "$1" >/dev/null; }\n'+block,encoding='utf-8',newline='\n')
+            for stale in (False,True):
+                runtime=FILES[BUILD]
+                if stale:runtime=runtime.replace('version_at_least bsdutils 1:2.41.3-3ubuntu2.4','version_at_least bsdutils 1:2.41.3-3ubuntu2.2')
+                (root/'runtime').write_text(runtime,encoding='utf-8')
+                result=subprocess.run([shell,script.resolve().as_posix()],cwd=root,capture_output=True)
+                self.assertEqual(result.returncode==0,not stale,result.stderr.decode())
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
