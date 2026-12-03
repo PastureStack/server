@@ -1,11 +1,25 @@
 """Negative controls for the read-only effective-setting probe."""
 import importlib.util,copy,unittest
+from unittest.mock import patch,MagicMock
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('lbprobe',Path(__file__).with_name('verify-default-lb.py'))
 owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
 CREATE='ghcr.io/pasturestack/load-balancer-service:v0.9.35'
 UPDATE='ghcr.io/pasturestack/load-balancer-service:v0.9.38'
 class Readback(unittest.TestCase):
+    def test_native_transport_has_fixed_destination_and_refuses_redirects(self):
+        for status in (302,404):
+            connection=MagicMock();connection.getresponse.return_value.status=status
+            with patch.object(owner.http.client,'HTTPConnection',return_value=connection) as factory:
+                self.assertEqual((status,None),owner.read_native_setting('/v2-beta/settings/lb.instance.image'))
+            factory.assert_called_once_with('127.0.0.1',18082,timeout=8)
+            connection.request.assert_called_once_with('GET','/v2-beta/settings/lb.instance.image',headers={'Host':'stack.example.test','Accept':'application/json'})
+            connection.close.assert_called_once()
+    def test_foreign_or_encoded_paths_rejected_before_network(self):
+        with patch.object(owner.http.client,'HTTPConnection') as factory:
+            for path in ('http://example.test','//example.test','/v2-beta/settings/lb.instance.image/../secret','/v2-beta/settings/%6cb.instance.image'):
+                with self.assertRaises(ValueError):owner.read_native_setting(path)
+            factory.assert_not_called()
     def fixture(self):return {key:{'id':key,'activeValue':value,'inDb':False} for key,value in [('lb.instance.image',CREATE),('lb.instance.image.upgrade',UPDATE)]}
     def test_old_creation_default_is_not_an_upgrade_recommendation(self):
         rows=self.fixture();calls=[]

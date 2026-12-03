@@ -1,6 +1,18 @@
 """Read the two public LB contracts independently; never write settings or a DB."""
-import argparse,json,urllib.request
-from urllib.parse import urlsplit
+import argparse,json,http.client
+
+def read_native_setting(path):
+    if path not in ('/v2-beta/settings/lb.instance.image','/v2-beta/settings/lb.instance.image.upgrade'):
+        raise ValueError('UnexpectedNativeSettingPath')
+    # This probe belongs to the fixed native release fixture, not an arbitrary
+    # network client. HTTPConnection neither uses proxy variables nor follows
+    # redirects; no caller input can change the destination or Host header.
+    connection=http.client.HTTPConnection('127.0.0.1',18082,timeout=8)
+    try:
+        connection.request('GET',path,headers={'Host':'stack.example.test','Accept':'application/json'})
+        response=connection.getresponse()
+        return response.status,json.load(response) if response.status==200 else None
+    finally:connection.close()
 
 def verify(reader, creation, recommendation):
     observed=[]
@@ -16,12 +28,6 @@ def verify(reader, creation, recommendation):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--origin',required=True);p.add_argument('--host',required=True)
     p.add_argument('--expected-creation',required=True);p.add_argument('--expected-recommendation',required=True)
-    a=p.parse_args();url=urlsplit(a.origin)
-    if url.scheme!='http' or url.hostname!='127.0.0.1' or url.username or url.password or url.path or url.query or url.fragment:
-        raise SystemExit('Native release smoke requires its exact loopback origin')
-    def read(path):
-        with urllib.request.urlopen(urllib.request.Request(a.origin+path,headers={'Host':a.host,'Accept':'application/json'}),timeout=8) as response:
-            return response.status,json.load(response)
-    print(json.dumps(verify(read,a.expected_creation,a.expected_recommendation)))
+    a=p.parse_args()
+    print(json.dumps(verify(read_native_setting,a.expected_creation,a.expected_recommendation)))

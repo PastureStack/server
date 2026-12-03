@@ -437,7 +437,6 @@ jobs:
             grep -Fx 'PROXY_PLATFORM_PUBLIC_ORIGIN=https://stack.example.test' >/dev/null
           assert_public_proxy_contract before-restart
           python3 source/scripts/verify-default-lb.py \
-            --origin http://127.0.0.1:18082 --host stack.example.test \
             --expected-creation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
             --expected-recommendation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
             | tee "$evidence/lb-defaults-before-restart.json"
@@ -451,7 +450,6 @@ jobs:
             | tee "$evidence/catalog-restart.txt"
           assert_public_proxy_contract after-restart
           python3 source/scripts/verify-default-lb.py \
-            --origin http://127.0.0.1:18082 --host stack.example.test \
             --expected-creation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
             --expected-recommendation ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
             | tee "$evidence/lb-defaults-after-restart.json"
