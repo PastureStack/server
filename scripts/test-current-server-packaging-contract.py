@@ -1825,9 +1825,9 @@ class Tests(unittest.TestCase):
             root=pathlib.Path(directory)
             (root/'server/security').mkdir(parents=True)
             (root/'server/security/ubuntu-security-packages.lock').write_bytes((REPO/'server/security/ubuntu-security-packages.lock').read_bytes())
-            (root/'bootstrap').write_bytes((REPO/'server/Dockerfile').read_bytes())
+            (root/'bootstrap').write_bytes((REPO/'server/Dockerfile.api-explorer-patch').read_bytes())
             script=root/'probe.sh'
-            script.write_text('set -euo pipefail\ndockerfile=bootstrap\nbuild_script=runtime\nrequire_marker() { grep -F -- "$2" "$1" >/dev/null; }\n'+block,encoding='utf-8',newline='\n')
+            script.write_text('set -euo pipefail\ndockerfile=bootstrap\nbuild_script=runtime\nrequire_marker() { grep -F -- "$2" "$1" >/dev/null || { printf "Missing fixture marker: %s\\n" "$2" >&2; return 1; }; }\n'+block,encoding='utf-8',newline='\n')
             for stale in (False,True):
                 runtime=FILES[BUILD]
                 if stale:runtime=runtime.replace('version_at_least bsdutils 1:2.41.3-3ubuntu2.4','version_at_least bsdutils 1:2.41.3-3ubuntu2.2')
