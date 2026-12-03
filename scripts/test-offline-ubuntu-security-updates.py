@@ -274,21 +274,25 @@ class OfflineSecurityUpdates(unittest.TestCase):
         self.assertIn('Pathname to install is not absolute',result.stderr)
         self.assertNotIn('Version: 1:2.0',(root/'var/lib/dpkg/status').read_text())
 
-    def test_git_update_reapplies_existing_removed_helper_contract(self):
+    def test_package_updates_reapply_the_complete_existing_runtime_surface(self):
+        import re
         recipe=RECIPE.read_text().replace('\\\n',' ')
-        marker='rm -f /usr/lib/git-core/git-http-push;'
-        self.assertEqual(1,recipe.count(marker))
-        self.assertLess(recipe.index(' /tmp/pasturestack-runtime-security/security-updates;'),recipe.index(marker))
-        tail=recipe[recipe.index(marker):].split('test ! -e /usr/lib/git-core/git-http-push;',1)
-        self.assertEqual(2,len(tail))
-        block=tail[0]+'test ! -e /usr/lib/git-core/git-http-push;'
-        path=self.root/'git-http-push'
-        block=block.replace('/usr/lib/git-core/git-http-push','"$FIXTURE_HELPER"')
-        for source,expected in ((block,True),(block.replace('rm -f "$FIXTURE_HELPER";',''),False)):
-            with self.subTest(expected=expected):
-                path.write_text('fixture package update reintroduces removed helper')
-                result=subprocess.run(['/bin/sh','-ec',source],env=dict(os.environ,FIXTURE_HELPER=str(path)),capture_output=True)
-                self.assertEqual(expected,result.returncode==0)
+        oracle=(ROOT/'server/build-api-explorer-patch-image.sh').read_text()
+        expected=re.search(r'for removed_path in (.*?)install_cattle_binaries; do',oracle,re.S).group(0)
+        expected=re.findall(r'/[a-zA-Z0-9_./+-]+',expected)
+        self.assertEqual(22,len(expected))
+        block=re.search(r'for removed_path in .*?done;',recipe,re.S).group(0)
+        self.assertEqual(expected,re.findall(r'/[a-zA-Z0-9_./+-]+',block))
+        self.assertLess(recipe.index(' /tmp/pasturestack-runtime-security/security-updates;'),recipe.index(block))
+        self.assertLess(recipe.index('sh /usr/local/libexec/pasturestack/verify-rsync-runtime.sh'),recipe.index(block))
+        for path in expected:
+            target=self.root/path.lstrip('/');target.parent.mkdir(parents=True,exist_ok=True)
+        for path in sorted(expected,key=len,reverse=True):block=block.replace(path,str(self.root/path.lstrip('/')))
+        for source,accepted in ((block,True),(block.replace('rm -f "${removed_path}";',''),False)):
+            with self.subTest(accepted=accepted):
+                for path in expected:(self.root/path.lstrip('/')).write_text('fixture package restores an excluded path')
+                result=subprocess.run(['/bin/sh','-ec',source],capture_output=True)
+                self.assertEqual(accepted,result.returncode==0)
 
     def test_tampered_deb_including_an_uninstalled_package_is_rejected(self):
         with (self.bundle / 'c.deb').open('ab') as stream: stream.write(b'tampered')
