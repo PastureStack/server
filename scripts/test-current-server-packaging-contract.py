@@ -875,6 +875,13 @@ class Tests(unittest.TestCase):
 
     def test_official_dbi_security_update_is_isolated_and_hash_pinned(self):
         recipe, builder = FILES[DOCKER], FILES[BUILD]
+        # DBI .5 requires Perl >= .4. The same checked Perl installer must run
+        # before the ordinary package transaction; a later repair is too late.
+        perl_install='sh /tmp/pasturestack-security-input/install-ubuntu-security-updates.sh /usr/share/pasturestack/security/ubuntu-perl-security.lock /tmp/pasturestack-runtime-security/perl-security-updates;'
+        dbi_install='dpkg -i packages/*.deb;'
+        self.assertEqual(recipe.count(perl_install),1)
+        self.assertEqual(recipe.count(dbi_install),1)
+        self.assertLess(recipe.index(perl_install),recipe.index(dbi_install))
         digest = 'cb7ec6ccd000de34a320de9362d10f7e07bf4c1603a74a5c47153d2003ad8829'
         url = 'https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.5_amd64.deb'
         self.assertIn('ADD --checksum=sha256:' + digest, recipe)
