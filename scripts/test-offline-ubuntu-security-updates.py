@@ -274,6 +274,22 @@ class OfflineSecurityUpdates(unittest.TestCase):
         self.assertIn('Pathname to install is not absolute',result.stderr)
         self.assertNotIn('Version: 1:2.0',(root/'var/lib/dpkg/status').read_text())
 
+    def test_git_update_reapplies_existing_removed_helper_contract(self):
+        recipe=RECIPE.read_text().replace('\\\n',' ')
+        marker='rm -f /usr/lib/git-core/git-http-push;'
+        self.assertEqual(1,recipe.count(marker))
+        self.assertLess(recipe.index(' /tmp/pasturestack-runtime-security/security-updates;'),recipe.index(marker))
+        tail=recipe[recipe.index(marker):].split('test ! -e /usr/lib/git-core/git-http-push;',1)
+        self.assertEqual(2,len(tail))
+        block=tail[0]+'test ! -e /usr/lib/git-core/git-http-push;'
+        path=self.root/'git-http-push'
+        block=block.replace('/usr/lib/git-core/git-http-push','"$FIXTURE_HELPER"')
+        for source,expected in ((block,True),(block.replace('rm -f "$FIXTURE_HELPER";',''),False)):
+            with self.subTest(expected=expected):
+                path.write_text('fixture package update reintroduces removed helper')
+                result=subprocess.run(['/bin/sh','-ec',source],env=dict(os.environ,FIXTURE_HELPER=str(path)),capture_output=True)
+                self.assertEqual(expected,result.returncode==0)
+
     def test_tampered_deb_including_an_uninstalled_package_is_rejected(self):
         with (self.bundle / 'c.deb').open('ab') as stream: stream.write(b'tampered')
         self.rejected_before_transaction()
