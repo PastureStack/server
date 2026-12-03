@@ -54,6 +54,15 @@ def source_guards():
     builder = stage.split('RUN set -eux; \\\n', 1)[1].split('    mkdir -p /tmp/ca-bootstrap', 1)[0]
     runtime = final.split('    sha256sum -c SHA256SUMS;', 1)[1]
     runtime = 'sha256sum -c SHA256SUMS;' + runtime.split('    install -D -m 0644 official-apt/lock.json', 1)[0]
+    # Perl is an independent, verified prerequisite of DBI .5. This fixture
+    # mocks APT only; do not accidentally execute the real Perl installer in
+    # its synthetic package root. Its dependency order has a separate recipe
+    # regression and the complete native image still installs the real bytes.
+    perl_start=runtime.index('    install -D -m 0644 /tmp/pasturestack-security-input/ubuntu-perl-security.lock ')
+    perl_end=runtime.index("    perl -MPod::Text -e 'die \"Pod::Text unavailable\" unless $Pod::Text::VERSION';",perl_start)
+    perl_end=runtime.index('\n',perl_end)+1
+    assert perl_end <= runtime.index('    for package in apt libapt-pkg7.0;')
+    runtime=runtime[:perl_start]+runtime[perl_end:]
     bodies = {'builder': builder, 'runtime': runtime}
     for name, body in bodies.items():
         assert body.index('dpkg-deb -f') < body.index('dpkg -i '), name
