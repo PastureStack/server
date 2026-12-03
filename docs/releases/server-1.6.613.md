@@ -1,8 +1,11 @@
 # Server v1.6.613 candidate
 
-This is a source candidate. No Server image or QA deployment is claimed here.
+Prepared source only; no Server image or release has been published.
+No QA deployment is claimed here.
 
-## Managed load-balancer upgrades
+## Verified component inputs
+
+### Managed load-balancer upgrades
 
 Package Web Console 1.6.249, Engine 0.183.398 and managed LB 0.9.38 with
 HAProxy 3.5.0 (stable), AWS-LC 5.15.0 and Lua 5.4.8. The 3.4 series remains

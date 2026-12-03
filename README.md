@@ -11,7 +11,32 @@ upstream history, authorship, licenses, and notices.
 
 <a id="current-release"></a>
 
-## Current source candidate
+## Current release
+
+[Server v1.6.612](https://github.com/PastureStack/server/releases/tag/v1.6.612)
+packages Engine `v0.183.397`, Web Console `1.6.246`, Compose `0.14.47`,
+Host API `0.38.12`, Agent wrapper `v1.2.37` and optional Bridge `0.2.37`.
+It includes the reviewed
+Go 1.27.4 and Ubuntu security rebuilds. Linux Node `v0.13.40` admits the
+checksum-verified Host API `0.38.12`; packaging verifies this executable producer
+contract. Existing Hosts must adopt the new Node package through the normal
+authenticated Agent bootstrap before that runtime pairing is accepted.
+
+Catalog Service `v0.20.20` loads the verified bundled Catalog and retains
+historical revisions. Storage revision 5 aligns the NFS/EBS/EFS host and
+container volume roots without moving data. Managed LB `v0.9.36` contains
+HAProxy `3.4.9` and AWS-LC `5.15.0`. Existing system services require their
+native upgrade transactions; replacing the Server image alone does not update
+their saved launch configurations.
+
+Matching default Catalog sources recover an empty cache or older index without
+GitHub access. Explicit operator URL, branch and pin overrides remain intact.
+See the [release note](docs/releases/server-1.6.612.md),
+[Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
+[compatibility contract](COMPATIBILITY.md). Publication, API version resolution,
+browser submission and actual workload acceptance are separate evidence.
+
+## Prepared update
 
 Server `v1.6.613` is a prepared source candidate, not a published image.
 It packages Web Console `1.6.249`, Engine `v0.183.398` and managed LB `v0.9.38`
@@ -24,10 +49,8 @@ Image-only browser upgrades use the native action without service PUT, preservin
 custom configuration, stored certificate selections and primary/secondary rollback
 snapshots. API certificate renewal uses the controller's existing apply/retry path.
 
-This candidate is not yet available. Installation examples below identify
-`ghcr.io/pasturestack/server:v1.6.613`; run them only after its official release.
-The latest published Server remains
-[v1.6.612](https://github.com/PastureStack/server/releases/tag/v1.6.612).
+Installation examples continue to use the published release until this candidate
+passes the native release workflow and its image is read back.
 See the [candidate scope](docs/releases/server-1.6.613.md),
 [Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
 [compatibility contract](COMPATIBILITY.md). Component publication, API resolution,
@@ -93,7 +116,7 @@ docker run -d --name pasturestack-server --restart unless-stopped -p 8080:8080 \
   -v pasturestack-cattle:/var/lib/cattle \
   -v pasturestack-mysql:/var/lib/mysql \
   -v pasturestack-mysqllog:/var/log/mysql \
-  ghcr.io/pasturestack/server:v1.6.613
+  ghcr.io/pasturestack/server:v1.6.612
 ```
 
 For HTTPS termination at a reverse proxy, set the exact public origin:
@@ -101,7 +124,7 @@ For HTTPS termination at a reverse proxy, set the exact public origin:
 ```yaml
 services:
   pasturestack-server:
-    image: ghcr.io/pasturestack/server:v1.6.613
+    image: ghcr.io/pasturestack/server:v1.6.612
     restart: unless-stopped
     ports:
       - "8080:8080"
