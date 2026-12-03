@@ -42,8 +42,11 @@ Three LB values and both bundled Compose references must agree with the release.
 Historical recipes and selectable image/Catalog history remain unchanged.
 
 Ubuntu bootstrap CA bytes are updated to the reviewed official 20261130 package.
-The retired live DBI URL uses the official frozen snapshot with the identical
-package version and SHA256. Engine snapshot and bounded Maven transport repairs
+DBI uses the official 1.647-1ubuntu0.26.04.5 security package from the signed
+December 3 snapshot, with its reviewed SHA256. It fixes the two tracked DBI
+issues; SASL, util-linux and OpenSSL fixes also retire their matching pending
+entries. Thirteen vendor-unfixed CVEs remain tracked with fresh official
+Canonical OSV evidence and a December 10 review date. Engine snapshot and bounded Maven transport repairs
 retain signature, TLS and checksum requirements; no checks are disabled.
 
 Component unit tests, artifact scans, native CI and actual browser/runtime

@@ -1932,9 +1932,9 @@ for release_curl_official_deb_marker in \
         SERVER_CURL_OFFICIAL_FIXED_DEB_PIN_MISSING
 done
 for release_libdbi_security_marker in \
-    'ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.4' \
-    'ADD --checksum=sha256:3040f61cc06ebf363e5895db4cc2c7a2db8951296d39d4ef5fa0fc3fd364654e' \
-    'https://snapshot.ubuntu.com/ubuntu/20261129T000000Z/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.4_amd64.deb' \
+    'ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5' \
+    'ADD --checksum=sha256:cb7ec6ccd000de34a320de9362d10f7e07bf4c1603a74a5c47153d2003ad8829' \
+    'https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.5_amd64.deb' \
     'cp /tmp/libdbi-perl.deb "/out/packages/libdbi-perl_${LIBDBI_PERL_PACKAGE_VERSION}_amd64.deb"' \
     'dpkg-deb --extract "${package_file}" /tmp/libdbi-perl-runtime' \
     'usr/lib/x86_64-linux-gnu/perl5/5.40/DBI.pm' \
@@ -1946,7 +1946,7 @@ for release_libdbi_security_marker in \
         SERVER_LIBDBI_PERL_OFFICIAL_SECURITY_REFRESH_MISSING
 done
 for runtime_libdbi_security_marker in \
-    'PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.4' \
+    'PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5' \
     'sha256sum -c /usr/share/pasturestack/security/libdbi-perl-runtime.sha256' \
     'test "$(wc -l < /usr/share/pasturestack/security/libdbi-perl-runtime.sha256)" -eq 2' \
     'Unexpected DBI runtime version'; do
@@ -2127,7 +2127,7 @@ require_marker "$build_script" \
     SERVER_OPENSSL_IMAGE_VERSION_GATE_MISSING
 for openssl_image_marker in \
     'PASTURESTACK_OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8' \
-    'PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=20261002T000000Z' \
+    'PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=20261203T200000Z' \
     'sha256sum -c /usr/share/pasturestack/security/openssl-runtime.sha256' \
     'test "$(wc -l < /usr/share/pasturestack/security/openssl-runtime.sha256)" -eq 7' \
     'ldd -r "$target"' \

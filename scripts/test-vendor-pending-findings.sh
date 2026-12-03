@@ -39,4 +39,5 @@ reject_case missing_package "$fixture_dir/missing.tsv"
 reject_case retired_reappeared "$fixture_dir/retired-reappeared.tsv"
 jq '.findings[0].reviewAfter="2000-01-01"' "$tracker" > "$fixture_dir/expired.json"
 reject_case expired_review "$fixture_dir/exact.tsv" "$fixture_dir/expired.json"
+grep -F 'SERVER_VENDOR_PENDING_TRACKER_INVALID_OR_EXPIRED' "$fixture_dir/expired_review.log" >/dev/null
 printf 'VENDOR_PENDING_TESTS_OK accepted=1 rejected=6 policy_unchanged=true\n'

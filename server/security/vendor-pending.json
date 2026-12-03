@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "release": "v1.6.613",
-  "generatedAt": "2026-11-28T09:29:37.967592+08:00",
+  "generatedAt": "2026-12-03T22:39:43.921856+00:00",
   "policy": {
     "allowedSeverities": [
       "LOW",
@@ -18,195 +18,127 @@
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-102473",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "dash",
           "installedVersion": "0.5.12-12ubuntu3"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-102473.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute dash: deferred (2026-10-15); no released compatible fixed package",
-      "vendorEvidenceSha256": "e5c562785028cfc92859e29f15b6981d14c373633807e09fd393cc645e7b2a71"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-102473.json",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 dash has no released fixed-version event; still unresolved, not a not-affected claim.",
+      "vendorEvidenceSha256": "4802b92b6d7a471eefa66b3f741be54a40ea2785dfdba925ce15f83f97c929d4"
     },
     {
       "vulnerabilityId": "CVE-2026-102474",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-102474",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "dash",
           "installedVersion": "0.5.12-12ubuntu3"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-102474.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute dash: deferred (2026-10-15); no released compatible fixed package",
-      "vendorEvidenceSha256": "6474673ef95f26a7819749903d44d191829fbf230a7d35be37b3ca28b63092db"
-    },
-    {
-      "vulnerabilityId": "CVE-2026-107161",
-      "severity": "MEDIUM",
-      "vendorStatus": "needs-evaluation",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute cyrus-sasl2: deferred (2026-11-25); no released compatible fixed package",
-      "source": "https://ubuntu.com/security/CVE-2026-107161",
-      "reviewAfter": "2026-11-30",
-      "severityBasis": "Ubuntu priority Medium and the scanner's vendor severity; upstream CVSS v3 7.5 High is not a fix or a not-affected decision.",
-      "packages": [
-        {
-          "name": "libsasl2-2",
-          "installedVersion": "2.1.28+dfsg1-9ubuntu3"
-        },
-        {
-          "name": "libsasl2-modules-db",
-          "installedVersion": "2.1.28+dfsg1-9ubuntu3"
-        }
-      ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-107161.json",
-      "vendorEvidenceSha256": "4602e46af771cd36160747d9735e1d45209ada28b02ee31a317112001c96e0ac"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-102474.json",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 dash has no released fixed-version event; still unresolved, not a not-affected claim.",
+      "vendorEvidenceSha256": "8df9572cde46a3eaeb94f6b6ecbb28dcd2769633a0df8e45a894958becb9257b"
     },
     {
       "vulnerabilityId": "CVE-2026-67693",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-67693",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libgnutls30t64",
           "installedVersion": "3.8.12-2ubuntu1.1"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-67693.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute gnutls28: deferred (2026-11-16); no released compatible fixed package",
-      "vendorEvidenceSha256": "140f37bc0ddd2b7c10acec98780e12c1fb3b9433a59f8c028110dd7fdad2cfe7"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-67693.json",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 gnutls28 has no released fixed-version event; still unresolved, not a not-affected claim.",
+      "vendorEvidenceSha256": "1cf79110ff8e9daab527d0014d0c47bc3e6fdb02a3ea74c8d9cefd6742b6f17a"
     },
     {
       "vulnerabilityId": "CVE-2026-88647",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-88647",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libgnutls30t64",
           "installedVersion": "3.8.12-2ubuntu1.1"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-88647.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute gnutls28: deferred (2026-11-16); no released compatible fixed package",
-      "vendorEvidenceSha256": "1d737e420de652d9c7423904eb4abf6247410f453a4cca0e4693baeb9b427d75"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-88647.json",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 gnutls28 has no released fixed-version event; still unresolved, not a not-affected claim.",
+      "vendorEvidenceSha256": "d35b26c201edf2846c99b6043474e0189272955c06d55424b9f482ce8a16d350"
     },
     {
       "vulnerabilityId": "CVE-2026-88648",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute gnutls28: deferred (2026-11-16); no released compatible fixed package",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 gnutls28 has no released fixed-version event; still unresolved, not a not-affected claim.",
       "source": "https://ubuntu.com/security/CVE-2026-88648",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libgnutls30t64",
           "installedVersion": "3.8.12-2ubuntu1.1"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-88648.json",
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-88648.json",
       "notes": "Canonical lists Ubuntu 26.04 gnutls28 as vulnerable with its fix deferred. The official OSV range has no fixed event and the current runtime scan has an empty FixedVersion. Retain the raw finding; do not claim remediation or not_affected.",
-      "vendorEvidenceSha256": "c3989454c9954d773a55792922a0d6c40a1795e67e9370f3c103e8ace1a1f8e9"
+      "vendorEvidenceSha256": "d0c9ffbfcfb1e8bc24496530ca3b9181145dd883232e59bc711733a92176b41f"
     },
     {
       "vulnerabilityId": "CVE-2026-95184",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-95184",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libgnutls30t64",
           "installedVersion": "3.8.12-2ubuntu1.1"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-95184.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute gnutls28: deferred (2026-11-16); no released compatible fixed package",
-      "vendorEvidenceSha256": "671cef8f6474bd12a4eaf88da2317506aa80bb2db35cdcd5d9911171340d09cb"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-95184.json",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 gnutls28 has no released fixed-version event; still unresolved, not a not-affected claim.",
+      "vendorEvidenceSha256": "9acbbec43f40bdc938031788bafbbbee7a9a743560a13f2bcc4285a30715c915"
     },
     {
       "vulnerabilityId": "CVE-2026-95210",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-95210",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libgnutls30t64",
           "installedVersion": "3.8.12-2ubuntu1.1"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-95210.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute gnutls28: deferred (2026-11-16); no released compatible fixed package",
-      "vendorEvidenceSha256": "04cbab08e9d1b3decfa75bbeb88f670c2f69a0ec56fa0e6b4f2e109df0e1836b"
-    },
-    {
-      "vulnerabilityId": "CVE-2026-78408",
-      "severity": "MEDIUM",
-      "vendorStatus": "needs-evaluation",
-      "source": "https://ubuntu.com/security/CVE-2026-78408",
-      "reviewAfter": "2026-11-30",
-      "packages": [
-        {
-          "name": "bsdutils",
-          "installedVersion": "1:2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libblkid1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libmount1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libsmartcols1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libuuid1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "login",
-          "installedVersion": "1:4.16.0-2+really2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "mount",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "util-linux",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        }
-      ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute util-linux: needed; no released compatible fixed package",
-      "severityBasis": "Ubuntu priority Medium and scanner vendor severity; upstream CVSS3.1 7.9 High remains disclosed.",
-      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-95210.json",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 gnutls28 has no released fixed-version event; still unresolved, not a not-affected claim.",
+      "vendorEvidenceSha256": "0596f75a78c58b6896bfb2d3886017a8f22dc7dcff8623825a6c53c29f13ca03"
     },
     {
       "vulnerabilityId": "CVE-2026-9538",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-9538",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libperl5.40",
@@ -225,10 +157,10 @@
           "installedVersion": "5.40.1-7ubuntu0.4"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
-      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute perl: needed; no released compatible fixed package",
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-9538.json",
+      "vendorEvidenceSha256": "68033d15f789f1c965ac10a737ce8c57918e561b9f32350252efb0f1072b1b19",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 perl has no released fixed-version event; still unresolved, not a not-affected claim.",
       "severityBasis": "Ubuntu priority Medium and native scanner vendor severity; upstream CVSS3 7.5 High remains disclosed. A fix in another Ubuntu release or upstream source is not a released compatible Resolute package."
     },
     {
@@ -236,7 +168,7 @@
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-121876",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libsystemd-shared",
@@ -255,17 +187,17 @@
           "installedVersion": "259.5-0ubuntu3.4"
         }
       ],
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-121876.json",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute systemd: deferred (2026-11-13); no released compatible fixed package",
-      "vendorEvidenceSha256": "0d9af26374ecaa4b92684bea836be4a709179c769982bb7e9dfd05d844c5cead"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-121876.json",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 systemd has no released fixed-version event; still unresolved, not a not-affected claim.",
+      "vendorEvidenceSha256": "d4e75e4b761921d8d1d373807acb2fea3220149f0100fa00c91bb5ad8dbbeb1d"
     },
     {
       "vulnerabilityId": "CVE-2026-105712",
       "severity": "LOW",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-105712",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "gpgv",
@@ -273,35 +205,17 @@
         }
       ],
       "severityBasis": "Ubuntu priority Low and native scanner vendor severity; upstream CVSS3 3.6 remains disclosed. This tracking entry is not a remediation or a not-affected decision.",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-105712.json",
-      "vendorEvidenceSha256": "4963cfd399db8e12644bc589b37be4f8ead67becb4e9ca5d7609513f7a545da6",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute gnupg2: needed; no released compatible fixed package"
-    },
-    {
-      "vulnerabilityId": "CVE-2026-14739",
-      "severity": "MEDIUM",
-      "vendorStatus": "needs-evaluation",
-      "source": "https://ubuntu.com/security/CVE-2026-14739",
-      "reviewAfter": "2026-11-30",
-      "packages": [
-        {
-          "name": "libdbi-perl",
-          "installedVersion": "1.647-1ubuntu0.26.04.4"
-        }
-      ],
-      "severityBasis": "Ubuntu priority Medium and native scanner vendor severity; upstream CVSS3 9.8 remains disclosed. This tracking entry is not a remediation or a not-affected decision.",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-14739.json",
-      "vendorEvidenceSha256": "b55fd53e917d83ffa4b3ba6bdfb9b6b0dd860b3b9b20574a3fd294da5c0e16a0",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute libdbi-perl: needed; no released compatible fixed package"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-105712.json",
+      "vendorEvidenceSha256": "dd58d64dc7eb1b539edaa87647ad1ceca21ae754888a7c379ff4cda949aebab7",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 gnupg2 has no released fixed-version event; still unresolved, not a not-affected claim."
     },
     {
       "vulnerabilityId": "CVE-2026-48962",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-48962",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "libperl5.40",
@@ -321,157 +235,67 @@
         }
       ],
       "severityBasis": "Ubuntu priority Medium and native scanner vendor severity; upstream CVSS3 7.3 remains disclosed. This tracking entry is not a remediation or a not-affected decision.",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
-      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute libio-compress-perl: needed; perl: needed; no released compatible fixed package"
-    },
-    {
-      "vulnerabilityId": "CVE-2026-76642",
-      "severity": "MEDIUM",
-      "vendorStatus": "needs-evaluation",
-      "source": "https://ubuntu.com/security/CVE-2026-76642",
-      "reviewAfter": "2026-11-30",
-      "packages": [
-        {
-          "name": "bsdutils",
-          "installedVersion": "1:2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libblkid1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libmount1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libsmartcols1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "libuuid1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "login",
-          "installedVersion": "1:4.16.0-2+really2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "mount",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        },
-        {
-          "name": "util-linux",
-          "installedVersion": "2.41.3-3ubuntu2.2"
-        }
-      ],
-      "severityBasis": "Ubuntu priority Medium and native scanner vendor severity; upstream CVSS3 7.8 remains disclosed. This tracking entry is not a remediation or a not-affected decision.",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
-      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute util-linux: needed; no released compatible fixed package"
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-48962.json",
+      "vendorEvidenceSha256": "f7ea47db1c410be8b7fd3caee7971e91f46fc1b70f09f24d68ad2407ec3cf8da",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 perl has no released fixed-version event; still unresolved, not a not-affected claim."
     },
     {
       "vulnerabilityId": "CVE-2026-78410",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-78410",
-      "reviewAfter": "2026-11-30",
+      "reviewAfter": "2026-12-10",
       "packages": [
         {
           "name": "bsdutils",
-          "installedVersion": "1:2.41.3-3ubuntu2.2"
+          "installedVersion": "1:2.41.3-3ubuntu2.4"
         },
         {
           "name": "libblkid1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
+          "installedVersion": "2.41.3-3ubuntu2.4"
         },
         {
           "name": "libmount1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
+          "installedVersion": "2.41.3-3ubuntu2.4"
         },
         {
           "name": "libsmartcols1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
+          "installedVersion": "2.41.3-3ubuntu2.4"
         },
         {
           "name": "libuuid1",
-          "installedVersion": "2.41.3-3ubuntu2.2"
+          "installedVersion": "2.41.3-3ubuntu2.4"
         },
         {
           "name": "login",
-          "installedVersion": "1:4.16.0-2+really2.41.3-3ubuntu2.2"
+          "installedVersion": "1:4.16.0-2+really2.41.3-3ubuntu2.4"
         },
         {
           "name": "mount",
-          "installedVersion": "2.41.3-3ubuntu2.2"
+          "installedVersion": "2.41.3-3ubuntu2.4"
         },
         {
           "name": "util-linux",
-          "installedVersion": "2.41.3-3ubuntu2.2"
+          "installedVersion": "2.41.3-3ubuntu2.4"
         }
       ],
       "severityBasis": "Ubuntu priority Medium and native scanner vendor severity; upstream CVSS3 7.8 remains disclosed. This tracking entry is not a remediation or a not-affected decision.",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
-      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute util-linux: needed; no released compatible fixed package"
-    },
-    {
-      "vulnerabilityId": "CVE-2026-107493",
-      "severity": "MEDIUM",
-      "vendorStatus": "needs-evaluation",
-      "source": "https://ubuntu.com/security/CVE-2026-107493",
-      "reviewAfter": "2026-11-30",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-107493.json",
-      "vendorEvidenceSha256": "2eb006e170fa722cf5525b56525f29c934d53e1701801435f8f666ed923ef95f",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute openssl: needed; no released compatible fixed package",
-      "severityBasis": "Keep the raw Ubuntu/scanner Medium severity. Upstream CVSS High, where present, remains disclosed; this is not remediation or a not-affected decision.",
-      "packages": [
-        {
-          "name": "libssl3t64",
-          "installedVersion": "3.5.5-1ubuntu3.7"
-        },
-        {
-          "name": "openssl",
-          "installedVersion": "3.5.5-1ubuntu3.7"
-        },
-        {
-          "name": "openssl-provider-legacy",
-          "installedVersion": "3.5.5-1ubuntu3.7"
-        }
-      ]
-    },
-    {
-      "vulnerabilityId": "CVE-2026-14740",
-      "severity": "MEDIUM",
-      "vendorStatus": "needs-evaluation",
-      "source": "https://ubuntu.com/security/CVE-2026-14740",
-      "reviewAfter": "2026-11-30",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-14740.json",
-      "vendorEvidenceSha256": "35be88fdac9883cd4aa1f170c83dace9f78813857cb51f9ca313bf8f4277da6a",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute libdbi-perl: needed; no released compatible fixed package",
-      "severityBasis": "Keep the raw Ubuntu/scanner Medium severity. Upstream CVSS High, where present, remains disclosed; this is not remediation or a not-affected decision.",
-      "packages": [
-        {
-          "name": "libdbi-perl",
-          "installedVersion": "1.647-1ubuntu0.26.04.4"
-        }
-      ]
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-78410.json",
+      "vendorEvidenceSha256": "c287ed3329455ae20af74cbb8cd7c0f0b8f12d8ae3135a3ae40904682d094f51",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 util-linux has no released fixed-version event; still unresolved, not a not-affected claim."
     },
     {
       "vulnerabilityId": "CVE-2026-48959",
       "severity": "MEDIUM",
       "vendorStatus": "needs-evaluation",
       "source": "https://ubuntu.com/security/CVE-2026-48959",
-      "reviewAfter": "2026-11-30",
-      "verifiedAt": "2026-11-28T09:29:37.967592+08:00",
-      "vendorEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
-      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
-      "upstreamVendorStatus": "Ubuntu 26.04 Resolute libio-compress-perl: needed; perl: needed; no released compatible fixed package",
+      "reviewAfter": "2026-12-10",
+      "verifiedAt": "2026-12-03T22:39:43.921856+00:00",
+      "vendorEvidence": "https://github.com/canonical/ubuntu-security-notices/blob/b729162053dcbe4a734f5b42243f4ee74b8728b2/osv/cve/2026/UBUNTU-CVE-2026-48959.json",
+      "vendorEvidenceSha256": "c28903da691fa9afa87ac55fc29efba3eb97f07dfc185b6875f65bb869372824",
+      "upstreamVendorStatus": "Canonical official OSV at b729162053dcbe4a734f5b42243f4ee74b8728b2: Ubuntu 26.04 perl has no released fixed-version event; still unresolved, not a not-affected claim.",
       "severityBasis": "Keep the raw Ubuntu/scanner Medium severity. Upstream CVSS High, where present, remains disclosed; this is not remediation or a not-affected decision.",
       "packages": [
         {

@@ -439,7 +439,7 @@ for marker in \
     PASTURESTACK_GLIBC_OFFICIAL_PACKAGE_VERSION=2.43-2ubuntu2.7 \
     PASTURESTACK_GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.7 \
     PASTURESTACK_PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.4 \
-    PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.4 \
+    PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5 \
     PASTURESTACK_FREETYPE_PACKAGE_VERSION=2.14.2+dfsg-1ubuntu0.2 \
     PASTURESTACK_LIBPNG_PACKAGE_VERSION=1.6.57-1ubuntu0.1 \
     PASTURESTACK_BROTLI_PACKAGE_VERSION=1.2.0-3ubuntu0.1 \
@@ -450,7 +450,7 @@ for marker in \
     PASTURESTACK_ZLIB_PACKAGE_VERSION=1:1.3.dfsg+really1.3.1-1ubuntu3.2 \
     PASTURESTACK_OPENSSL_VERSION=3.5.5 \
     PASTURESTACK_OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8 \
-    PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=20261002T000000Z \
+    PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=20261203T200000Z \
     PASTURESTACK_DIFF3_HARDENING=removed \
     PASTURESTACK_SSH_CLIENT_HARDENING=client-removed \
     PASTURESTACK_PRIVILEGED_MOUNT_HELPERS=removed \
@@ -1049,7 +1049,7 @@ EOF
     cd /
     test "$(wc -l < /usr/share/pasturestack/security/openssl-runtime.sha256)" -eq 7
     sha256sum -c /usr/share/pasturestack/security/openssl-runtime.sha256
-    test "$(dpkg-query -W -f='"'"'${Version}'"'"' libdbi-perl)" = 1.647-1ubuntu0.26.04.4
+    test "$(dpkg-query -W -f='"'"'${Version}'"'"' libdbi-perl)" = 1.647-1ubuntu0.26.04.5
     test "$(wc -l < /usr/share/pasturestack/security/libdbi-perl-runtime.sha256)" -eq 2
     sha256sum -c /usr/share/pasturestack/security/libdbi-perl-runtime.sha256
     test "$(dpkg-query -W -f='"'"'${Version}'"'"' libfreetype6)" = 2.14.2+dfsg-1ubuntu0.2
