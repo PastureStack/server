@@ -74,9 +74,21 @@ done < "$tmp/verified"
 # their consumers. A single dpkg --install batch cannot do this for e.g. mount
 # and a newly version-locked libblkid1. This is still a network-free transaction:
 # no sources, no package indexes, no downloads, no removals or recommendations.
-mkdir -p "$tmp/lists/partial" "$tmp/archives/partial"
+mkdir -p "$tmp/lists/partial" "$tmp/archives/partial" "$tmp/sources.list.d" "$tmp/apt.conf.d"
+: > "$tmp/sources.list"
+: > "$tmp/apt.conf"
+stage_local_archives() {
+    for archive do
+        package=$(dpkg-deb -f "$archive" Package)
+        version=$(dpkg-deb -f "$archive" Version | sed 's/:/%3a/g')
+        arch=$(dpkg-deb -f "$archive" Architecture)
+        cp "$archive" "$tmp/archives/${package}_${version}_${arch}.deb"
+    done
+}
 apt_offline() {
-    apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- \
+    apt-get -o Dir::Etc::sourcelist="$tmp/sources.list" \
+        -o Dir::Etc::sourceparts="$tmp/sources.list.d" \
+        -o Dir::Etc::main="$tmp/apt.conf" -o Dir::Etc::parts="$tmp/apt.conf.d" \
         -o Dir::State::lists="$tmp/lists" \
         -o Dir::Cache::archives="$tmp/archives" \
         -o Dir::Cache::pkgcache="$tmp/pkgcache.bin" \
@@ -84,6 +96,9 @@ apt_offline() {
         --no-download --no-remove --no-install-recommends "$@"
 }
 if test "$#" -gt 0; then
+    # --no-download skips even the local file acquire step. Supply the exact
+    # canonical cache names before APT runs; these bytes were verified above.
+    stage_local_archives "$@"
     apt_offline --simulate install "$@"
     DEBIAN_FRONTEND=noninteractive apt_offline --yes install "$@"
 fi

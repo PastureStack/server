@@ -46,8 +46,7 @@ elif name == 'dpkg':
     pathlib.Path(os.environ['FIXTURE_TRANSACTION']).write_text(json.dumps(selected))
 elif name == 'apt-get':
     if not os.environ.get('FIXTURE_DOWNLOAD'):
-        required=('--no-download','--no-remove','--no-install-recommends',
-                  'Dir::Etc::sourcelist=/dev/null','Dir::Etc::sourceparts=-')
+        required=('--no-download','--no-remove','--no-install-recommends')
         if not all(option in args for option in required):
             raise SystemExit('Runtime APT must remain offline and preserve packages')
         if 'update' in args: raise SystemExit('Runtime APT cannot refresh indexes')
@@ -128,7 +127,7 @@ class OfflineSecurityUpdates(unittest.TestCase):
             self.helpers[source] = target
         # A deliberately bounded PATH has no gpgv, curl, wget, or real apt-get.
         for command in ('sha256sum', 'cut', 'grep', 'mktemp', 'mkdir', 'rm', 'sort', 'uniq',
-                        'cmp', 'find', 'awk', 'wc', 'mv', 'tar', 'dpkg-deb'):
+                        'cmp', 'find', 'awk', 'wc', 'mv', 'tar', 'dpkg-deb', 'cp', 'sed'):
             (self.bin / command).symlink_to(shutil.which(command))
         for command in ('dpkg', 'dpkg-query', 'apt-get'):
             target = self.bin / command
@@ -214,6 +213,66 @@ class OfflineSecurityUpdates(unittest.TestCase):
                                          FIXTURE_STATUS=str(status), FIXTURE_A=str(self.bundle / 'a.deb')))
         self.assertNotEqual(0, result.returncode)
         self.assertIn('unavailable-prerequisite', result.stderr + result.stdout)
+
+    def native_install(self, seed):
+        # Real dpkg installation into an empty, isolated root. This exercises
+        # archive acquisition and configuration, not merely APT --simulate.
+        for package, extra in (('a','Pre-Depends: b (= 1:2.0)\n'), ('b','')):
+            tree = self.root / ('deb-' + package)
+            (tree/'DEBIAN/control').write_text(
+                f'Package: {package}\nVersion: {"1:2.0" if package == "b" else "2.0"}\n'
+                'Architecture: amd64\nMaintainer: Fixture <fixture@example.invalid>\n'
+                'Description: isolated native fixture\n' + extra)
+            subprocess.run([REAL_DEB,'--build',str(tree),str(self.bundle/(package+'.deb'))],
+                           capture_output=True,check=True)
+        root = self.root / 'native-install-root'
+        admin = root / 'var/lib/dpkg';admin.mkdir(parents=True)
+        (root/'var/log').mkdir(parents=True)
+        (root/'var/log/apt').mkdir()
+        empty_config = self.root/'native-apt.conf.d';empty_config.mkdir()
+        apt_config = self.root/'native-apt.conf'
+        apt_config.write_text(f'Dir::Etc::parts "{empty_config}";\nDir::Etc::main "-";\n'
+                              f'Dir::State::extended_states "{root}/extended_states";\n'
+                              f'Dir::Log "{root}/var/log/apt";\n')
+        status = admin/'status'
+        status.write_text(''.join(
+            f'Package: {package}\nStatus: install ok installed\nArchitecture: amd64\n'
+            'Version: 1.0\nMaintainer: Fixture <fixture@example.invalid>\n'
+            'Description: installed fixture\n\n' for package in ('a','b')))
+        original_status = sha(Path('/var/lib/dpkg/status'))
+        text = INSTALL.read_text()
+        functions = '\n'.join(name+'() {'+text.split(name+'() {',1)[1].split('\n}',1)[0]+'\n}'
+                              for name in ('stage_local_archives','apt_offline'))
+        script = ('tmp="$FIXTURE_TMP"; mkdir -p "$tmp/lists/partial" "$tmp/archives/partial" '
+                  '"$tmp/sources.list.d" "$tmp/apt.conf.d"; : > "$tmp/sources.list"; : > "$tmp/apt.conf";\n' +
+                  functions + '\n' + ('stage_local_archives "$FIXTURE_A" "$FIXTURE_B";\n' if seed else '') +
+                  'apt_offline -o Dir::State::status="$FIXTURE_STATUS" -o Debug::NoLocking=1 '
+                  '-o DPkg::Options::="--root=$FIXTURE_ROOT" '
+                  '-o DPkg::Options::=--force-not-root '
+                  '-o DPkg::Options::="--log=$FIXTURE_ROOT/var/log/dpkg.log" '
+                  '--yes install "$FIXTURE_A" "$FIXTURE_B"')
+        result = subprocess.run(['/bin/sh','-ec',script],text=True,capture_output=True,
+                                env=dict(os.environ,DEBIAN_FRONTEND='noninteractive',APT_CONFIG=str(apt_config),
+                                         FIXTURE_TMP=str(self.root/'native-cache'),FIXTURE_ROOT=str(root),
+                                         FIXTURE_STATUS=str(status),FIXTURE_A=str(self.bundle/'a.deb'),
+                                         FIXTURE_B=str(self.bundle/'b.deb')))
+        self.assertEqual(original_status,sha(Path('/var/lib/dpkg/status')))
+        return result,root
+
+    def test_native_offline_install_configures_predepends_and_epoch_package(self):
+        result,root=self.native_install(seed=True)
+        self.assertEqual(0,result.returncode,result.stdout+result.stderr)
+        log=(root/'var/log/dpkg.log').read_text()
+        self.assertLess(log.index('status installed b:amd64 1:2.0'),log.index('upgrade a:amd64 1.0 2.0'))
+        status=(root/'var/lib/dpkg/status').read_text()
+        self.assertIn('Version: 1:2.0',status)
+        self.assertEqual(2,status.count('Status: install ok installed'))
+
+    def test_native_execution_rejects_the_previous_unseeded_cache_implementation(self):
+        result,root=self.native_install(seed=False)
+        self.assertNotEqual(0,result.returncode)
+        self.assertIn('Pathname to install is not absolute',result.stderr)
+        self.assertNotIn('Version: 1:2.0',(root/'var/lib/dpkg/status').read_text())
 
     def test_tampered_deb_including_an_uninstalled_package_is_rejected(self):
         with (self.bundle / 'c.deb').open('ab') as stream: stream.write(b'tampered')
@@ -313,7 +372,8 @@ class OfflineSecurityUpdates(unittest.TestCase):
         self.assertIn('/tmp/pasturestack-runtime-security/security-updates', final)
         installer = INSTALL.read_text()
         for option in ('--no-download', '--no-remove', '--no-install-recommends',
-                       'Dir::Etc::sourcelist=/dev/null', 'Dir::Etc::sourceparts=-'):
+                       'Dir::Etc::sourcelist="$tmp/sources.list"',
+                       'Dir::Etc::sourceparts="$tmp/sources.list.d"'):
             self.assertIn(option, installer)
         self.assertNotIn('apt-get update', installer)
         self.assertNotIn('--force', installer)
