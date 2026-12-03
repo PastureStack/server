@@ -122,8 +122,8 @@ PRIMARY=$3 FETCH_STATUS=$4
         for source in (docker, build):
             self.assertIn(api+'PastureStack/orchestration-engine/releases/assets/806498063', source)
             self.assertIn(api+'PastureStack/compose-cli/releases/assets/805738586', source)
-            self.assertIn(api+'PastureStack/web-console/releases/assets/802787031', source)
-            self.assertIn(api+'PastureStack/web-console/releases/assets/802787016', source)
+            self.assertIn(api+'PastureStack/web-console/releases/assets/828421274', source)
+            self.assertIn(api+'PastureStack/web-console/releases/assets/828421197', source)
             self.assertIn('WEB_CONSOLE_ASSET_API_URL', source)
             self.assertIn('WEB_CONSOLE_SBOM_ASSET_API_URL', source)
         self.assertIn('"${WEB_CONSOLE_ASSET_API_URL}"', docker)

@@ -14,15 +14,15 @@ if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
 fi
 
 revision=${PASTURESTACK_SERVER_REVISION:-$(git rev-parse HEAD)}
-server_release_tag=${SERVER_RELEASE_TAG:-v1.6.612}
+server_release_tag=${SERVER_RELEASE_TAG:-v1.6.613}
 source_date_epoch=${SOURCE_DATE_EPOCH:-$(git show -s --format=%ct HEAD)}
 base_image=${BASE_IMAGE:-ghcr.io/pasturestack/server:v1.6.460@sha256:c855af8aea232dacc5bb6df68e2271d482c68b53c43ab0c108ec19118f5ab403}
 orchestration_engine_release_base_url=${ORCHESTRATION_ENGINE_RELEASE_BASE_URL:-https://github.com/PastureStack/orchestration-engine/releases/download}
-orchestration_engine_asset_api_url=${ORCHESTRATION_ENGINE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/806498063}
-orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.397}
+orchestration_engine_asset_api_url=${ORCHESTRATION_ENGINE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/829161776}
+orchestration_engine_release_tag=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.398}
 orchestration_engine_artifact=${ORCHESTRATION_ENGINE_ARTIFACT:-cattle.jar}
-orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-86f7921d0fd0499e391cd96d63431832bf6ecdcfaf49b8309a7ec366b4df59c5}
-orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-3cb7f67ab59175b987dd6ab757102a7817889bed}
+orchestration_engine_artifact_sha256=${ORCHESTRATION_ENGINE_ARTIFACT_SHA256:-a5b8631dc07321e956fb9011d1482a6c5fd14d10f4ee8e641abdc1b9603fb4b6}
+orchestration_engine_commit=${ORCHESTRATION_ENGINE_COMMIT:-39ab64f8b8d5f0ab289db813215667431b09c53f}
 orchestration_engine_version=${orchestration_engine_release_tag#v}
 engine_readonly_schema_sha256=${ENGINE_READONLY_SCHEMA_SHA256:-7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233}
 engine_restricted_schema_sha256=${ENGINE_RESTRICTED_SCHEMA_SHA256:-f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51}
@@ -64,15 +64,15 @@ api_explorer_artifact=${API_EXPLORER_ARTIFACT:-api-explorer-1.1.22.tar.gz}
 api_explorer_artifact_sha256=${API_EXPLORER_ARTIFACT_SHA256:-31564c3409313b7f5ce95486f6445f099646957f7c984de3f045245884e5c5f0}
 api_explorer_commit=${API_EXPLORER_COMMIT:-f84aad3e40f4a364aab42273e46767f756fb551f}
 web_console_release_base_url=${WEB_CONSOLE_RELEASE_BASE_URL:-https://github.com/PastureStack/web-console/releases/download}
-web_console_asset_api_url=${WEB_CONSOLE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/802787031}
-web_console_sbom_asset_api_url=${WEB_CONSOLE_SBOM_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/802787016}
-web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.246}
-web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.246.tar.gz}
-web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-43fbf48ac556d9f798aed6d8f132c4f1fd5f906c561efd7d4dbd4a4ac2576eec}
-web_console_commit=${WEB_CONSOLE_COMMIT:-e59bfb76e90a0da24508ec447637d6cf87f8abf8}
-web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-4226ad96deb75bb9efa831a7a5a58a22302cdf6da8e3142c3d32abdb2c3517a0}
+web_console_asset_api_url=${WEB_CONSOLE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/828421274}
+web_console_sbom_asset_api_url=${WEB_CONSOLE_SBOM_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/828421197}
+web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.249}
+web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.249.tar.gz}
+web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-6a20dde400e76487ab2702974b8c00b57d2d613809b7da59609bd291354f3db2}
+web_console_commit=${WEB_CONSOLE_COMMIT:-25a2ec9d65a490a38905fe2f5f2e2f25b480e064}
+web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-c11e1761582fc9aa9011eb69ab47ace23cedb4ed14f006f0d1675df3613b4305}
 web_console_runtime_sbom_artifact=${WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT:-web-console-${web_console_release_tag}-runtime.cdx.json}
-web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-c15801e3fc224a1e574f0661f9c0bd3baa6a0821259b013102b6eacc4d6eec2e}
+web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-c6d75164fbaee5653d1fb45e799f1788b0b31b868543f706ded9bb3b3039a206}
 catalog_service_release_base_url=${CATALOG_SERVICE_RELEASE_BASE_URL:-https://github.com/PastureStack/catalog-service/releases/download}
 catalog_service_version=${CATALOG_SERVICE_VERSION:-0.20.20}
 catalog_service_commit=${CATALOG_SERVICE_COMMIT:-bced4b96b0c6a0fe7d3db044f5c30a5b33d01172}
@@ -134,7 +134,7 @@ usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c33
 usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}
 supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'
 newest_docker_version=v29.10.1
-image=${IMAGE:-pasturestack-validation/server:v1.6.612}
+image=${IMAGE:-pasturestack-validation/server:v1.6.613}
 build_options=()
 
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
@@ -412,8 +412,9 @@ for marker in \
     CATTLE_CATTLE_VERSION="${orchestration_engine_release_tag}" \
     DEFAULT_CATTLE_AGENT_IMAGE=ghcr.io/pasturestack/node-agent:v1.2.37 \
     DEFAULT_CATTLE_BOOTSTRAP_REQUIRED_IMAGE=ghcr.io/pasturestack/node-agent:v1.2.37 \
-    DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.36 \
-    DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.36 \
+    DEFAULT_CATTLE_LB_INSTANCE_IMAGE=ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
+    DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID=docker:ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
+    DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UPGRADE=ghcr.io/pasturestack/load-balancer-service:v0.9.38 \
     RC16_GO_AGENT_VERSION="${node_agent_version}" \
     RC16_PER_HOST_SUBNET_VERSION="${per_host_subnet_version}" \
     PASTURESTACK_PER_HOST_SUBNET_PRODUCER_COMMIT="${per_host_subnet_producer_commit}" \
@@ -448,7 +449,7 @@ for marker in \
     PASTURESTACK_ZLIB_VERSION=1.3.1 \
     PASTURESTACK_ZLIB_PACKAGE_VERSION=1:1.3.dfsg+really1.3.1-1ubuntu3.2 \
     PASTURESTACK_OPENSSL_VERSION=3.5.5 \
-    PASTURESTACK_OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.7 \
+    PASTURESTACK_OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8 \
     PASTURESTACK_OPENSSL_SECURITY_SNAPSHOT=20261002T000000Z \
     PASTURESTACK_DIFF3_HARDENING=removed \
     PASTURESTACK_SSH_CLIENT_HARDENING=client-removed \
@@ -517,9 +518,10 @@ done
 docker run --rm --network none --entrypoint sh "$image" -eu -c '
     . /usr/share/cattle/env_vars
     test -z "${CATTLE_LB_INSTANCE_IMAGE:-}${CATTLE_LB_INSTANCE_IMAGE_UUID:-}${RC16_LB_INSTANCE_IMAGE:-}${RC16_LB_INSTANCE_IMAGE_UUID:-}"
-    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE" = ghcr.io/pasturestack/load-balancer-service:v0.9.36
-    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID" = docker:ghcr.io/pasturestack/load-balancer-service:v0.9.36
-    test "$(grep -Fxc "  image: ghcr.io/pasturestack/load-balancer-service:v0.9.36" /usr/share/cattle/compose/docker-compose.yml)" = 2
+    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE" = ghcr.io/pasturestack/load-balancer-service:v0.9.38
+    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UUID" = docker:ghcr.io/pasturestack/load-balancer-service:v0.9.38
+    test "$DEFAULT_CATTLE_LB_INSTANCE_IMAGE_UPGRADE" = ghcr.io/pasturestack/load-balancer-service:v0.9.38
+    test "$(grep -Fxc "  image: ghcr.io/pasturestack/load-balancer-service:v0.9.38" /usr/share/cattle/compose/docker-compose.yml)" = 2
 '
 
 docker run --rm --entrypoint bash "$image" -lc '
@@ -1007,17 +1009,17 @@ EOF
     version_at_least libsystemd0 259.5-0ubuntu3.4
     version_at_least libudev1 259.5-0ubuntu3.4
     version_at_least gnu-coreutils 9.7-3ubuntu2.1
-    version_at_least bsdutils 1:2.41.3-3ubuntu2.2
-    version_at_least libblkid1 2.41.3-3ubuntu2.2
-    version_at_least libmount1 2.41.3-3ubuntu2.2
-    version_at_least libsmartcols1 2.41.3-3ubuntu2.2
-    version_at_least libuuid1 2.41.3-3ubuntu2.2
-    version_at_least login 1:4.16.0-2+really2.41.3-3ubuntu2.2
-    version_at_least mount 2.41.3-3ubuntu2.2
-    version_at_least util-linux 2.41.3-3ubuntu2.2
-    version_at_least git 1:2.53.0-1ubuntu1
-    version_at_least git-man 1:2.53.0-1ubuntu1
-    version_at_least libexpat1 2.7.4-1ubuntu0.3
+    version_at_least bsdutils 1:2.41.3-3ubuntu2.4
+    version_at_least libblkid1 2.41.3-3ubuntu2.4
+    version_at_least libmount1 2.41.3-3ubuntu2.4
+    version_at_least libsmartcols1 2.41.3-3ubuntu2.4
+    version_at_least libuuid1 2.41.3-3ubuntu2.4
+    version_at_least login 1:4.16.0-2+really2.41.3-3ubuntu2.4
+    version_at_least mount 2.41.3-3ubuntu2.4
+    version_at_least util-linux 2.41.3-3ubuntu2.4
+    version_at_least git 1:2.53.0-1ubuntu1.2
+    version_at_least git-man 1:2.53.0-1ubuntu1.2
+    version_at_least libexpat1 2.7.4-1ubuntu0.4
     for package in libgssapi-krb5-2 libk5crypto3 libkrb5-3 libkrb5support0; do
         version_at_least "$package" 1.22.1-2ubuntu4.3
     done
@@ -1042,7 +1044,7 @@ EOF
     ldd /usr/sbin/mariadbd | grep -F "/usr/lib/x86_64-linux-gnu/libz.so.1" >/dev/null
     printf "%s  %s\n" 27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de /usr/lib/x86_64-linux-gnu/libz.so.1.3.1 | sha256sum -c -
     for package in openssl libssl3t64 openssl-provider-legacy; do
-        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${package}")" = 3.5.5-1ubuntu3.7
+        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${package}")" = 3.5.5-1ubuntu3.8
     done
     cd /
     test "$(wc -l < /usr/share/pasturestack/security/openssl-runtime.sha256)" -eq 7
