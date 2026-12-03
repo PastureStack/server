@@ -3,6 +3,7 @@
 set -eu
 test "$#" -eq 2 || { echo 'usage: security-updates LOCK VERIFIED_DEB_DIRECTORY' >&2; exit 2; }
 lock=$1 bundle=$2
+bundle=$(cd "$bundle" && pwd -P)
 . /etc/os-release
 test "$ID:$VERSION_ID" = ubuntu:26.04
 test -s "$lock"
@@ -69,8 +70,22 @@ while IFS='=' read -r package version; do
     fi
     set -- "$@" "$bundle/$package.deb"
 done < "$tmp/verified"
+# Let the existing APT dependency solver order Pre-Depends before unpacking
+# their consumers. A single dpkg --install batch cannot do this for e.g. mount
+# and a newly version-locked libblkid1. This is still a network-free transaction:
+# no sources, no package indexes, no downloads, no removals or recommendations.
+mkdir -p "$tmp/lists/partial" "$tmp/archives/partial"
+apt_offline() {
+    apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- \
+        -o Dir::State::lists="$tmp/lists" \
+        -o Dir::Cache::archives="$tmp/archives" \
+        -o Dir::Cache::pkgcache="$tmp/pkgcache.bin" \
+        -o Dir::Cache::srcpkgcache="$tmp/srcpkgcache.bin" \
+        --no-download --no-remove --no-install-recommends "$@"
+}
 if test "$#" -gt 0; then
-    DEBIAN_FRONTEND=noninteractive dpkg --install "$@"
+    apt_offline --simulate install "$@"
+    DEBIAN_FRONTEND=noninteractive apt_offline --yes install "$@"
 fi
 dpkg-query -W -f='${binary:Package}\t${db:Status-Status}\n' > "$tmp/inventory"
 LC_ALL=C sort "$tmp/inventory" > "$tmp/after"

@@ -15,6 +15,7 @@ DOWNLOAD = ROOT / 'server/scripts/download-ubuntu-security-updates.sh'
 RECIPE = ROOT / 'server/Dockerfile.web-compose-release'
 REAL_DPKG = shutil.which('dpkg')
 REAL_DEB = shutil.which('dpkg-deb')
+REAL_APT = shutil.which('apt-get')
 
 FAKE = r'''
 import hashlib, json, os, pathlib, shutil, subprocess, sys
@@ -44,6 +45,27 @@ elif name == 'dpkg':
     state_path.write_text(json.dumps(state))
     pathlib.Path(os.environ['FIXTURE_TRANSACTION']).write_text(json.dumps(selected))
 elif name == 'apt-get':
+    if not os.environ.get('FIXTURE_DOWNLOAD'):
+        required=('--no-download','--no-remove','--no-install-recommends',
+                  'Dir::Etc::sourcelist=/dev/null','Dir::Etc::sourceparts=-')
+        if not all(option in args for option in required):
+            raise SystemExit('Runtime APT must remain offline and preserve packages')
+        if 'update' in args: raise SystemExit('Runtime APT cannot refresh indexes')
+        selected=[]
+        for file in args[args.index('install')+1:]:
+            package=subprocess.check_output([os.environ['REAL_DEB'],'-f',file,'Package'],text=True).strip()
+            version=subprocess.check_output([os.environ['REAL_DEB'],'-f',file,'Version'],text=True).strip()
+            if package not in state: raise SystemExit('Cannot add a package')
+            selected.append(package)
+            if '--simulate' not in args:state[package]={'version':version,'status':'installed'}
+        if '--simulate' in args:sys.exit(0)
+        changed=os.environ.get('FIXTURE_CHANGE_SET')
+        if changed == 'add': state['unexpected']={'version':'1','status':'installed'}
+        if changed == 'remove': state.pop('b')
+        if changed == 'status': state['b']['status']='unpacked'
+        state_path.write_text(json.dumps(state))
+        pathlib.Path(os.environ['FIXTURE_TRANSACTION']).write_text(json.dumps(selected))
+        sys.exit(0)
     if not os.environ.get('FIXTURE_DOWNLOAD'): raise SystemExit('Unexpected runtime network/APT use')
     required=('Acquire::https::Verify-Peer=true','Acquire::https::Verify-Host=true',
               'Acquire::AllowInsecureRepositories=false','APT::Get::AllowUnauthenticated=false')
@@ -145,6 +167,54 @@ class OfflineSecurityUpdates(unittest.TestCase):
         self.assertFalse(self.transaction.exists())
         self.assertEqual(state, json.loads(self.state.read_text()))
 
+    def test_native_apt_orders_predepends_without_network_or_new_packages(self):
+        # Exercise the actual solver and actual production options, without
+        # changing the host dpkg database or installing anything on this host.
+        tree = self.root / 'deb-a'
+        control = tree / 'DEBIAN/control'
+        control.write_text(control.read_text() + 'Pre-Depends: b (= 2.0)\n')
+        subprocess.run([REAL_DEB, '--build', str(tree), str(self.bundle / 'a.deb')],
+                       check=True, capture_output=True)
+        status = self.root / 'dpkg-status'
+        status.write_text(''.join(
+            f'Package: {package}\nStatus: install ok installed\nArchitecture: amd64\n'
+            'Version: 1.0\nMaintainer: Fixture <fixture@example.invalid>\n'
+            'Description: installed fixture\n\n' for package in ('a', 'b')))
+        text = INSTALL.read_text()
+        function = 'apt_offline() {' + text.split('apt_offline() {', 1)[1].split('\n}', 1)[0] + '\n}'
+        env = dict(os.environ, PATH=str(Path(REAL_APT).parent) + ':/bin',
+                   FIXTURE_TMP=str(self.root / 'native-apt'), FIXTURE_STATUS=str(status),
+                   FIXTURE_A=str(self.bundle / 'a.deb'), FIXTURE_B=str(self.bundle / 'b.deb'))
+        script = ('tmp="$FIXTURE_TMP"; mkdir -p "$tmp/lists/partial" "$tmp/archives/partial";\n' +
+                  function + '\napt_offline -o Dir::State::status="$FIXTURE_STATUS" '
+                  '-o Debug::NoLocking=1 --simulate install "$FIXTURE_A" "$FIXTURE_B"')
+        result = subprocess.run(['/bin/sh', '-ec', script], env=env, text=True, capture_output=True)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        lines = result.stdout.splitlines()
+        self.assertLess(next(i for i,l in enumerate(lines) if l.startswith('Conf b ')),
+                        next(i for i,l in enumerate(lines) if l.startswith('Inst a ')))
+        self.assertNotIn('Inst c ', result.stdout)
+
+    def test_native_apt_rejects_missing_prerequisite_without_downloads(self):
+        tree = self.root / 'deb-a'
+        control = tree / 'DEBIAN/control'
+        control.write_text(control.read_text() + 'Pre-Depends: unavailable-prerequisite (= 9.0)\n')
+        subprocess.run([REAL_DEB, '--build', str(tree), str(self.bundle / 'a.deb')],
+                       check=True, capture_output=True)
+        status = self.root / 'dpkg-status'
+        status.write_text('Package: a\nStatus: install ok installed\nArchitecture: amd64\n'
+                         'Version: 1.0\nMaintainer: Fixture <fixture@example.invalid>\nDescription: fixture\n')
+        text = INSTALL.read_text()
+        function = 'apt_offline() {' + text.split('apt_offline() {', 1)[1].split('\n}', 1)[0] + '\n}'
+        script = ('tmp="$FIXTURE_TMP"; mkdir -p "$tmp/lists/partial" "$tmp/archives/partial";\n' + function +
+                  '\napt_offline -o Dir::State::status="$FIXTURE_STATUS" -o Debug::NoLocking=1 '
+                  '--simulate install "$FIXTURE_A"')
+        result = subprocess.run(['/bin/sh', '-ec', script], text=True, capture_output=True,
+                                env=dict(os.environ, FIXTURE_TMP=str(self.root / 'negative-apt'),
+                                         FIXTURE_STATUS=str(status), FIXTURE_A=str(self.bundle / 'a.deb')))
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn('unavailable-prerequisite', result.stderr + result.stdout)
+
     def test_tampered_deb_including_an_uninstalled_package_is_rejected(self):
         with (self.bundle / 'c.deb').open('ab') as stream: stream.write(b'tampered')
         self.rejected_before_transaction()
@@ -241,7 +311,12 @@ class OfflineSecurityUpdates(unittest.TestCase):
         self.assertIn('download-ubuntu-security-updates.sh', builder)
         self.assertNotIn('download-ubuntu-security-updates.sh', final)
         self.assertIn('/tmp/pasturestack-runtime-security/security-updates', final)
-        self.assertNotIn('apt-get', INSTALL.read_text())
+        installer = INSTALL.read_text()
+        for option in ('--no-download', '--no-remove', '--no-install-recommends',
+                       'Dir::Etc::sourcelist=/dev/null', 'Dir::Etc::sourceparts=-'):
+            self.assertIn(option, installer)
+        self.assertNotIn('apt-get update', installer)
+        self.assertNotIn('--force', installer)
         for library in ('libpng', 'freetype'):
             marker = 'if printf \'%s\\n\' "${' + library + '_linkage}"'
             self.assertEqual(recipe.count(marker), 1)
