@@ -1021,8 +1021,6 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
     zlib_integrity="$(dpkg --verify zlib1g)"; \
     test -z "${zlib_integrity}"; \
     printf '%s  %s\n' 27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de /usr/lib/x86_64-linux-gnu/libz.so.1.3.1 | sha256sum -c -; \
-    rm -f /usr/lib/git-core/git-http-push; \
-    test ! -e /usr/lib/git-core/git-http-push; \
     rm -f /usr/lib/x86_64-linux-gnu/libexpat.so.1 /usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2; \
     ldconfig; \
     data=/opt/pasturestack/ubuntu-security-backports; \
@@ -1120,7 +1118,33 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
     install -m 0644 runtime.sha256 cve-2026-70457.patch "$evidence/"; \
     install -D -m 0755 /tmp/verify-rsync-runtime.sh /usr/local/libexec/pasturestack/verify-rsync-runtime.sh; \
     sh /usr/local/libexec/pasturestack/verify-rsync-runtime.sh > "$evidence/runtime.txt"; \
-    rm -f /usr/bin/tar; \
+    for removed_path in \
+        /usr/bin/gpgv \
+        /usr/bin/gpgsm \
+        /usr/bin/eu-readelf \
+        /usr/bin/eu-strip \
+        /usr/bin/diff3 \
+        /usr/bin/getfattr \
+        /usr/bin/login \
+        /usr/bin/mount \
+        /usr/bin/p11-kit \
+        /usr/bin/setfattr \
+        /usr/bin/ssh \
+        /usr/bin/tar \
+        /usr/bin/unexpand \
+        /etc/login.defs \
+        /etc/subgid \
+        /etc/subuid \
+        /usr/lib/git-core/git-http-push \
+        /usr/lib/x86_64-linux-gnu/libexpat.so.1 \
+        /usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2 \
+        /usr/lib/systemd/systemd-journald \
+        /usr/libexec/p11-kit/p11-kit-server \
+        /usr/share/cattle/install_cattle_binaries; do \
+        rm -f "${removed_path}"; \
+        test ! -e "${removed_path}"; \
+    done; \
+    ldconfig; \
     rm -rf /tmp/pasturestack-api-ui
 
 COPY --from=release_artifacts /out/web-console/ /tmp/pasturestack-web-console/

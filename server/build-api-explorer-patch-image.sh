@@ -1103,7 +1103,10 @@ EOF
         /usr/lib/systemd/systemd-journald \
         /usr/libexec/p11-kit/p11-kit-server \
         /usr/share/cattle/install_cattle_binaries; do
-        test ! -e "${removed_path}"
+        if test -e "${removed_path}"; then
+            printf "Unexpected runtime path: %s\n" "${removed_path}" >&2
+            exit 1
+        fi
     done
     if ldconfig -p | grep -F "libexpat.so"; then
         printf "Unexpected Expat runtime linkage\n" >&2
