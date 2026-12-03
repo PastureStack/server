@@ -985,6 +985,13 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
     . /etc/os-release; \
     test "$ID:$VERSION_ID" = ubuntu:26.04; \
     test "$(dpkg --print-architecture)" = amd64; \
+    install -D -m 0644 /tmp/pasturestack-security-input/ubuntu-perl-security.lock /usr/share/pasturestack/security/ubuntu-perl-security.lock; \
+    sh /tmp/pasturestack-security-input/install-ubuntu-security-updates.sh /usr/share/pasturestack/security/ubuntu-perl-security.lock /tmp/pasturestack-runtime-security/perl-security-updates; \
+    install -D -m 0644 perl-security-updates/manifest.tsv /usr/share/pasturestack/security/ubuntu-perl-security-manifest.tsv; \
+    for package in libperl5.40 perl perl-base perl-modules-5.40; do \
+        test "$(dpkg-query -W -f='${Version}' "$package")" = "${PERL_PACKAGE_VERSION}"; \
+    done; \
+    perl -MPod::Text -e 'die "Pod::Text unavailable" unless $Pod::Text::VERSION'; \
     for package in apt libapt-pkg7.0; do \
       test "$(dpkg-query -W -f='${db:Status-Status}' "$package")" = installed; \
       test "$(dpkg-query -W -f='${Architecture}' "$package")" = amd64; \
@@ -1008,13 +1015,6 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
     install -D -m 0644 /tmp/pasturestack-security-input/ubuntu-20261127-security.lock /usr/share/pasturestack/security/ubuntu-20261127-security.lock; \
     sh /tmp/pasturestack-security-input/install-ubuntu-security-updates.sh /usr/share/pasturestack/security/ubuntu-20261127-security.lock /tmp/pasturestack-runtime-security/supplemental-security-updates; \
     install -D -m 0644 supplemental-security-updates/manifest.tsv /usr/share/pasturestack/security/ubuntu-20261127-security-manifest.tsv; \
-    install -D -m 0644 /tmp/pasturestack-security-input/ubuntu-perl-security.lock /usr/share/pasturestack/security/ubuntu-perl-security.lock; \
-    sh /tmp/pasturestack-security-input/install-ubuntu-security-updates.sh /usr/share/pasturestack/security/ubuntu-perl-security.lock /tmp/pasturestack-runtime-security/perl-security-updates; \
-    install -D -m 0644 perl-security-updates/manifest.tsv /usr/share/pasturestack/security/ubuntu-perl-security-manifest.tsv; \
-    for package in libperl5.40 perl perl-base perl-modules-5.40; do \
-        test "$(dpkg-query -W -f='${Version}' "$package")" = "${PERL_PACKAGE_VERSION}"; \
-    done; \
-    perl -MPod::Text -e 'die "Pod::Text unavailable" unless $Pod::Text::VERSION'; \
     rm -f /usr/lib/x86_64-linux-gnu/libz.so.1.3.2; \
     ldconfig; \
     test "$(readlink -f /usr/lib/x86_64-linux-gnu/libz.so.1)" = /usr/lib/x86_64-linux-gnu/libz.so.1.3.1; \
