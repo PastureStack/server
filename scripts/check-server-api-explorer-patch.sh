@@ -1700,7 +1700,7 @@ if ! grep -Fqi 'keep all three named volumes' README.md; then
     exit 1
 fi
 # The earlier install proof validates the actual candidate/published body and identities.
-if grep -Fxq '## Current source candidate' README.md; then
+if grep -Eq $'^## Current source candidate\r?$' README.md; then
     for candidate_readme_marker in \
         '<a id="current-release"></a>' \
         'Server `v1.6.613` is a prepared source candidate, not a published image.' \
@@ -1710,7 +1710,7 @@ if grep -Fxq '## Current source candidate' README.md; then
         require_marker README.md "$candidate_readme_marker" \
             SERVER_CURRENT_CANDIDATE_README_MISSING
     done
-elif grep -Fxq '## Current release' README.md; then
+elif grep -Eq $'^## Current release\r?$' README.md; then
     require_marker README.md '## Current release' SERVER_CURRENT_PUBLISHED_README_MISSING
 else
     echo SERVER_CURRENT_README_STATUS_MISSING >&2
