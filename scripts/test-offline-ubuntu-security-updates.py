@@ -228,6 +228,12 @@ class OfflineSecurityUpdates(unittest.TestCase):
         root = self.root / 'native-install-root'
         admin = root / 'var/lib/dpkg';admin.mkdir(parents=True)
         (root/'var/log').mkdir(parents=True)
+        (root/'var/log/apt').mkdir()
+        empty_config = self.root/'native-apt.conf.d';empty_config.mkdir()
+        apt_config = self.root/'native-apt.conf'
+        apt_config.write_text(f'Dir::Etc::parts "{empty_config}";\nDir::Etc::main "-";\n'
+                              f'Dir::State::extended_states "{root}/extended_states";\n'
+                              f'Dir::Log "{root}/var/log/apt";\n')
         status = admin/'status'
         status.write_text(''.join(
             f'Package: {package}\nStatus: install ok installed\nArchitecture: amd64\n'
@@ -242,10 +248,11 @@ class OfflineSecurityUpdates(unittest.TestCase):
                   functions + '\n' + ('stage_local_archives "$FIXTURE_A" "$FIXTURE_B";\n' if seed else '') +
                   'apt_offline -o Dir::State::status="$FIXTURE_STATUS" -o Debug::NoLocking=1 '
                   '-o DPkg::Options::="--root=$FIXTURE_ROOT" '
+                  '-o DPkg::Options::=--force-not-root '
                   '-o DPkg::Options::="--log=$FIXTURE_ROOT/var/log/dpkg.log" '
                   '--yes install "$FIXTURE_A" "$FIXTURE_B"')
         result = subprocess.run(['/bin/sh','-ec',script],text=True,capture_output=True,
-                                env=dict(os.environ,DEBIAN_FRONTEND='noninteractive',
+                                env=dict(os.environ,DEBIAN_FRONTEND='noninteractive',APT_CONFIG=str(apt_config),
                                          FIXTURE_TMP=str(self.root/'native-cache'),FIXTURE_ROOT=str(root),
                                          FIXTURE_STATUS=str(status),FIXTURE_A=str(self.bundle/'a.deb'),
                                          FIXTURE_B=str(self.bundle/'b.deb')))
@@ -264,6 +271,7 @@ class OfflineSecurityUpdates(unittest.TestCase):
     def test_native_execution_rejects_the_previous_unseeded_cache_implementation(self):
         result,root=self.native_install(seed=False)
         self.assertNotEqual(0,result.returncode)
+        self.assertIn('Pathname to install is not absolute',result.stderr)
         self.assertNotIn('Version: 1:2.0',(root/'var/lib/dpkg/status').read_text())
 
     def test_tampered_deb_including_an_uninstalled_package_is_rejected(self):
