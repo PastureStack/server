@@ -1808,8 +1808,8 @@ class Tests(unittest.TestCase):
         self.assertNotIn('candidate', common)
         self.assertNotIn('v1.6.613', common)
         self.assertIn("grep -Fqi 'keep all three named volumes' README.md", GATE)
-        status = GATE.split("if grep -Fxq '## Current source candidate' README.md; then", 1)[1]
-        candidate, published = status.split("elif grep -Fxq '## Current release' README.md; then", 1)
+        status = GATE.split('# The earlier install proof validates the actual candidate/published body and identities.\n', 1)[1]
+        candidate, published = status.split('elif ', 1)
         published = published.split('else\n', 1)[0]
         self.assertIn('run them only after its official release', candidate)
         self.assertIn('This candidate is not yet available', candidate)
