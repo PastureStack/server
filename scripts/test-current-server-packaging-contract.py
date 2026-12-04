@@ -1853,7 +1853,11 @@ class OfficialRsyncContract(unittest.TestCase):
         self.assertEqual(lock['Architecture'],'amd64');self.assertTrue(lock['signatureVerified'])
         stage=FILES[DOCKER].split(' AS rsync_security_package',1)[1].split('FROM ${UBUNTU_SECURITY_IMAGE} AS runtime_security_packages',1)[0]
         self.assertIn('ADD --checksum=sha256:'+digest,stage)
-        self.assertIn('https://snapshot.ubuntu.com/ubuntu/'+lock['snapshot']+'/'+lock['Filename'],stage)
+        self.assertEqual('https://security.ubuntu.com/ubuntu/'+lock['Filename'],lock['DownloadUrl'])
+        self.assertIn(lock['DownloadUrl'],stage)
+        # Only the pool transport changes. Package identity and the signed
+        # frozen index used to admit it must remain bound independently.
+        self.assertIn('URIs: https://snapshot.ubuntu.com/ubuntu/'+lock['snapshot'],stage)
         self.assertIn('apt-cache show "rsync=$version"',stage)
         self.assertIn("grep -Fx 'SHA256: "+digest+"'",stage)
         self.assertNotIn('dpkg-buildpackage',stage);self.assertNotIn('build-dep',stage)

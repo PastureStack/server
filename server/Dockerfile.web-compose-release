@@ -578,7 +578,7 @@ WORKDIR /build
 ADD --checksum=sha256:58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a \
     https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1_all.deb /tmp/ca.deb
 ADD --checksum=sha256:f0b63929b4ced9790fc764d501f42956f0129aa624b83de487be54e3e6ad037e \
-    https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/r/rsync/rsync_3.5.2+ds1-2ubuntu0.26.04.1_amd64.deb /tmp/rsync.deb
+    https://security.ubuntu.com/ubuntu/pool/main/r/rsync/rsync_3.5.2+ds1-2ubuntu0.26.04.1_amd64.deb /tmp/rsync.deb
 COPY security/ubuntu-backports/rsync/ /backport/
 RUN <<'SH'
 set -eu
