@@ -129,7 +129,7 @@ jobs:
             --file source/server/Dockerfile.web-compose-release \
             --tag "$SECURITY_PROBE_IMAGE" source/server
           docker run --rm --read-only --security-opt no-new-privileges \
-            --tmpfs /tmp:rw,nosuid,size=256m \
+            --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m \
             --mount "type=bind,source=$GITHUB_WORKSPACE/source/scripts/probe-security-payload-recovery.sh,target=/probe/run.sh,readonly" \
             --mount "type=bind,source=$GITHUB_WORKSPACE/source/server/scripts/download-ubuntu-security-updates.sh,target=/probe/download.sh,readonly" \
             --mount "type=bind,source=$GITHUB_WORKSPACE/source/server/security/ubuntu-security-approved-records.tsv,target=/probe/approved.tsv,readonly" \
