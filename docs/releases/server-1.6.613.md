@@ -45,7 +45,9 @@ Ubuntu bootstrap CA bytes are updated to the reviewed official 20261130 package.
 DBI uses the official 1.647-1ubuntu0.26.04.5 security package from the signed
 December 3 snapshot, with its reviewed SHA256. It fixes the two tracked DBI
 issues; SASL, util-linux and OpenSSL fixes also retire their matching pending
-entries. Thirteen vendor-unfixed CVEs remain tracked with fresh official
+entries. The retired custom rsync build is replaced by the signed official Ubuntu
+3.5.2 package, retaining local/incremental and bidirectional 3.4.1 protocol tests.
+Twenty-six vendor-unfixed CVEs remain tracked with fresh official
 Canonical OSV evidence and a December 10 review date. Engine snapshot and bounded Maven transport repairs
 retain signature, TLS and checksum requirements; no checks are disabled.
 

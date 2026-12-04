@@ -1844,5 +1844,24 @@ class Tests(unittest.TestCase):
                 self.assertEqual(result.returncode==0,not stale,result.stderr.decode())
 
 
+class OfficialRsyncContract(unittest.TestCase):
+    def test_official_package_and_native_compatibility_are_bound(self):
+        lock=json.loads((REPO/'server/security/ubuntu-backports/rsync/official-package.json').read_text())
+        version='3.5.2+ds1-2ubuntu0.26.04.1'
+        digest='f0b63929b4ced9790fc764d501f42956f0129aa624b83de487be54e3e6ad037e'
+        self.assertEqual(lock['Version'],version);self.assertEqual(lock['SHA256'],digest)
+        self.assertEqual(lock['Architecture'],'amd64');self.assertTrue(lock['signatureVerified'])
+        stage=FILES[DOCKER].split(' AS rsync_security_package',1)[1].split('FROM ${UBUNTU_SECURITY_IMAGE} AS runtime_security_packages',1)[0]
+        self.assertIn('ADD --checksum=sha256:'+digest,stage)
+        self.assertIn('https://snapshot.ubuntu.com/ubuntu/'+lock['snapshot']+'/'+lock['Filename'],stage)
+        self.assertIn('apt-cache show "rsync=$version"',stage)
+        self.assertIn("grep -Fx 'SHA256: "+digest+"'",stage)
+        self.assertNotIn('dpkg-buildpackage',stage);self.assertNotIn('build-dep',stage)
+        verifier=(REPO/'server/security/ubuntu-backports/rsync/verify-rsync-runtime.sh').read_text()
+        self.assertIn('expected_version='+version,verifier)
+        self.assertIn('for protocol in default 31;',verifier)
+        self.assertIn('for direction in new-to-old old-to-new;',verifier)
+        self.assertIn('verify-rsync-runtime.sh /tmp/pasturestack-rsync-previous',FILES[DOCKER])
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
