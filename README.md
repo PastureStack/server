@@ -39,7 +39,7 @@ browser submission and actual workload acceptance are separate evidence.
 ## Prepared update
 
 Server `v1.6.613` is a prepared source candidate, not a published image.
-It packages Web Console `1.6.249`, Engine `v0.183.398` and managed LB `v0.9.38`
+It packages Web Console `1.6.249`, Engine `v0.183.399` and managed LB `v0.9.38`
 with HAProxy `3.5.0` (stable), AWS-LC `5.15.0` and Lua `5.4.8`.
 The creation default and the upgrade recommendation are independent. Ordinary
 managed LB updates only move to a newer version; explicit rollback and historical

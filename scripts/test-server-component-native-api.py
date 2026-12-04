@@ -120,7 +120,7 @@ PRIMARY=$3 FETCH_STATUS=$4
             self.assertIn('68982529869257d0ee6b824ec5aa270ff8b118bb438670da0b97ebdab178d7fb', source)
             self.assertIn('fetch-server-component', source)
         for source in (docker, build):
-            self.assertIn(api+'PastureStack/orchestration-engine/releases/assets/829161776', source)
+            self.assertIn(api+'PastureStack/orchestration-engine/releases/assets/829913099', source)
             self.assertIn(api+'PastureStack/compose-cli/releases/assets/805738586', source)
             self.assertIn(api+'PastureStack/web-console/releases/assets/828421274', source)
             self.assertIn(api+'PastureStack/web-console/releases/assets/828421197', source)
