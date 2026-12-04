@@ -28,12 +28,23 @@ if name=='dpkg-deb':
 required=['Acquire::https::Verify-Peer=true','Acquire::https::Verify-Host=true',
           'Acquire::AllowInsecureRepositories=false','APT::Get::AllowUnauthenticated=false','Acquire::ForceHash=sha256']
 assert all(value in args for value in required)
+mode=os.environ['FIXTURE_MODE']
+if name=='apt-helper':
+ with path(os.environ['FIXTURE_CALLS']).open('a') as f:f.write(json.dumps({'args':args,'mirror':True,'tool':'apt-helper'})+'\n')
+ position=args.index('download-file');url,target,expected=args[position+1:]
+ assert url in ['https://archive.ubuntu.com/ubuntu/pool/main/f/fixture/fixture_2.0_amd64.deb',
+                'https://security.ubuntu.com/ubuntu/pool/main/f/fixture/fixture_2.0_amd64.deb']
+ body=path(os.environ['FIXTURE_BODY'])
+ assert expected=='SHA256:'+hashlib.sha256(body.read_bytes()).hexdigest()
+ if mode=='download-pools-fail' or mode=='download-second-pool' and 'archive.ubuntu.com' in url:
+  print('503 Service Unavailable');sys.exit(100)
+ if mode=='download-helper-hash':print('503 Hash Sum mismatch');sys.exit(100)
+ path(target).write_bytes(b'corrupt' if mode=='download-corrupt' else body.read_bytes());sys.exit(0)
 config=path(next(a.split('=',1)[1] for a in args if a.startswith('Dir::Etc::sourcelist='))).read_text()
 mirror='snapshot.ubuntu.com' not in config
-mode=os.environ['FIXTURE_MODE']
 with path(os.environ['FIXTURE_CALLS']).open('a') as f:f.write(json.dumps({'args':args,'mirror':mirror})+'\n')
 if 'update' in args:
- if not mirror and mode!='normal':
+ if not mirror and mode!='normal' and not mode.startswith('download-'):
   print('NO_PUBKEY invalid signature' if mode=='signature' else '503 Service Unavailable');sys.exit(100)
  if mirror and mode=='mirror-fails':print('503 Service Unavailable');sys.exit(100)
  sys.exit(0)
@@ -42,8 +53,15 @@ if '--print-uris' in args:
  origin='https://security.ubuntu.com/ubuntu/' if mirror else 'https://snapshot.ubuntu.com/ubuntu/20261123T000000Z/'
  if mode=='origin':origin='https://untrusted.invalid/'
  digest='d'*64 if mode=='index-digest' else hashlib.sha256(body.read_bytes()).hexdigest()
- print("'"+origin+"pool/fixture.deb' fixture.deb "+str(body.stat().st_size)+' SHA256:'+digest)
+ print("'"+origin+"pool/main/f/fixture/fixture_2.0_amd64.deb' fixture.deb "+str(body.stat().st_size)+' SHA256:'+digest)
 else:
+ if mode.startswith('download-'):
+  message={'download-404':'404 Not Found','download-hash':'503 Hash Sum mismatch',
+           'download-certificate':'503 Certificate verification failed',
+           'download-signature':'503 BADSIG invalid signature',
+           'download-version':'Version not found'}.get(mode,'503 Service Unavailable')
+  (pathlib.Path.cwd()/'partial.deb').write_bytes(b'incomplete')
+  print(message);sys.exit(100)
  shutil.copyfile(body,pathlib.Path.cwd()/'fixture.deb')
  if mode=='changed-bytes':(pathlib.Path.cwd()/'fixture.deb').write_bytes(b'changed')
 '''
@@ -61,9 +79,11 @@ class SignedMirrorRecovery(unittest.TestCase):
             (root/'body').write_bytes(BODY);(root/'ca').write_text('fixture CA')
             (root/'os-release').write_text('ID=ubuntu\nVERSION_ID=26.04\n',newline='\n')
             source=SOURCE.read_text(encoding='utf-8');self.assertEqual(1,source.count('. /etc/os-release'))
+            self.assertEqual(1,source.count('/usr/lib/apt/apt-helper'))
+            source=source.replace('/usr/lib/apt/apt-helper','"$FIXTURE_APT_HELPER"')
             (root/'actual-owner.sh').write_text(source.replace('. /etc/os-release','. "'+shell_path(root/'os-release')+'"'),encoding='utf-8',newline='\n')
             (root/'shim.py').write_text(FAKE,encoding='utf-8',newline='\n')
-            commands=['apt-get','dpkg','dpkg-deb']
+            commands=['apt-get','apt-helper','dpkg','dpkg-deb']
             # The bundled Windows POSIX shell has no sha256sum executable.
             # Compute actual bytes with hashlib, never return a fixture digest.
             if os.name=='nt' and not shutil.which('sha256sum'):commands.append('sha256sum')
@@ -83,6 +103,7 @@ class SignedMirrorRecovery(unittest.TestCase):
             env.update(PATH=shell_path(bin)+':'+shell_path(Path(shell).parent)+':/usr/bin:/bin',TMPDIR=shell_path(root),
                        FIXTURE_PYTHON=sys.executable,FIXTURE_SHIM=str(root/'shim.py'),FIXTURE_BODY=str(root/'body'),
                        FIXTURE_CALLS=str(root/'calls.jsonl'),FIXTURE_MODE=mode,
+                       FIXTURE_APT_HELPER=shell_path(bin/'apt-helper'),
                        PASTURESTACK_APPROVED_SECURITY_RECORDS=shell_path(root/'approved.tsv') if approved else '')
             result=subprocess.run([shell,shell_path(root/'actual-owner.sh'),shell_path(root/'versions.lock'),
                                    shell_path(root/'ca'),shell_path(root/'out')],env=env,capture_output=True,timeout=20)
@@ -127,5 +148,27 @@ class SignedMirrorRecovery(unittest.TestCase):
         recipe=(ROOT/'server/Dockerfile.web-compose-release').read_text(encoding='utf-8')
         self.assertIn('COPY security/ubuntu-security-approved-records.tsv /build/ubuntu-security-approved-records.tsv',recipe)
         self.assertIn('PASTURESTACK_APPROVED_SECURITY_RECORDS=/build/ubuntu-security-approved-records.tsv',recipe)
+
+    def test_signed_index_success_payload_transport_failure_recovers_exact_bytes(self):
+        for mode in ('download-transport','download-404','download-second-pool'):
+            code,calls,error=self.run_owner(mode)
+            self.assertEqual(0,code,error)
+            helpers=[c for c in calls if c.get('tool')=='apt-helper']
+            self.assertEqual(2 if mode=='download-second-pool' else 1,len(helpers))
+            self.assertFalse(any(c['mirror'] for c in calls if c.get('tool')!='apt-helper'))
+
+    def test_payload_signature_tls_hash_or_version_errors_never_use_another_origin(self):
+        for mode in ('download-signature','download-certificate','download-hash','download-version'):
+            code,calls,error=self.run_owner(mode)
+            self.assertNotEqual(0,code,(mode,error))
+            self.assertFalse(any(c.get('tool')=='apt-helper' for c in calls))
+        code,calls,error=self.run_owner('download-transport',approved=False)
+        self.assertNotEqual(0,code);self.assertFalse(any(c.get('tool')=='apt-helper' for c in calls))
+
+    def test_payload_changed_bytes_and_exhausted_official_pools_fail_closed(self):
+        for mode,count in (('download-corrupt',1),('download-helper-hash',1),('download-pools-fail',2)):
+            code,calls,error=self.run_owner(mode)
+            self.assertNotEqual(0,code,(mode,error))
+            self.assertEqual(count,len([c for c in calls if c.get('tool')=='apt-helper']))
 
 if __name__=='__main__':unittest.main(verbosity=2)
