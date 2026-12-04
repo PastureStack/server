@@ -28,3 +28,11 @@ LOW/MEDIUM advisories (62 exact package rows) and the incomplete browser scan
 coverage disclosure. AWS/KVM remain outside this acceptance scope. Preserve the
 previous image, configuration and matching database/volume backup for rollback;
 keep all named volumes and deployment protections. QA only; no production access.
+
+The recent Ubuntu snapshot endpoint returns transport errors. The existing build
+download owner may recover only the reviewed 28-package set from official APT
+mirrors, with native signatures plus the original exact version, architecture,
+size and SHA256 records. Signature/index-hash errors cannot activate recovery;
+unreviewed or changed bytes remain rejected. Older snapshot callers keep their
+original fail-closed behavior. The rsync test harness uses signed official
+mirrors, exports only the fixed original .deb and does not export its dependencies.

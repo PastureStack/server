@@ -1855,9 +1855,11 @@ class OfficialRsyncContract(unittest.TestCase):
         self.assertIn('ADD --checksum=sha256:'+digest,stage)
         self.assertEqual('https://security.ubuntu.com/ubuntu/'+lock['Filename'],lock['DownloadUrl'])
         self.assertIn(lock['DownloadUrl'],stage)
-        # Only the pool transport changes. Package identity and the signed
-        # frozen index used to admit it must remain bound independently.
-        self.assertIn('URIs: https://snapshot.ubuntu.com/ubuntu/'+lock['snapshot'],stage)
+        # The throwaway harness uses authenticated official mirrors; only the
+        # exact already-reviewed rsync package leaves it, never its dependencies.
+        self.assertIn('URIs: https://archive.ubuntu.com/ubuntu',stage)
+        self.assertIn('URIs: https://security.ubuntu.com/ubuntu',stage)
+        self.assertIn('Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg',stage)
         self.assertIn('apt-cache show "rsync=$version"',stage)
         self.assertIn("grep -Fx 'SHA256: "+digest+"'",stage)
         self.assertNotIn('dpkg-buildpackage',stage);self.assertNotIn('build-dep',stage)
