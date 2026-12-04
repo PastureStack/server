@@ -1,20 +1,22 @@
 # Compatibility Contract
 
-## Server v1.6.614 source candidate
+## Server v1.6.615 source candidate
 
-Not yet published or deployed. Web Console1.6.249 and LB0.9.38 are separately
-published; Engine 0.183.400 has passed its native gate and immutable JAR verification.
-The packaged LB creation defaults and independent update recommendation target
-0.9.38 / HAProxy3.5.0. Ordinary updates are strictly monotonic, while native
-rollback and historical reconstruction are separate supported paths. Custom
-images and digest pins are not automatically replaced.
+Engine 0.183.401 and its immutable JAR have passed native gates. The source
+candidate keeps Web249, managed LB38 and strict ordinary upgrade direction.
+Listener ports belong to the primary launch config. Historical sidekick copies
+are removed only within exact managed-service/version/owner boundaries using
+native port removal. No API permission or scheduler conflict check is relaxed.
+Full native browser rollback, independent finish and deployment remain pending.
+See the [candidate scope](docs/releases/server-1.6.615.md).
 
-Build checks verify the actual Engine public-setting contract, Web archive/SBOM,
-three LB default values, native readback and both bundled Compose references.
-The old Web246 QA lifecycle is carried only in its original scope; new Web249
-whitespace/nullable-control regressions and Engine downgrade rejection remain
-pending deployment. See the [candidate note](docs/releases/server-1.6.614.md).
+## Server v1.6.614 published baseline
 
+Immutable image `ghcr.io/pasturestack/server:v1.6.614@sha256:de5c56df82c97dc71b574384b14748ec55c89bedc43b26df0fc2ec50aaa078c8`.
+Producer `0f57831595c70ca5cbe52bb0311989129a4681c8`. Engine400/Web249 expose canonical nonempty LB
+sidekicks through v2. Build/security/clean startup/restart passed; real QA
+rollback found a historical duplicate sidekick port reservation. No complete
+nonempty-sidekick UI lifecycle PASS is claimed. [Release scope](docs/releases/server-1.6.614.md).
 
 ## Server v1.6.613 published baseline
 

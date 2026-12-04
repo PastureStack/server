@@ -1,7 +1,10 @@
-# Server v1.6.614 candidate
+# Server v1.6.614
 
-Prepared source only; no Server 614 image or release has been published.
-QA browser lifecycle acceptance remains pending.
+Published image: `ghcr.io/pasturestack/server:v1.6.614@sha256:de5c56df82c97dc71b574384b14748ec55c89bedc43b26df0fc2ec50aaa078c8`.
+
+Source commit: `0f57831595c70ca5cbe52bb0311989129a4681c8`.
+
+The release workflow passed its source, security, startup and restart checks before publishing this image. Deployment-specific acceptance is separate and is not claimed by these build results.
 
 ## Verified component inputs
 
@@ -36,3 +39,13 @@ size and SHA256 records. Signature/index-hash errors cannot activate recovery;
 unreviewed or changed bytes remain rejected. Older snapshot callers keep their
 original fail-closed behavior. The rsync test harness uses signed official
 mirrors, exports only the fixed original .deb and does not export its dependencies.
+
+## Remaining QA lifecycle issue
+
+The actual browser upgrade returned 202 without service PUT and preserved the
+canonical sidekick. Rollback then exposed historical listener ports copied onto
+the sidekick by service.update: its normal scheduler reservation conflicted with
+the restored primary, leaving rolling-back. Complete nonempty-sidekick browser
+acceptance is not claimed for 614. Engine 401 and its matching Server repair the
+port owner and narrowly reconcile those historical copies through native port
+lifecycle, with normal scheduler checks retained.
