@@ -1,14 +1,19 @@
 # Compatibility Contract
 
-## Server v1.6.615 source candidate
+## Server v1.6.616 source candidate
 
-Engine 0.183.401 and its immutable JAR have passed native gates. The source
-candidate keeps Web249, managed LB38 and strict ordinary upgrade direction.
-Listener ports belong to the primary launch config. Historical sidekick copies
-are removed only within exact managed-service/version/owner boundaries using
-native port removal. No API permission or scheduler conflict check is relaxed.
-Full native browser rollback, independent finish and deployment remain pending.
-See the [candidate scope](docs/releases/server-1.6.615.md).
+Engine 0.183.402 excludes physically removed ports from new scheduling requests.
+Valid port reservations and the explicit release path remain. Web249 and LB38
+are unchanged. Component native gates passed; deployment and complete browser
+rollback/finish remain pending. [Candidate scope](docs/releases/server-1.6.616.md).
+
+## Server v1.6.615 published baseline
+
+Immutable image `ghcr.io/pasturestack/server:v1.6.615@sha256:1c465a0d48af7f93d790268514387361a54a0a15b4d2d6fdce92d718330be01f`.
+Producer `91c8bf5fbb92498c969be47d4314eedd5fb3db9b`. Engine401/Web249 fixed listener ownership and removed
+historical sidekick copies through native port lifecycle. Actual QA remained
+rolling-back because Allocator re-reserved removed records. No complete browser
+lifecycle PASS is claimed. [Release scope](docs/releases/server-1.6.615.md).
 
 ## Server v1.6.614 published baseline
 

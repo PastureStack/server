@@ -1,6 +1,10 @@
-# Server v1.6.615 candidate
+# Server v1.6.615
 
-Prepared source only; publication and deployment are pending.
+Published image: `ghcr.io/pasturestack/server:v1.6.615@sha256:1c465a0d48af7f93d790268514387361a54a0a15b4d2d6fdce92d718330be01f`.
+
+Source commit: `91c8bf5fbb92498c969be47d4314eedd5fb3db9b`.
+
+The release workflow passed its source, security, startup and restart checks before publishing this image. Deployment-specific acceptance is separate and is not claimed by these build results.
 
 ## Verified component inputs
 
@@ -26,3 +30,11 @@ Keep the reviewed Ubuntu official rsync and28-package signed, exact-byte mirror
 recovery, previous images and protections.26 vendor-unfixed LOW/MEDIUM advisories
 (62 exact package rows), incomplete browser dependency coverage and51 Moderate
 browser advisories remain tracked. AWS/KVM are outside this affected scope.
+
+## Remaining QA issue
+
+Native cleanup removed the historical sidekick port copies, but actual rollback
+remained blocked. Allocator reads historical Port children and re-reserved their
+removed records. Complete nonempty-sidekick UI acceptance is not claimed for 615.
+Engine 402 excludes only physically removed ports from new scheduling requests,
+retaining valid reservations and explicit historical-port release.

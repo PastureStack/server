@@ -13,33 +13,26 @@ upstream history, authorship, licenses, and notices.
 
 ## Current release
 
-[Server v1.6.614](https://github.com/PastureStack/server/releases/tag/v1.6.614)
-packages Engine `v0.183.400`, Web Console `1.6.249`, Agent `v1.2.37`,
+[Server v1.6.615](https://github.com/PastureStack/server/releases/tag/v1.6.615)
+packages Engine `v0.183.401`, Web Console `1.6.249`, Agent `v1.2.37`,
 Compose `0.14.47`, Host API `0.38.12` and optional Bridge `0.2.37`.
-It includes the reviewed Go 1.27.4 and Ubuntu security rebuilds, the canonical
-v2 LB sidekick read projection and managed LB `v0.9.38` (HAProxy `3.5.0`,
-AWS-LC `5.15.0`, Lua `5.4.8`). Existing services require native upgrade transactions;
-replacing the Server image alone does not change their saved launch configs.
+Managed LB `v0.9.38` contains HAProxy `3.5.0`, AWS-LC `5.15.0` and Lua `5.4.8`.
+Existing services require native upgrade transactions; Server replacement alone
+does not change their saved images. Ordinary updates reject older managed images;
+historical selection, rollback, custom images and digest pins remain distinct.
 
-Catalog Service `v0.20.20` recovers matching default sources from the verified
-bundled Catalog when GitHub is unavailable, retaining historical revisions and
-explicit operator overrides. Ordinary managed LB updates require a newer image;
-historical selection, explicit rollback, custom images and digest pins retain
-their boundaries. See the [release scope](docs/releases/server-1.6.614.md),
+Catalog Service `v0.20.20` retains verified bundled recovery, historical revisions
+and explicit overrides. See the [release scope](docs/releases/server-1.6.615.md),
 [upgrade guide](docs/upgrades/README.md) and [compatibility contract](COMPATIBILITY.md).
-Historical LB port updates can leave a retained sidekick unable to restart on
-rollback; complete nonempty-sidekick browser acceptance requires the update below.
+Actual QA rollback still exposed removed ports being re-reserved by Allocator;
+complete nonempty-sidekick browser acceptance requires the prepared update below.
 
 ## Prepared update
 
-Server `v1.6.615` is a source candidate, not a published image. It packages the
-qualified Engine `v0.183.401`, Web Console `1.6.249` and managed LB `v0.9.38`.
-LB listener ports stay on the primary config. Historical copies are reconciled
-before a matching managed sidekick starts, through native port lifecycle within
-the same account, service and deployment unit. Declared/independent ports,
-rollback settings and scheduler conflict checks are preserved. No runtime patch
-or direct database rewrite is used. [Candidate scope](docs/releases/server-1.6.615.md).
-Publication, API readback and complete browser/workload acceptance are separate.
+Server `v1.6.616` packages qualified Engine `v0.183.402`, Web Console `1.6.249`
+and managed LB `v0.9.38`. New reservations exclude physically removed historical
+ports while valid ownership checks and explicit release remain. Publication and
+actual browser/workload acceptance are pending. [Candidate scope](docs/releases/server-1.6.616.md).
 
 ## Component capabilities
 
@@ -101,7 +94,7 @@ docker run -d --name pasturestack-server --restart unless-stopped -p 8080:8080 \
   -v pasturestack-cattle:/var/lib/cattle \
   -v pasturestack-mysql:/var/lib/mysql \
   -v pasturestack-mysqllog:/var/log/mysql \
-  ghcr.io/pasturestack/server:v1.6.614
+  ghcr.io/pasturestack/server:v1.6.615
 ```
 
 For HTTPS termination at a reverse proxy, set the exact public origin:
@@ -109,7 +102,7 @@ For HTTPS termination at a reverse proxy, set the exact public origin:
 ```yaml
 services:
   pasturestack-server:
-    image: ghcr.io/pasturestack/server:v1.6.614
+    image: ghcr.io/pasturestack/server:v1.6.615
     restart: unless-stopped
     ports:
       - "8080:8080"
