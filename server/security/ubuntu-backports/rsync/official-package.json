@@ -1,0 +1,13 @@
+{
+  "provider": "Ubuntu official security package",
+  "snapshot": "20261203T200000Z",
+  "signatureVerified": true,
+  "signedPackagesSha256": "eaf6b61df8d49e9e1396815a61935282c4fdb7bfaab807ca0be98a8d2e8094f1",
+  "Package": "rsync",
+  "Version": "3.5.2+ds1-2ubuntu0.26.04.1",
+  "Architecture": "amd64",
+  "Filename": "pool/main/r/rsync/rsync_3.5.2+ds1-2ubuntu0.26.04.1_amd64.deb",
+  "Size": "533110",
+  "SHA256": "f0b63929b4ced9790fc764d501f42956f0129aa624b83de487be54e3e6ad037e",
+  "Depends": "libacl1 (>= 2.2.23), libc6 (>= 2.38), libidn2-0 (>= 2.0.0), liblz4-1 (>= 0.0~r130), libpopt0 (>= 1.14), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.8.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+}
