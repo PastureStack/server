@@ -13,54 +13,33 @@ upstream history, authorship, licenses, and notices.
 
 ## Current release
 
-[Server v1.6.613](https://github.com/PastureStack/server/releases/tag/v1.6.613)
-packages Engine `v0.183.399`, Web Console `1.6.249`, Compose `0.14.47`,
-Host API `0.38.12`, Agent wrapper `v1.2.37` and optional Bridge `0.2.37`.
-It includes the reviewed
-Go 1.27.4 and Ubuntu security rebuilds. Linux Node `v0.13.40` admits the
-checksum-verified Host API `0.38.12`; packaging verifies this executable producer
-contract. Existing Hosts must adopt the new Node package through the normal
-authenticated Agent bootstrap before that runtime pairing is accepted.
+[Server v1.6.614](https://github.com/PastureStack/server/releases/tag/v1.6.614)
+packages Engine `v0.183.400`, Web Console `1.6.249`, Agent `v1.2.37`,
+Compose `0.14.47`, Host API `0.38.12` and optional Bridge `0.2.37`.
+It includes the reviewed Go 1.27.4 and Ubuntu security rebuilds, the canonical
+v2 LB sidekick read projection and managed LB `v0.9.38` (HAProxy `3.5.0`,
+AWS-LC `5.15.0`, Lua `5.4.8`). Existing services require native upgrade transactions;
+replacing the Server image alone does not change their saved launch configs.
 
-Catalog Service `v0.20.20` loads the verified bundled Catalog and retains
-historical revisions. Storage revision 5 aligns the NFS/EBS/EFS host and
-container volume roots without moving data. Managed LB `v0.9.38` contains
-HAProxy `3.5.0` and AWS-LC `5.15.0`. Existing system services require their
-native upgrade transactions; replacing the Server image alone does not update
-their saved launch configurations.
-
-Matching default Catalog sources recover an empty cache or older index without
-GitHub access. Explicit operator URL, branch and pin overrides remain intact.
-See the [release note](docs/releases/server-1.6.613.md),
-[Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
-[compatibility contract](COMPATIBILITY.md). Publication, API version resolution,
-browser submission and actual workload acceptance are separate evidence.
-
-Server 613 repairs frozen v1 LB sidekick schemas. Its v2-beta authorization
-overlay still omits the canonical field; nonempty sidekick preservation through
-the browser requires the update below and actual deployment verification.
+Catalog Service `v0.20.20` recovers matching default sources from the verified
+bundled Catalog when GitHub is unavailable, retaining historical revisions and
+explicit operator overrides. Ordinary managed LB updates require a newer image;
+historical selection, explicit rollback, custom images and digest pins retain
+their boundaries. See the [release scope](docs/releases/server-1.6.614.md),
+[upgrade guide](docs/upgrades/README.md) and [compatibility contract](COMPATIBILITY.md).
+Historical LB port updates can leave a retained sidekick unable to restart on
+rollback; complete nonempty-sidekick browser acceptance requires the update below.
 
 ## Prepared update
 
-Server `v1.6.614` is a prepared source candidate, not a published image.
-It packages Web Console `1.6.249`, Engine `v0.183.400` and managed LB `v0.9.38`
-with HAProxy `3.5.0` (stable), AWS-LC `5.15.0` and Lua `5.4.8`.
-The creation default and the upgrade recommendation are independent. Ordinary
-managed LB updates only move to a newer version; explicit rollback and historical
-version selection remain available. Custom images and digest pins are preserved.
-
-The update exposes canonical secondary configurations through the actual v2-beta
-read-only authorization projection. Image-only browser upgrades use the native
-action without service PUT, preserving
-custom configuration, stored certificate selections and primary/secondary rollback
-snapshots. API certificate renewal uses the controller's existing apply/retry path.
-
-Installation examples continue to use the published release until this candidate
-passes the native release workflow and its image is read back.
-See the [candidate scope](docs/releases/server-1.6.614.md),
-[Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
-[compatibility contract](COMPATIBILITY.md). Component publication, API resolution,
-browser submission and live workload acceptance are separate evidence.
+Server `v1.6.615` is a source candidate, not a published image. It packages the
+qualified Engine `v0.183.401`, Web Console `1.6.249` and managed LB `v0.9.38`.
+LB listener ports stay on the primary config. Historical copies are reconciled
+before a matching managed sidekick starts, through native port lifecycle within
+the same account, service and deployment unit. Declared/independent ports,
+rollback settings and scheduler conflict checks are preserved. No runtime patch
+or direct database rewrite is used. [Candidate scope](docs/releases/server-1.6.615.md).
+Publication, API readback and complete browser/workload acceptance are separate.
 
 ## Component capabilities
 
@@ -122,7 +101,7 @@ docker run -d --name pasturestack-server --restart unless-stopped -p 8080:8080 \
   -v pasturestack-cattle:/var/lib/cattle \
   -v pasturestack-mysql:/var/lib/mysql \
   -v pasturestack-mysqllog:/var/log/mysql \
-  ghcr.io/pasturestack/server:v1.6.613
+  ghcr.io/pasturestack/server:v1.6.614
 ```
 
 For HTTPS termination at a reverse proxy, set the exact public origin:
@@ -130,7 +109,7 @@ For HTTPS termination at a reverse proxy, set the exact public origin:
 ```yaml
 services:
   pasturestack-server:
-    image: ghcr.io/pasturestack/server:v1.6.613
+    image: ghcr.io/pasturestack/server:v1.6.614
     restart: unless-stopped
     ports:
       - "8080:8080"
