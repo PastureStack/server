@@ -31,7 +31,7 @@ their saved launch configurations.
 
 Matching default Catalog sources recover an empty cache or older index without
 GitHub access. Explicit operator URL, branch and pin overrides remain intact.
-See the [release note](docs/releases/server-1.6.612.md),
+See the [release note](docs/releases/server-1.6.613.md),
 [Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
 [compatibility contract](COMPATIBILITY.md). Publication, API version resolution,
 browser submission and actual workload acceptance are separate evidence.
@@ -57,7 +57,7 @@ snapshots. API certificate renewal uses the controller's existing apply/retry pa
 
 Installation examples continue to use the published release until this candidate
 passes the native release workflow and its image is read back.
-See the [candidate scope](docs/releases/server-1.6.613.md),
+See the [candidate scope](docs/releases/server-1.6.614.md),
 [Catalog and lifecycle upgrade guide](docs/upgrades/README.md) and
 [compatibility contract](COMPATIBILITY.md). Component publication, API resolution,
 browser submission and live workload acceptance are separate evidence.
