@@ -3,7 +3,7 @@
 ## Server v1.6.614 source candidate
 
 Not yet published or deployed. Web Console1.6.249 and LB0.9.38 are separately
-published; Engine0.183.400 requires its complete native gate and immutable JAR.
+published; Engine 0.183.400 has passed its native gate and immutable JAR verification.
 The packaged LB creation defaults and independent update recommendation target
 0.9.38 / HAProxy3.5.0. Ordinary updates are strictly monotonic, while native
 rollback and historical reconstruction are separate supported paths. Custom
@@ -13,8 +13,17 @@ Build checks verify the actual Engine public-setting contract, Web archive/SBOM,
 three LB default values, native readback and both bundled Compose references.
 The old Web246 QA lifecycle is carried only in its original scope; new Web249
 whitespace/nullable-control regressions and Engine downgrade rejection remain
-pending deployment. See the [candidate note](docs/releases/server-1.6.613.md).
+pending deployment. See the [candidate note](docs/releases/server-1.6.614.md).
 
+
+## Server v1.6.613 published baseline
+
+Immutable image `ghcr.io/pasturestack/server:v1.6.613@sha256:0679aa980d27a01c0a11d6d58436f78795d8426cf48f566c8c42900ef37c5702`.
+Producer `e7b0fa210e5d4eb0dd281e5924d9d94ee1caf0d3`. Engine 0.183.399, Web Console 1.6.249,
+Agent 1.2.37 and Catalog Service 0.20.20. Native build/security/startup/restart
+passed; this does not establish browser lifecycle acceptance. The v2-beta LB
+secondary read projection still needs Engine 400. See the corrected
+[release scope](docs/releases/server-1.6.613.md).
 
 ## Server v1.6.612 published baseline
 

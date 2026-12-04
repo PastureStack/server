@@ -6,8 +6,8 @@ operator deployment and business-workflow acceptance are recorded separately.
 
 ## Release notes
 
-- [Current Server v1.6.612](releases/server-1.6.612.md) — Engine `0.183.397` /
-  Web Console `1.6.246` / optional Bridge `0.2.37`.
+- [Current Server v1.6.613](releases/server-1.6.613.md) — Engine `0.183.399` /
+  Web Console `1.6.249` / optional Bridge `0.2.37`.
 
 - [Release archive](RELEASE-ARCHIVE.md) — historical published and candidate notes retain
   their original evidence, acceptance limits and rollback context; these are not

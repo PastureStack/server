@@ -1,5 +1,10 @@
 # Server v1.6.614 candidate
 
+Prepared source only; no Server 614 image or release has been published.
+QA browser lifecycle acceptance remains pending.
+
+## Verified component inputs
+
 Package Web Console 1.6.249 and the immutable Engine 0.183.400 artifact. Engine
 399 repaired the typed core and frozen v1 schemas, but the user authorization
 overlay still removed secondaryLaunchConfigs from the v2-beta API used by the UI.
