@@ -13,26 +13,21 @@ upstream history, authorship, licenses, and notices.
 
 ## Current release
 
-[Server v1.6.615](https://github.com/PastureStack/server/releases/tag/v1.6.615)
-packages Engine `v0.183.401`, Web Console `1.6.249`, Agent `v1.2.37`,
+[Server v1.6.616](https://github.com/PastureStack/server/releases/tag/v1.6.616)
+packages Engine `v0.183.402`, Web Console `1.6.249`, Agent `v1.2.37`,
 Compose `0.14.47`, Host API `0.38.12` and optional Bridge `0.2.37`.
 Managed LB `v0.9.38` contains HAProxy `3.5.0`, AWS-LC `5.15.0` and Lua `5.4.8`.
-Existing services require native upgrade transactions; Server replacement alone
-does not change their saved images. Ordinary updates reject older managed images;
-historical selection, rollback, custom images and digest pins remain distinct.
+Existing services require native upgrade transactions; replacing Server alone
+does not update their saved images.
 
-Catalog Service `v0.20.20` retains verified bundled recovery, historical revisions
-and explicit overrides. See the [release scope](docs/releases/server-1.6.615.md),
+Ordinary managed LB updates require a newer image. Historical selection,
+explicit rollback, custom images and digest pins retain their boundaries.
+Canonical v2 reads preserve sidekicks. Primary listener ownership, native repair
+of historical duplicate ports and correct handling of removed records keep
+rollback from re-reserving stale ports. Catalog Service `v0.20.20` retains
+verified bundled recovery, historical revisions and explicit overrides.
+See the [release evidence and limits](docs/releases/server-1.6.616.md),
 [upgrade guide](docs/upgrades/README.md) and [compatibility contract](COMPATIBILITY.md).
-Actual QA rollback still exposed removed ports being re-reserved by Allocator;
-complete nonempty-sidekick browser acceptance requires the prepared update below.
-
-## Prepared update
-
-Server `v1.6.616` packages qualified Engine `v0.183.402`, Web Console `1.6.249`
-and managed LB `v0.9.38`. New reservations exclude physically removed historical
-ports while valid ownership checks and explicit release remain. Publication and
-actual browser/workload acceptance are pending. [Candidate scope](docs/releases/server-1.6.616.md).
 
 ## Component capabilities
 
@@ -94,7 +89,7 @@ docker run -d --name pasturestack-server --restart unless-stopped -p 8080:8080 \
   -v pasturestack-cattle:/var/lib/cattle \
   -v pasturestack-mysql:/var/lib/mysql \
   -v pasturestack-mysqllog:/var/log/mysql \
-  ghcr.io/pasturestack/server:v1.6.615
+  ghcr.io/pasturestack/server:v1.6.616
 ```
 
 For HTTPS termination at a reverse proxy, set the exact public origin:
@@ -102,7 +97,7 @@ For HTTPS termination at a reverse proxy, set the exact public origin:
 ```yaml
 services:
   pasturestack-server:
-    image: ghcr.io/pasturestack/server:v1.6.615
+    image: ghcr.io/pasturestack/server:v1.6.616
     restart: unless-stopped
     ports:
       - "8080:8080"

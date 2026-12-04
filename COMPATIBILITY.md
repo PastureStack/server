@@ -1,11 +1,25 @@
 # Compatibility Contract
 
-## Server v1.6.616 source candidate
+## Server v1.6.616 published
 
-Engine 0.183.402 excludes physically removed ports from new scheduling requests.
-Valid port reservations and the explicit release path remain. Web249 and LB38
-are unchanged. Component native gates passed; deployment and complete browser
-rollback/finish remain pending. [Candidate scope](docs/releases/server-1.6.616.md).
+Immutable image `ghcr.io/pasturestack/server:v1.6.616@sha256:9941d1c56b88514da9b982b9b79c04ef925be0b87af488adc7ddb1f9a71e17c9`.
+Producer `515d50afd1cf0b54d2b079f51d27d29e90595a36`.
+Engine 0.183.402 / Web Console 1.6.249 / managed LB 0.9.38.
+Native build, security and clean startup/restart gates passed. Original LB 0.9.35
+UI candidate, cancel, upgrade, finish and refresh passed, running HAProxy 3.4.8
+before and 3.5.0 after. A separate nonempty-sidekick case completed seven combined
+phases: baseline, upgrade, rollback, independent upgrade, finish, refresh and an
+actual Server restart using the same browser session.
+
+Four native actions returned 202 without service PUT; settings, rollback snapshots,
+mounted data and Docker ports remained. Public HTTP/TCP passed; WebSocket returned
+101 after restart. An ordinary 0.9.38-to-0.9.35 downgrade returned 422 with no state
+change. Independent certificate-verified TLS and AWS-LC 5.15.0/Lua 5.4.8 readback
+passed. Historical sticky/certificate-rotation results retain their original scope.
+
+These results qualify the recorded transactions and topologies, not every system
+module, all browser dependencies or arbitrary downgrade compatibility. See the
+[release scope](docs/releases/server-1.6.616.md).
 
 ## Server v1.6.615 published baseline
 
