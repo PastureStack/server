@@ -1,5 +1,5 @@
 #!/bin/sh
-# Isolated release-image probe: real signed APT indexes and apt-helper, with one
+# Isolated exact security-builder probe: real signed APT indexes and apt-helper, with one
 # test-only payload transport fault. Never installs packages or changes sources.
 set -eu
 test "$#" -eq 0
@@ -61,5 +61,5 @@ test "$(dpkg-deb -f "$file" Version)" = "$version"
 test "$(dpkg-deb -f "$file" Architecture)" = "$expected_arch"
 test "$packages_before" = "$(dpkg-query -W -f='${Package}\t${Version}\t${db:Status-Status}\n' | sha256sum)"
 test "$sources_before" = "$(find /etc/apt -type f -exec sha256sum {} + | LC_ALL=C sort | sha256sum)"
-printf '{"status":"PASS_NATIVE_OFFICIAL_PAYLOAD_RECOVERY","package":"%s","version":"%s","sha256":"%s","bytes":%s,"snapshot":"%s","forcedPayloadFailures":1,"actualAptHelper":true,"runtimePackageSetUnchanged":true,"aptSourcesUnchanged":true}\n' \
+printf '{"status":"PASS_NATIVE_OFFICIAL_PAYLOAD_RECOVERY","scope":"security-package-builder","package":"%s","version":"%s","sha256":"%s","bytes":%s,"snapshot":"%s","forcedPayloadFailures":1,"actualAptHelper":true,"packageSetUnchanged":true,"aptSourcesUnchanged":true}\n' \
     "$package" "$version" "$expected_sha" "$expected_size" "$snapshot"
