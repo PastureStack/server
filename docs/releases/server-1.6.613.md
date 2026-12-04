@@ -7,7 +7,7 @@ No QA deployment is claimed here.
 
 ### Managed load-balancer upgrades
 
-Package Web Console 1.6.249, Engine 0.183.398 and managed LB 0.9.38 with
+Package Web Console 1.6.249, Engine 0.183.399 and managed LB 0.9.38 with
 HAProxy 3.5.0 (stable), AWS-LC 5.15.0 and Lua 5.4.8. The 3.4 series remains
 the separate upstream LTS branch; this does not label 3.5 as LTS.
 
@@ -72,6 +72,8 @@ independent and the offline installer refuses package additions or downgrades.
 Unresolved vendor findings remain explicitly tracked; a newer package version is
 not a claim that every OpenSSL advisory is fixed.
 
-Engine native producer: `39ab64f8b8d5f0ab289db813215667431b09c53f`.
+Engine native producer: `6d61ba1b479378429c8aace32fee838cdaa098f8`.
 Protected merge/release: `38f039957b69eafee09a674d3041dd27d0c0495d` (identical full tree).
 The two identities are intentionally recorded separately.
+
+The canonical LB API now exposes persisted secondary launch configurations through the existing opt-in frozen schema merge. The six packaged role schemas retain their original methods, actions, and field restrictions. Engine 399 has five required regression cases for this contract; source CI is not a claim of live QA lifecycle completion.
