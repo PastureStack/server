@@ -126,7 +126,7 @@ class OfflineSecurityUpdates(unittest.TestCase):
             target.write_text(text.replace('. /etc/os-release', '. "$FIXTURE_OS_RELEASE"'))
             self.helpers[source] = target
         # A deliberately bounded PATH has no gpgv, curl, wget, or real apt-get.
-        for command in ('sha256sum', 'cut', 'grep', 'mktemp', 'mkdir', 'rm', 'sort', 'uniq',
+        for command in ('sha256sum', 'cut', 'grep', 'mktemp', 'mkdir', 'rm', 'sort', 'uniq', 'cat',
                         'cmp', 'find', 'awk', 'wc', 'mv', 'tar', 'dpkg-deb', 'cp', 'sed'):
             (self.bin / command).symlink_to(shutil.which(command))
         for command in ('dpkg', 'dpkg-query', 'apt-get'):

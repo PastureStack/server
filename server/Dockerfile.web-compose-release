@@ -125,10 +125,10 @@ ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.7
 ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f
 ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256
 ARG ORCHESTRATION_ENGINE_RELEASE_BASE_URL=https://github.com/PastureStack/orchestration-engine/releases/download
-ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/829913099
-ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.399
+ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/830253199
+ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.400
 ARG ORCHESTRATION_ENGINE_ARTIFACT=cattle.jar
-ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=36a5e118a3f1f8b3dde8d6a802c613c75da3e33b6b3d7d8cc6d97ba7e5b07083
+ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=743f227a2773f9c5136e1d498e0563efd3a1c64c9f506d577f0331d0ed852d25
 ARG COMPOSE_EXECUTOR_RELEASE_BASE_URL=https://github.com/PastureStack/compose-cli/releases/download
 ARG COMPOSE_EXECUTOR_ASSET_API_URL=https://api.github.com/repos/PastureStack/compose-cli/releases/assets/805738586
 ARG COMPOSE_EXECUTOR_VERSION=0.14.47
@@ -578,7 +578,7 @@ WORKDIR /build
 ADD --checksum=sha256:58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a \
     https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1_all.deb /tmp/ca.deb
 ADD --checksum=sha256:f0b63929b4ced9790fc764d501f42956f0129aa624b83de487be54e3e6ad037e \
-    https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/r/rsync/rsync_3.5.2+ds1-2ubuntu0.26.04.1_amd64.deb /tmp/rsync.deb
+    https://security.ubuntu.com/ubuntu/pool/main/r/rsync/rsync_3.5.2+ds1-2ubuntu0.26.04.1_amd64.deb /tmp/rsync.deb
 COPY security/ubuntu-backports/rsync/ /backport/
 RUN <<'SH'
 set -eu
@@ -596,12 +596,16 @@ printf '%s\n' 'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";' \
 rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list
 cat > /etc/apt/sources.list.d/pasturestack-rsync.sources <<'APT'
 Types: deb
-URIs: https://snapshot.ubuntu.com/ubuntu/20261203T200000Z
-Suites: resolute resolute-updates resolute-security
+URIs: https://archive.ubuntu.com/ubuntu
+Suites: resolute resolute-updates
 Components: main
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-Snapshot: no
-Check-Valid-Until: no
+
+Types: deb
+URIs: https://security.ubuntu.com/ubuntu
+Suites: resolute-security
+Components: main
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 APT
 apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update
 version='3.5.2+ds1-2ubuntu0.26.04.1'
@@ -638,6 +642,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 WORKDIR /build
 COPY scripts/download-ubuntu-security-updates.sh /usr/local/libexec/pasturestack/download-ubuntu-security-updates.sh
 COPY security/ubuntu-security-packages.lock /build/ubuntu-security-packages.lock
+COPY security/ubuntu-security-approved-records.tsv /build/ubuntu-security-approved-records.tsv
 COPY security/official-brotli.lock.json /build/official-brotli.lock.json
 COPY security/official-apt.lock.json /build/official-apt.lock.json
 ADD --checksum=sha256:9737a6cce092902c6808caee114d2e8179f7b003dbf41ae71fdb96b2c76f2057 \
@@ -704,6 +709,7 @@ RUN set -eux; \
     rm -rf /tmp/ca-bootstrap; \
     test -s /etc/ssl/certs/ca-certificates.crt; \
     PASTURESTACK_SECURITY_SNAPSHOT=${UBUNTU_CURRENT_SECURITY_SNAPSHOT} \
+    PASTURESTACK_APPROVED_SECURITY_RECORDS=/build/ubuntu-security-approved-records.tsv \
     sh /usr/local/libexec/pasturestack/download-ubuntu-security-updates.sh \
       /build/ubuntu-security-packages.lock /etc/ssl/certs/ca-certificates.crt /out/security-updates; \
     test "$(dpkg-deb -f /tmp/tar.deb Package)" = tar; \
@@ -867,12 +873,12 @@ ARG PER_HOST_SUBNET_VERSION=0.2.6
 ARG PER_HOST_SUBNET_PRODUCER_COMMIT=05c69dba52ab770062e81a9b60b69408cbe58218
 ARG PER_HOST_SUBNET_ARCHIVE_SHA256=a3a7592582c443f4f36b31c54a0a3c87d5961d664e3604b20acb97dec55725be
 ARG PER_HOST_SUBNET_PROVENANCE_SHA256=272ea108e8d938c352cf47a4fa82e0dab3c81b6f3b181d0d12b71e1469f87edd
-ARG SERVER_RELEASE_TAG=v1.6.613
+ARG SERVER_RELEASE_TAG=v1.6.614
 ARG API_EXPLORER_RELEASE_TAG=v1.1.22
 ARG API_EXPLORER_ARTIFACT_SHA256=31564c3409313b7f5ce95486f6445f099646957f7c984de3f045245884e5c5f0
 ARG API_EXPLORER_COMMIT=f84aad3e40f4a364aab42273e46767f756fb551f
-ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.399
-ARG ORCHESTRATION_ENGINE_VERSION=0.183.399
+ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.400
+ARG ORCHESTRATION_ENGINE_VERSION=0.183.400
 ARG ENGINE_READONLY_SCHEMA_SHA256=7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233
 ARG ENGINE_RESTRICTED_SCHEMA_SHA256=f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51
 ARG HOST_API_VERSION=0.38.12
@@ -921,8 +927,8 @@ ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.7
 ARG WEBHOOK_AUTOMATION_SERVICE_COMMIT=f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7
 ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f
 ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256
-ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=36a5e118a3f1f8b3dde8d6a802c613c75da3e33b6b3d7d8cc6d97ba7e5b07083
-ARG ORCHESTRATION_ENGINE_COMMIT=6d61ba1b479378429c8aace32fee838cdaa098f8
+ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=743f227a2773f9c5136e1d498e0563efd3a1c64c9f506d577f0331d0ed852d25
+ARG ORCHESTRATION_ENGINE_COMMIT=a719db5f87dd1111396a833d808dbb08c2907f47
 ARG HOST_PROVISIONER_VERSION=0.39.13
 ARG HOST_PROVISIONER_COMMIT=90ff25ab0b9b258f190ecc83726a12cfb60cbd18
 ARG HOST_PROVISIONER_ARCHIVE_SHA256=3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b
