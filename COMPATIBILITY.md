@@ -1,9 +1,9 @@
 # Compatibility Contract
 
-## Server v1.6.613 source candidate
+## Server v1.6.614 source candidate
 
 Not yet published or deployed. Web Console1.6.249 and LB0.9.38 are separately
-published; Engine0.183.399 requires its complete native gate and immutable JAR.
+published; Engine0.183.400 requires its complete native gate and immutable JAR.
 The packaged LB creation defaults and independent update recommendation target
 0.9.38 / HAProxy3.5.0. Ordinary updates are strictly monotonic, while native
 rollback and historical reconstruction are separate supported paths. Custom
