@@ -1,0 +1,22 @@
+name: Diagnose Server615 Agent verifier
+on:
+  push:
+    branches: [diagnostic/server615-agent-verifier]
+permissions:
+  contents: read
+jobs:
+  exact-helper:
+    runs-on: ubuntu-24.04
+    container: golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea
+    timeout-minutes: 6
+    steps:
+      - name: Trace unchanged verifier against hash-verified public artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth=1 https://github.com/PastureStack/server.git source
+          cd source
+          test "$(git rev-parse HEAD)" = 91c8bf5fbb92498c969be47d4314eedd5fb3db9b
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 90 https://github.com/PastureStack/node-agent/releases/download/v0.13.40/node-agent-0.13.40.tar.gz -o /tmp/node-agent.tar.gz
+          echo 'f18a8039406fba7bdeba4c8b3fa9c1c7b5cf75b87476b6ca85baf5ef77598708  /tmp/node-agent.tar.gz' | sha256sum -c -
+          EXPECTED_HOST_API_PRODUCER_VERSION=0.38.12 bash -x server/artifacts/verify-agent-package.sh node-agent /tmp/node-agent.tar.gz 1dbc1de3f7e6e01cbd04ee6bc8f1fa9e 60568606462e3fd8e948fb798251d3bcedb86dbb4026b62f46809f4e958abc76 dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9 1dbc1de3f7e6e01cbd04ee6bc8f1fa9efc960775 1.27.4 0.13.40
