@@ -28,6 +28,10 @@ sources_before=$(find /etc/apt -type f -exec sha256sum {} + | LC_ALL=C sort | sh
 mkdir "$scratch/bin"
 cat >"$scratch/bin/apt-get" <<'SH'
 #!/bin/sh
+if test "$#" -eq 1 && test "$1" = --probe-wrapper; then
+    printf 'PASTURESTACK_TEST_WRAPPER_BOUND\n'
+    exit 0
+fi
 download=0; print_uris=0; target=0
 for value do
     case "$value" in
@@ -44,6 +48,7 @@ fi
 exec /usr/bin/apt-get "$@"
 SH
 chmod 0700 "$scratch/bin/apt-get"
+test "$(PATH="$scratch/bin:$PATH" /bin/sh -c 'apt-get --probe-wrapper')" = PASTURESTACK_TEST_WRAPPER_BOUND
 if PATH="$scratch/bin:$PATH" TMPDIR="$scratch" \
     PASTURESTACK_NATIVE_FAULT_COUNT="$scratch/fault-count" \
     PASTURESTACK_SECURITY_SNAPSHOT="$snapshot" \
