@@ -14,7 +14,7 @@ if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
 fi
 
 revision=${PASTURESTACK_SERVER_REVISION:-$(git rev-parse HEAD)}
-server_release_tag=${SERVER_RELEASE_TAG:-v1.6.616}
+server_release_tag=${SERVER_RELEASE_TAG:-v1.6.617}
 source_date_epoch=${SOURCE_DATE_EPOCH:-$(git show -s --format=%ct HEAD)}
 base_image=${BASE_IMAGE:-ghcr.io/pasturestack/server:v1.6.460@sha256:c855af8aea232dacc5bb6df68e2271d482c68b53c43ab0c108ec19118f5ab403}
 orchestration_engine_release_base_url=${ORCHESTRATION_ENGINE_RELEASE_BASE_URL:-https://github.com/PastureStack/orchestration-engine/releases/download}
@@ -64,15 +64,15 @@ api_explorer_artifact=${API_EXPLORER_ARTIFACT:-api-explorer-1.1.22.tar.gz}
 api_explorer_artifact_sha256=${API_EXPLORER_ARTIFACT_SHA256:-31564c3409313b7f5ce95486f6445f099646957f7c984de3f045245884e5c5f0}
 api_explorer_commit=${API_EXPLORER_COMMIT:-f84aad3e40f4a364aab42273e46767f756fb551f}
 web_console_release_base_url=${WEB_CONSOLE_RELEASE_BASE_URL:-https://github.com/PastureStack/web-console/releases/download}
-web_console_asset_api_url=${WEB_CONSOLE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/828421274}
-web_console_sbom_asset_api_url=${WEB_CONSOLE_SBOM_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/828421197}
-web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.249}
-web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.249.tar.gz}
-web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-6a20dde400e76487ab2702974b8c00b57d2d613809b7da59609bd291354f3db2}
-web_console_commit=${WEB_CONSOLE_COMMIT:-25a2ec9d65a490a38905fe2f5f2e2f25b480e064}
-web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-c11e1761582fc9aa9011eb69ab47ace23cedb4ed14f006f0d1675df3613b4305}
+web_console_asset_api_url=${WEB_CONSOLE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/832118865}
+web_console_sbom_asset_api_url=${WEB_CONSOLE_SBOM_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/832118805}
+web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.250}
+web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.250.tar.gz}
+web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-6702f1f7a79305517a46a6b6c4975548f756b4ed4fb262d166ad037751c1e413}
+web_console_commit=${WEB_CONSOLE_COMMIT:-44d51cb3492964f45dddeb74634334ac8057ec90}
+web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-d2bb5f1656d8651c996e0d15986d9f871fca7d0933d9a7c6c46d76a54603914a}
 web_console_runtime_sbom_artifact=${WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT:-web-console-${web_console_release_tag}-runtime.cdx.json}
-web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-c6d75164fbaee5653d1fb45e799f1788b0b31b868543f706ded9bb3b3039a206}
+web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-81d38e6cef4f57a4d3cbcde3d92399fa37075a7ec69509d4ddf383f0f64e6d35}
 catalog_service_release_base_url=${CATALOG_SERVICE_RELEASE_BASE_URL:-https://github.com/PastureStack/catalog-service/releases/download}
 catalog_service_version=${CATALOG_SERVICE_VERSION:-0.20.20}
 catalog_service_commit=${CATALOG_SERVICE_COMMIT:-bced4b96b0c6a0fe7d3db044f5c30a5b33d01172}
@@ -134,7 +134,7 @@ usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c33
 usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}
 supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'
 newest_docker_version=v29.10.1
-image=${IMAGE:-pasturestack-validation/server:v1.6.616}
+image=${IMAGE:-pasturestack-validation/server:v1.6.617}
 build_options=()
 
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]]

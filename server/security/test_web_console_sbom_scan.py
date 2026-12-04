@@ -69,6 +69,19 @@ class BrowserScanCoverage(unittest.TestCase):
                 coverage, _ = self.analyze(sbom, report, db)
                 self.assertIn('Missing npm purl vulnerability lookup coverage', coverage['blockingErrors'])
 
+    def test_embedded_sources_are_not_counted_as_extra_delivered_files_or_lookup_packages(self):
+        sbom, report, db = self.fixture()
+        sbom['metadata']['properties'][1]['value'] = 'complete'
+        sbom['components'][1]['components'] = [{'type': 'file', 'name': 'vendor/novnc.js#include/util.js',
+            'bom-ref': 'embedded-source:novnc:include/util.js',
+            'hashes': [{'alg': 'SHA-256', 'content': 'e' * 64}]}]
+        coverage, _ = self.analyze(sbom, report, db)
+        self.assertEqual(coverage['artifactFiles']['count'], 1)
+        self.assertEqual(coverage['embeddedSources']['count'], 1)
+        self.assertEqual(coverage['npm']['componentCount'], 1)
+        self.assertEqual(coverage['inputCoverage'], 'complete')
+        self.assertEqual(coverage['coverage'], 'incomplete')
+
     def test_unknown_schema_or_scanner_or_stale_db_blocks(self):
         for mutation in ('schema', 'scanner', 'db-expired', 'db-future', 'db-no-time', 'image'):
             sbom, report, db = self.fixture()
