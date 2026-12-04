@@ -1,6 +1,9 @@
 # Compatibility Contract
 
-## Server v1.6.617
+## Server v1.6.617 published
+
+Immutable image `ghcr.io/pasturestack/server:v1.6.617@sha256:035a6cbbf185f2dc2b4058539997a668d8b006b93f486cb78190c009e1abcfab`.
+Producer `c4c31fb6bdafc4a28304c1e620c6d5fc2d5bb1b6`.
 
 Engine 0.183.402 / Web Console 1.6.250 / managed LB 0.9.38.
 The UI build uses official Glob 14.0.6 and Terser 5.51.3 plus byte-verified
@@ -10,9 +13,14 @@ modules. Complete source inventory is separate from advisory-index coverage;
 Lato and exhaustive PositionCalculator indexing remain explicit limitations.
 
 No Engine, Catalog or managed-service version changes are introduced. Existing
-v1.6.616 lifecycle evidence below retains its original scope. New image build,
-security and startup/restart checks are required; an image release does not by
-itself prove a deployment or a new service-upgrade transaction. See the
+v1.6.616 lifecycle evidence below retains its original scope. Native image build,
+security and clean startup/restart checks passed. A separate QA browser check
+verified delivered JS/CSS hashes, wide/narrow Stack views, account listing,
+refresh and same-session Server restart with WebSocket reconnection. It had zero
+page, console, request, API and unhandled-rejection errors. Existing volumes,
+operator overrides and the previous image remain intact; all three QA Hosts and
+Agents remained active. No new workload upgrade or production acceptance is
+claimed. See the
 [release scope](docs/releases/server-1.6.617.md).
 
 ## Server v1.6.616 published
