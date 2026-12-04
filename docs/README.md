@@ -6,8 +6,8 @@ operator deployment and business-workflow acceptance are recorded separately.
 
 ## Release notes
 
-- [Current Server v1.6.617](releases/server-1.6.616.md) — Engine `0.183.402` /
-  Web Console `1.6.250` / optional Bridge `0.2.37`.
+- [Current Server v1.6.616](releases/server-1.6.616.md) — Engine `0.183.402` /
+  Web Console `1.6.249` / optional Bridge `0.2.37`.
 
 - [Release archive](RELEASE-ARCHIVE.md) — historical published and candidate notes retain
   their original evidence, acceptance limits and rollback context; these are not
@@ -29,3 +29,5 @@ operator deployment and business-workflow acceptance are recorded separately.
 
 Read [`../ORIGIN.md`](../ORIGIN.md), [`../COMPATIBILITY.md`](../COMPATIBILITY.md),
 and [`../SECURITY.md`](../SECURITY.md) before operating the Server.
+
+- [Prepared Server v1.6.617 security update](releases/server-1.6.617.md) — source candidate, not an installable release.

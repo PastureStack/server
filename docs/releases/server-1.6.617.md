@@ -1,4 +1,9 @@
-# Server v1.6.617
+# Server v1.6.617 candidate
+
+This source candidate is not a published Server image or deployment result.
+The normal build, security and clean startup/restart checks must complete first.
+
+## Verified component inputs
 
 Packages Web Console 1.6.250 with the unchanged Engine 0.183.402, Agent 1.2.37,
 Catalog Service 0.20.20 and managed LB 0.9.38. The published image and original
