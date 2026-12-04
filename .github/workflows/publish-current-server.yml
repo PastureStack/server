@@ -187,6 +187,22 @@ jobs:
           cleanup_extract
           trap - EXIT
 
+      - name: Verify real signed payload recovery on the isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/server-evidence"
+          docker run --rm --read-only --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,size=256m \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/source/scripts/probe-security-payload-recovery.sh,target=/probe/run.sh,readonly" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/source/server/scripts/download-ubuntu-security-updates.sh,target=/probe/download.sh,readonly" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/source/server/security/ubuntu-security-approved-records.tsv,target=/probe/approved.tsv,readonly" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/source/server/security/ubuntu-security-packages.lock,target=/probe/versions.lock,readonly" \
+            --entrypoint /bin/sh "$CANDIDATE_IMAGE" /probe/run.sh \
+            >"$evidence/security-payload-recovery.json"
+          jq -e '.status == "PASS_NATIVE_OFFICIAL_PAYLOAD_RECOVERY" and .forcedPayloadFailures == 1 and .actualAptHelper and .runtimePackageSetUnchanged and .aptSourcesUnchanged' \
+            "$evidence/security-payload-recovery.json"
+
       - name: Verify the actual candidate JDK security runtime
         shell: bash
         working-directory: source
@@ -896,6 +912,7 @@ jobs:
             sha256sum \
               build.log \
               brotli-runtime.txt \
+              security-payload-recovery.json \
               candidate.log \
               candidate-smoke.txt \
               "host-api-${HOST_API_VERSION}.tar.gz" \
@@ -940,6 +957,7 @@ jobs:
             "$evidence/SHA256SUMS" \
             "$evidence/build.log" \
             "$evidence/brotli-runtime.txt" \
+            "$evidence/security-payload-recovery.json" \
             "$evidence/candidate.log" \
             "$evidence/candidate-smoke.txt" \
             "$evidence/host-api-${HOST_API_VERSION}.tar.gz" \

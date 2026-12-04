@@ -30,6 +30,11 @@ Inventory completeness does not erase Lato/PositionCalculator index limitations.
 Related-upstream Bootstrap/noVNC matches retain their raw results and exact
 source applicability boundaries. KVM and AWS remain outside this repair.
 
+Signed Ubuntu recovery also covers an authenticated index followed by a missing
+or temporarily unavailable package payload. Only another official Ubuntu pool
+may supply the already reviewed exact bytes; hash, TLS, signature, version or
+architecture failures remain blocking. Runtime package installation stays offline.
+
 ## Upgrade and rollback
 
 Follow the normal Server upgrade guide. Preserve environment overrides, named

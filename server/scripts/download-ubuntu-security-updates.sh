@@ -94,7 +94,50 @@ while IFS= read -r entry || test -n "$entry"; do
         case "$expected_size" in ''|*[!0-9]*) exit 1;; esac
         test "$(awk '{print $3}' "$tmp/uri")" = "$expected_size"
     fi
-    (cd "$tmp/download" && apt_security download "$entry")
+    if (cd "$tmp/download" && apt_security download "$entry") >"$tmp/download.log" 2>&1; then
+        cat "$tmp/download.log"
+    else
+        download_status=$?
+        # A signed index being reachable does not establish payload availability.
+        # Recover only reviewed bytes from another official pool; keep the
+        # authenticated index, version and all subsequent package checks.
+        if test -z "$approved" || test -z "$expected_size" || test -z "$expected_arch" ||
+           ! grep -Eq '404|50[0234]|timed out|Could not (connect|resolve)|Temporary failure resolving' "$tmp/download.log" ||
+           grep -Eiq 'NO_PUBKEY|BADSIG|EXPKEYSIG|signature|Hash (Sum )?mismatch|certificate verification|certificate.*(failed|invalid)' "$tmp/download.log"; then
+            cat "$tmp/download.log" >&2; exit "$download_status"
+        fi
+        authenticated_uri=$(cut -d "'" -f2 "$tmp/uri")
+        case "$authenticated_uri" in
+            "https://snapshot.ubuntu.com/ubuntu/$snapshot/"*) pool=${authenticated_uri#"https://snapshot.ubuntu.com/ubuntu/$snapshot/"} ;;
+            https://archive.ubuntu.com/ubuntu/*) pool=${authenticated_uri#https://archive.ubuntu.com/ubuntu/} ;;
+            https://security.ubuntu.com/ubuntu/*) pool=${authenticated_uri#https://security.ubuntu.com/ubuntu/} ;;
+            *) echo 'Untrusted authenticated package origin' >&2; exit 1 ;;
+        esac
+        case "$pool" in pool/main/*) ;; *) echo 'Untrusted official pool path' >&2; exit 1 ;; esac
+        case "$pool" in *'..'*|*'?'*|*'#'*|*'\\'*) echo 'Unsafe official pool path' >&2; exit 1 ;; esac
+        recovered=0
+        for origin in https://archive.ubuntu.com/ubuntu https://security.ubuntu.com/ubuntu; do
+            # This directory is newly owned by this invocation; failed APT
+            # downloads must not leave a second partial package for adoption.
+            rm -f "$tmp/download/"*.deb
+            if /usr/lib/apt/apt-helper \
+                -o Acquire::https::CaInfo="$trusted_ca" \
+                -o Acquire::https::Verify-Peer=true -o Acquire::https::Verify-Host=true \
+                -o Acquire::AllowInsecureRepositories=false -o APT::Get::AllowUnauthenticated=false \
+                -o Acquire::ForceHash=sha256 -o Acquire::Retries=2 \
+                -o Acquire::https::Timeout=30 -o Acquire::http::Timeout=30 \
+                download-file "$origin/$pool" "$tmp/download/recovered.deb" "SHA256:$digest" \
+                >"$tmp/pool.log" 2>&1; then
+                recovered=1; break
+            fi
+            if ! grep -Eq '404|50[0234]|timed out|Could not (connect|resolve)|Temporary failure resolving' "$tmp/pool.log" ||
+               grep -Eiq 'NO_PUBKEY|BADSIG|EXPKEYSIG|signature|Hash (Sum )?mismatch|certificate verification|certificate.*(failed|invalid)' "$tmp/pool.log"; then
+                cat "$tmp/pool.log" >&2; exit 1
+            fi
+        done
+        test "$recovered" -eq 1 || { cat "$tmp/pool.log" >&2; exit 1; }
+        printf 'OFFICIAL_SECURITY_PAYLOAD_RECOVERED package=%s version=%s sha256=%s\n' "$package" "$version" "$digest"
+    fi
     set -- "$tmp/download/"*.deb
     test "$#" -eq 1
     test -f "$1"
