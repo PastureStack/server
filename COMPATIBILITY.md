@@ -1,5 +1,20 @@
 # Compatibility Contract
 
+## Server v1.6.617
+
+Engine 0.183.402 / Web Console 1.6.250 / managed LB 0.9.38.
+The UI build uses official Glob 14.0.6 and Terser 5.51.3 plus byte-verified
+official Minimatch source fixes while preserving its legacy consumer API.
+The runtime BOM distinguishes actual delivered files from embedded noVNC source
+modules. Complete source inventory is separate from advisory-index coverage;
+Lato and exhaustive PositionCalculator indexing remain explicit limitations.
+
+No Engine, Catalog or managed-service version changes are introduced. Existing
+v1.6.616 lifecycle evidence below retains its original scope. New image build,
+security and startup/restart checks are required; an image release does not by
+itself prove a deployment or a new service-upgrade transaction. See the
+[release scope](docs/releases/server-1.6.617.md).
+
 ## Server v1.6.616 published
 
 Immutable image `ghcr.io/pasturestack/server:v1.6.616@sha256:9941d1c56b88514da9b982b9b79c04ef925be0b87af488adc7ddb1f9a71e17c9`.

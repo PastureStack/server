@@ -29,6 +29,13 @@ verified bundled recovery, historical revisions and explicit overrides.
 See the [release evidence and limits](docs/releases/server-1.6.616.md),
 [upgrade guide](docs/upgrades/README.md) and [compatibility contract](COMPATIBILITY.md).
 
+## Prepared security update
+
+Server `v1.6.617` packages Web Console `1.6.250` with browser dependency security
+fixes and actual Sass, Webpack and embedded-source evidence. This source candidate
+is not a published image; keep using the verified numeric installation tag above
+until release checks finish. See the [candidate scope](docs/releases/server-1.6.617.md).
+
 ## Component capabilities
 
 Browser users can select an environment by name and review switching context or

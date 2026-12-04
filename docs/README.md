@@ -29,3 +29,5 @@ operator deployment and business-workflow acceptance are recorded separately.
 
 Read [`../ORIGIN.md`](../ORIGIN.md), [`../COMPATIBILITY.md`](../COMPATIBILITY.md),
 and [`../SECURITY.md`](../SECURITY.md) before operating the Server.
+
+- [Prepared Server v1.6.617 security update](releases/server-1.6.617.md) — source candidate, not an installable release.

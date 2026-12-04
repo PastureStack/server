@@ -80,7 +80,10 @@ def inspect(sbom, report, database, *, scanner_image, database_sha256):
         errors.append('Build components must not enter the browser runtime scan')
     input_npm = [item for item in all_components
                  if (canonical_purl(item.get('purl')) or '').startswith('pkg:npm/')]
-    files = [item for item in all_components if item.get('type') == 'file']
+    files = [item for item in all_components if item.get('type') == 'file'
+             and not (item.get('bom-ref') or '').startswith('embedded-source:')]
+    embedded_sources = [item for item in all_components if item.get('type') == 'file'
+                        and (item.get('bom-ref') or '').startswith('embedded-source:')]
     unsupported = [component_identity(item) | {
         'reason': 'No supported npm ecosystem lookup identity; source/file hashes are provenance, not a vulnerability lookup result.'}
         for item in all_components if item not in input_npm and item.get('type') != 'file']
@@ -126,6 +129,7 @@ def inspect(sbom, report, database, *, scanner_image, database_sha256):
                 'recognizedComponentCount': len(input_npm) - len(missing), 'missing': missing},
         'unsupportedComponents': unsupported,
         'artifactFiles': {'count': len(files), 'role': 'Hashed delivered payloads; not separately identified ecosystem packages.'},
+        'embeddedSources': {'count': len(embedded_sources), 'role': 'Source composition within delivered bundles; not extra archive members or independent advisory ecosystem identities.'},
         'reportTargets': result_targets,
         'findingOccurrences': len(rows),
         'effectiveDisposition': 'identical-to-raw; no browser exceptions or OS VEX applied',
