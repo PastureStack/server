@@ -177,7 +177,27 @@ versioned assets, SHA-256 checksums, and release records. Built-in templates com
 from pinned [`catalog-templates`](https://github.com/PastureStack/catalog-templates)
 source. Historical changes belong in [release notes](docs/releases).
 
+### Verify service upgrades in the UI
+
+Updating Server does not replace existing load balancers or system stacks.
+Reload an older tab once to load the new console. In **Stacks**, look for the
+yellow image upgrade on the managed load balancer row and in its details.
+Check the service name and both tags against the effective recommendation
+(`lb.instance.image.upgrade`). An image pinned by digest, a custom repository,
+or a missing upgrade action needs separate review. For Catalog stacks, check
+the installed revision and the chosen target revision before submitting.
+
+In QA, use one transaction to test rollback and another to finish the upgrade.
+Check the running image, embedded binary, traffic and retained configuration
+after each transition. Reopen the page to confirm the candidate is gone.
+Test every affected service type before recommending the update to operators.
+
 ## Development
+
+For a low-disk preflight, run `python scripts/verify-release-inputs.py` with
+Python 3.10+ and an authenticated GitHub CLI. It checks the sizes and SHA-256
+of published component bytes against the Dockerfile without extracting them.
+The image build, required checks and browser acceptance remain separate.
 
 Server consumes pinned source commits and verified component artifacts.
 For local source/shell validation:
