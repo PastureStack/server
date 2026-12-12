@@ -280,7 +280,7 @@ class OfflineSecurityUpdates(unittest.TestCase):
         oracle=(ROOT/'server/build-api-explorer-patch-image.sh').read_text()
         expected=re.search(r'for removed_path in (.*?)install_cattle_binaries; do',oracle,re.S).group(0)
         expected=re.findall(r'/[a-zA-Z0-9_./+-]+',expected)
-        self.assertEqual(22,len(expected))
+        self.assertEqual(28,len(expected))
         block=re.search(r'for removed_path in .*?done;',recipe,re.S).group(0)
         self.assertEqual(expected,re.findall(r'/[a-zA-Z0-9_./+-]+',block))
         self.assertLess(recipe.index(' /tmp/pasturestack-runtime-security/security-updates;'),recipe.index(block))

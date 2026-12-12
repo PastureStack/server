@@ -95,15 +95,15 @@ ARG PER_HOST_SUBNET_STARTUP_SHA256=f22b41f18d1733c037babed4d2e0474efeedc6017a968
 ARG PER_HOST_SUBNET_PROVENANCE_SHA256=272ea108e8d938c352cf47a4fa82e0dab3c81b6f3b181d0d12b71e1469f87edd
 
 ARG WEB_CONSOLE_RELEASE_BASE_URL=https://github.com/PastureStack/web-console/releases/download
-ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/832118865
-ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/832118805
-ARG WEB_CONSOLE_RELEASE_TAG=1.6.250
-ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.250.tar.gz
-ARG WEB_CONSOLE_ARTIFACT_SHA256=6702f1f7a79305517a46a6b6c4975548f756b4ed4fb262d166ad037751c1e413
-ARG WEB_CONSOLE_COMMIT=44d51cb3492964f45dddeb74634334ac8057ec90
-ARG WEB_CONSOLE_LOCK_SHA256=d2bb5f1656d8651c996e0d15986d9f871fca7d0933d9a7c6c46d76a54603914a
-ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.250-runtime.cdx.json
-ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=81d38e6cef4f57a4d3cbcde3d92399fa37075a7ec69509d4ddf383f0f64e6d35
+ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/869391972
+ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/869391941
+ARG WEB_CONSOLE_RELEASE_TAG=1.6.251
+ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.251.tar.gz
+ARG WEB_CONSOLE_ARTIFACT_SHA256=9dcfe823781fd2a093c7c86751538b8bd0e720c35e88c8a8320f82d9e67c0e9d
+ARG WEB_CONSOLE_COMMIT=69b54dc8c4957766adabc08c764854b245ae651d
+ARG WEB_CONSOLE_LOCK_SHA256=8dfc52b849b4b0902d5ae383f7ac60518c0bdb37ded511c31f47eedc5f1bcac7
+ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.251-runtime.cdx.json
+ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=a4ecf6f2ad2365854009dc59b057266cdbcbe7af7dc4f946f6b6ea2f22d28fd3
 ARG CATALOG_SERVICE_RELEASE_BASE_URL=https://github.com/PastureStack/catalog-service/releases/download
 ARG CATALOG_SERVICE_VERSION=0.20.20
 ARG CATALOG_SERVICE_COMMIT=bced4b96b0c6a0fe7d3db044f5c30a5b33d01172
@@ -799,22 +799,27 @@ RUN set -eux; \
     cd /out; \
     sha256sum packages/*.deb official-brotli/* official-apt/* tar openssl-runtime.sha256 libdbi-perl-runtime.sha256 freetype-runtime.sha256 libpng-runtime.sha256 > SHA256SUMS
 
-ADD --checksum=sha256:be83aefc14597fba683031a520f303950a7338b95d74decbe625faa51c49933e https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.43-2ubuntu2.7_amd64.deb /out/official-glibc/libc6.deb
-ADD --checksum=sha256:c0393ea4fa3c45cefe0351db369d3a4a459edc8045856f2e3612ca17e77b2797 https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.43-2ubuntu2.7_amd64.deb /out/official-glibc/libc-bin.deb
-ADD --checksum=sha256:408ba056d39651c2489b59522a614276d7a96020c6a401e73cd0da7d771764b0 https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-gconv-modules-extra_2.43-2ubuntu2.7_amd64.deb /out/official-glibc/libc-gconv-modules-extra.deb
+ADD --checksum=sha256:1e4e2e2194a5fb6261d733097117a9df7437211d14bbe05c573c1047ce2b549e https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.43-2ubuntu2.8_amd64.deb /out/official-glibc/libc6.deb
+ADD --checksum=sha256:f890c70313734279294846091b35cfe51d02a462795e86b7768b22535bb2defb https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.43-2ubuntu2.8_amd64.deb /out/official-glibc/libc-bin.deb
+ADD --checksum=sha256:bc4cc8e34b91444100fe7b5e184efbe41bb2fb1cff8bcbcb3f401b8f8a773a61 https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-gconv-modules-extra_2.43-2ubuntu2.8_amd64.deb /out/official-glibc/libc-gconv-modules-extra.deb
+
+# Shadow's runtime command surface is removed later, but its package metadata
+# is retained. Install the released Ubuntu fix so raw artifact scans agree.
+ADD --checksum=sha256:f7872da9e12b28f37e33e1d15af77fee4ed3d90798a2cc71a13334256bf86405 https://security.ubuntu.com/ubuntu/pool/main/s/shadow/login.defs_4.17.4-2ubuntu3.1_all.deb /out/official-shadow/login.defs.deb
+ADD --checksum=sha256:95d17d5019481c70000340cb5d7d0cf003dabb519c199a0075f6df7fc1c972fe https://security.ubuntu.com/ubuntu/pool/main/s/shadow/passwd_4.17.4-2ubuntu3.1_amd64.deb /out/official-shadow/passwd.deb
 
 COPY security/ubuntu-perl-security.lock /build/ubuntu-perl-security.lock
-ADD --checksum=sha256:90f8eaff943d093fd62036d60aa3d57d6a8bf9836d620e675b0a71be80124d86 \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/libperl5.40_5.40.1-7ubuntu0.4_amd64.deb \
+ADD --checksum=sha256:cd127ebd0f6a375b34d7d2c1dcf8f664781787a9a9ab4d46cb24f5497d0a8ffc \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/libperl5.40_5.40.1-7ubuntu0.5_amd64.deb \
     /out/perl-security-updates/libperl5.40.deb
-ADD --checksum=sha256:080d50944d3f9893a93c7e9c28ae403275b2385277640dbd7c67cb53adb2de12 \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.4_amd64.deb \
+ADD --checksum=sha256:11a957575e3c414d88c5bd52af383af0579ebe64c90b7f06b546ad0038fa566e \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.5_amd64.deb \
     /out/perl-security-updates/perl.deb
-ADD --checksum=sha256:59392eb03fbf15419340c736e2eb4cfd345e03491810711495fccc03264b1f0b \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-base_5.40.1-7ubuntu0.4_amd64.deb \
+ADD --checksum=sha256:d369c73b0e959da9c666ed4da00e4f379cc66ce89e63723439ef5b0dfbe06aa8 \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-base_5.40.1-7ubuntu0.5_amd64.deb \
     /out/perl-security-updates/perl-base.deb
-ADD --checksum=sha256:9f96eab53f45388c41e5d470257c1cab231ec33bf968cef65a558b5d8452aeb5 \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-modules-5.40_5.40.1-7ubuntu0.4_all.deb \
+ADD --checksum=sha256:a1aeb33af5a038f4972a650e1bfbf349bc2ec6bfd4a894ae74f6ceb824302183 \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-modules-5.40_5.40.1-7ubuntu0.5_all.deb \
     /out/perl-security-updates/perl-modules-5.40.deb
 RUN set -eux; \
     cd /out/perl-security-updates; \
@@ -873,7 +878,7 @@ ARG PER_HOST_SUBNET_VERSION=0.2.6
 ARG PER_HOST_SUBNET_PRODUCER_COMMIT=05c69dba52ab770062e81a9b60b69408cbe58218
 ARG PER_HOST_SUBNET_ARCHIVE_SHA256=a3a7592582c443f4f36b31c54a0a3c87d5961d664e3604b20acb97dec55725be
 ARG PER_HOST_SUBNET_PROVENANCE_SHA256=272ea108e8d938c352cf47a4fa82e0dab3c81b6f3b181d0d12b71e1469f87edd
-ARG SERVER_RELEASE_TAG=v1.6.617
+ARG SERVER_RELEASE_TAG=v1.6.618
 ARG API_EXPLORER_RELEASE_TAG=v1.1.22
 ARG API_EXPLORER_ARTIFACT_SHA256=31564c3409313b7f5ce95486f6445f099646957f7c984de3f045245884e5c5f0
 ARG API_EXPLORER_COMMIT=f84aad3e40f4a364aab42273e46767f756fb551f
@@ -898,17 +903,17 @@ ARG LIBPNG_PACKAGE_VERSION=1.6.57-1ubuntu0.1
 ARG BROTLI_PACKAGE_VERSION=1.2.0-3ubuntu0.1
 ARG APT_PACKAGE_VERSION=3.2.1ubuntu0.1
 ARG CA_CERTIFICATES_PACKAGE_VERSION=20261130ubuntu0.26.04.1
-ARG GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.7
-ARG GLIBC_RUNTIME_PACKAGE_VERSION=2.43-2ubuntu2.7
-ARG PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.4
+ARG GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.8
+ARG GLIBC_RUNTIME_PACKAGE_VERSION=2.43-2ubuntu2.8
+ARG PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.5
 ARG PCRE2_PACKAGE_VERSION=10.46-1build1+pasturestack.1
-ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/832118865
-ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/832118805
-ARG WEB_CONSOLE_RELEASE_TAG=1.6.250
-ARG WEB_CONSOLE_ARTIFACT_SHA256=6702f1f7a79305517a46a6b6c4975548f756b4ed4fb262d166ad037751c1e413
-ARG WEB_CONSOLE_COMMIT=44d51cb3492964f45dddeb74634334ac8057ec90
-ARG WEB_CONSOLE_LOCK_SHA256=d2bb5f1656d8651c996e0d15986d9f871fca7d0933d9a7c6c46d76a54603914a
-ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=81d38e6cef4f57a4d3cbcde3d92399fa37075a7ec69509d4ddf383f0f64e6d35
+ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/869391972
+ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/869391941
+ARG WEB_CONSOLE_RELEASE_TAG=1.6.251
+ARG WEB_CONSOLE_ARTIFACT_SHA256=9dcfe823781fd2a093c7c86751538b8bd0e720c35e88c8a8320f82d9e67c0e9d
+ARG WEB_CONSOLE_COMMIT=69b54dc8c4957766adabc08c764854b245ae651d
+ARG WEB_CONSOLE_LOCK_SHA256=8dfc52b849b4b0902d5ae383f7ac60518c0bdb37ded511c31f47eedc5f1bcac7
+ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=a4ecf6f2ad2365854009dc59b057266cdbcbe7af7dc4f946f6b6ea2f22d28fd3
 ARG CATALOG_SERVICE_VERSION=0.20.20
 ARG CATALOG_SERVICE_COMMIT=bced4b96b0c6a0fe7d3db044f5c30a5b33d01172
 ARG CATALOG_SERVICE_ARCHIVE_SHA256=6bce527300205aeb0d589b67f4b38e037be3bdb8e6da5ea04f7357d287eedf6d
@@ -1033,6 +1038,16 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
       integrity="$(dpkg --verify "$package")"; \
       test -z "$integrity"; \
     done; \
+    for package in login.defs passwd; do \
+      archive="official-shadow/${package}.deb"; \
+      test "$(dpkg-deb -f "$archive" Package)" = "$package"; \
+      test "$(dpkg-deb -f "$archive" Version)" = '1:4.17.4-2ubuntu3.1'; \
+    done; \
+    DEBIAN_FRONTEND=noninteractive dpkg --install official-shadow/login.defs.deb official-shadow/passwd.deb; \
+    test -z "$(dpkg --audit)"; \
+    for package in login.defs passwd; do \
+      test "$(dpkg-query -W -f='${Version}' "$package")" = '1:4.17.4-2ubuntu3.1'; \
+    done; \
     install -D -m 0755 /tmp/pasturestack-security-input/verify-brotli-runtime.sh /usr/local/libexec/pasturestack/verify-brotli-runtime.sh; \
     install -D -m 0644 official-brotli/lock.json /usr/share/pasturestack/security/brotli-official/lock.json; \
     sh /usr/local/libexec/pasturestack/verify-brotli-runtime.sh --install > /usr/share/pasturestack/security/brotli-official/runtime.json; \
@@ -1115,6 +1130,9 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
         /usr/bin/diff3 \
         /usr/bin/getfattr \
         /usr/bin/login \
+        /usr/bin/passwd \
+        /usr/bin/newuidmap \
+        /usr/bin/newgidmap \
         /usr/bin/mount \
         /usr/bin/p11-kit \
         /usr/bin/setfattr \
@@ -1124,6 +1142,9 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
         /etc/login.defs \
         /etc/subgid \
         /etc/subuid \
+        /usr/sbin/useradd \
+        /usr/sbin/usermod \
+        /usr/sbin/groupadd \
         /usr/lib/git-core/git-http-push \
         /usr/lib/x86_64-linux-gnu/libexpat.so.1 \
         /usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2 \

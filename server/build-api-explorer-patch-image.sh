@@ -14,7 +14,7 @@ if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
 fi
 
 revision=${PASTURESTACK_SERVER_REVISION:-$(git rev-parse HEAD)}
-server_release_tag=${SERVER_RELEASE_TAG:-v1.6.617}
+server_release_tag=${SERVER_RELEASE_TAG:-v1.6.618}
 source_date_epoch=${SOURCE_DATE_EPOCH:-$(git show -s --format=%ct HEAD)}
 base_image=${BASE_IMAGE:-ghcr.io/pasturestack/server:v1.6.460@sha256:c855af8aea232dacc5bb6df68e2271d482c68b53c43ab0c108ec19118f5ab403}
 orchestration_engine_release_base_url=${ORCHESTRATION_ENGINE_RELEASE_BASE_URL:-https://github.com/PastureStack/orchestration-engine/releases/download}
@@ -64,15 +64,15 @@ api_explorer_artifact=${API_EXPLORER_ARTIFACT:-api-explorer-1.1.22.tar.gz}
 api_explorer_artifact_sha256=${API_EXPLORER_ARTIFACT_SHA256:-31564c3409313b7f5ce95486f6445f099646957f7c984de3f045245884e5c5f0}
 api_explorer_commit=${API_EXPLORER_COMMIT:-f84aad3e40f4a364aab42273e46767f756fb551f}
 web_console_release_base_url=${WEB_CONSOLE_RELEASE_BASE_URL:-https://github.com/PastureStack/web-console/releases/download}
-web_console_asset_api_url=${WEB_CONSOLE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/832118865}
-web_console_sbom_asset_api_url=${WEB_CONSOLE_SBOM_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/832118805}
-web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.250}
-web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.250.tar.gz}
-web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-6702f1f7a79305517a46a6b6c4975548f756b4ed4fb262d166ad037751c1e413}
-web_console_commit=${WEB_CONSOLE_COMMIT:-44d51cb3492964f45dddeb74634334ac8057ec90}
-web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-d2bb5f1656d8651c996e0d15986d9f871fca7d0933d9a7c6c46d76a54603914a}
+web_console_asset_api_url=${WEB_CONSOLE_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/869391972}
+web_console_sbom_asset_api_url=${WEB_CONSOLE_SBOM_ASSET_API_URL:-https://api.github.com/repos/PastureStack/web-console/releases/assets/869391941}
+web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.251}
+web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.251.tar.gz}
+web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-9dcfe823781fd2a093c7c86751538b8bd0e720c35e88c8a8320f82d9e67c0e9d}
+web_console_commit=${WEB_CONSOLE_COMMIT:-69b54dc8c4957766adabc08c764854b245ae651d}
+web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-8dfc52b849b4b0902d5ae383f7ac60518c0bdb37ded511c31f47eedc5f1bcac7}
 web_console_runtime_sbom_artifact=${WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT:-web-console-${web_console_release_tag}-runtime.cdx.json}
-web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-81d38e6cef4f57a4d3cbcde3d92399fa37075a7ec69509d4ddf383f0f64e6d35}
+web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-a4ecf6f2ad2365854009dc59b057266cdbcbe7af7dc4f946f6b6ea2f22d28fd3}
 catalog_service_release_base_url=${CATALOG_SERVICE_RELEASE_BASE_URL:-https://github.com/PastureStack/catalog-service/releases/download}
 catalog_service_version=${CATALOG_SERVICE_VERSION:-0.20.20}
 catalog_service_commit=${CATALOG_SERVICE_COMMIT:-bced4b96b0c6a0fe7d3db044f5c30a5b33d01172}
@@ -134,7 +134,7 @@ usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c33
 usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}
 supported_docker_range='~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'
 newest_docker_version=v29.10.1
-image=${IMAGE:-pasturestack-validation/server:v1.6.617}
+image=${IMAGE:-pasturestack-validation/server:v1.6.618}
 build_options=()
 
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
@@ -436,9 +436,9 @@ for marker in \
     PASTURESTACK_CURL_SECURITY_SNAPSHOT=20261002T000000Z \
     PASTURESTACK_CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.8 \
     PASTURESTACK_GLIBC_CVE_2026_18374_FIX=official-ubuntu-package \
-    PASTURESTACK_GLIBC_OFFICIAL_PACKAGE_VERSION=2.43-2ubuntu2.7 \
-    PASTURESTACK_GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.7 \
-    PASTURESTACK_PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.4 \
+    PASTURESTACK_GLIBC_OFFICIAL_PACKAGE_VERSION=2.43-2ubuntu2.8 \
+    PASTURESTACK_GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.8 \
+    PASTURESTACK_PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.5 \
     PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5 \
     PASTURESTACK_FREETYPE_PACKAGE_VERSION=2.14.2+dfsg-1ubuntu0.2 \
     PASTURESTACK_LIBPNG_PACKAGE_VERSION=1.6.57-1ubuntu0.1 \
@@ -527,10 +527,13 @@ docker run --rm --network none --entrypoint sh "$image" -eu -c '
 docker run --rm --entrypoint bash "$image" -lc '
     set -euo pipefail
     for package in libc6 libc-bin libc-gconv-modules-extra; do
-        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${package}")" = "2.43-2ubuntu2.7"
+        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${package}")" = "2.43-2ubuntu2.8"
     done
     for package in libperl5.40 perl perl-base perl-modules-5.40; do
-        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${package}")" = "5.40.1-7ubuntu0.4"
+        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${package}")" = "5.40.1-7ubuntu0.5"
+    done
+    for package in login.defs passwd; do
+        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${package}")" = "1:4.17.4-2ubuntu3.1"
     done
     active_entrypoints=(
         /usr/bin/entry
@@ -998,11 +1001,15 @@ EOF
     done
     for glibc_package in libc6 libc-bin libc-gconv-modules-extra; do
         test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${glibc_package}")" = \
-            "2.43-2ubuntu2.7"
+            "2.43-2ubuntu2.8"
     done
     for perl_package in libperl5.40 perl perl-base perl-modules-5.40; do
         test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${perl_package}")" = \
-            "5.40.1-7ubuntu0.4"
+            "5.40.1-7ubuntu0.5"
+    done
+    for shadow_package in login.defs passwd; do
+        test "$(dpkg-query -W -f='"'"'${Version}'"'"' "${shadow_package}")" = \
+            "1:4.17.4-2ubuntu3.1"
     done
     version_at_least libssh2-1t64 1.11.1-1ubuntu0.26.04.4
     version_at_least systemd 259.5-0ubuntu3.4
@@ -1088,6 +1095,9 @@ EOF
         /usr/bin/diff3 \
         /usr/bin/getfattr \
         /usr/bin/login \
+        /usr/bin/passwd \
+        /usr/bin/newuidmap \
+        /usr/bin/newgidmap \
         /usr/bin/mount \
         /usr/bin/p11-kit \
         /usr/bin/setfattr \
@@ -1097,6 +1107,9 @@ EOF
         /etc/login.defs \
         /etc/subgid \
         /etc/subuid \
+        /usr/sbin/useradd \
+        /usr/sbin/usermod \
+        /usr/sbin/groupadd \
         /usr/lib/git-core/git-http-push \
         /usr/lib/x86_64-linux-gnu/libexpat.so.1 \
         /usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2 \
