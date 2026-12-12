@@ -199,6 +199,20 @@ Python 3.10+ and an authenticated GitHub CLI. It checks the sizes and SHA-256
 of published component bytes against the Dockerfile without extracting them.
 The image build, required checks and browser acceptance remain separate.
 
+If hosted runs are unavailable, use a clean Linux checkout, Python 3.14.9
+and Docker to run the component checks locally. Keep the evidence outside
+the checkout. Use the reviewed commit ID for the candidate.
+
+```sh
+python3 -B scripts/verify-current-inputs-local.py --commit "$(git rev-parse HEAD)" --out ../component-evidence
+```
+
+For separate machines, use `--scope source` or `--scope artifacts` with
+distinct output directories. Verify both receipts against the same commit
+and tree. Each scope records failures independently. A partial run never
+marks the full job complete. Local checks do not publish an image or
+report results on behalf of a required GitHub App.
+
 Server consumes pinned source commits and verified component artifacts.
 For local source/shell validation:
 

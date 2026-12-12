@@ -1,17 +1,17 @@
 # Server v1.6.618 candidate
 
-The source pins Web Console 1.6.252. Server build, publication, deployment and
+The source pins Web Console 1.6.253. Server build, publication, deployment and
 affected browser workflow acceptance remain pending. Do not install this
 candidate; the current installation guide continues to identify v1.6.617.
 
 ## Verified component inputs
 
-Web Console `1.6.252` is the immutable release built from producer commit
-`42892b7b0a2401089bf45a2118e63588e826c9ee`. Its archive SHA-256 is
-`34031ff3273fd049e60bdb75676194255b210b848729ba305b250a4f57fa7780`;
+Web Console `1.6.253` is the immutable release built from producer commit
+`10855b789dddfe74201376b77ec4feec38c77f1d`. Its archive SHA-256 is
+`6b26313941a2e174403123a475f736d80884e22598f63df7b57001fc9bc9b432`;
 the lock and runtime SBOM SHA-256 values are
-`329af3900f1744e1682508eafc3633d95b3d04e85850b4decd7adb682b0ec7fd`
-and `74d5ad84cbcae90df40008a42e65125f6d1f2f2f626736527c4cd6e0f1d6695b`.
+`f61997f36a5b37562c19ddc5a0b817fe0983823a81c2b0b7a7d3a1380fa3d5c1`
+and `5c908fb8f2fc1fa5e25c2fedba6613e54a4e1d7428d75b971f76a512c9c7a41a`.
 The Engine remains `0.183.402`, Agent `1.2.37`, Catalog Service `0.20.20`
 and managed LB `0.9.38`.
 
@@ -19,6 +19,10 @@ Service and host container charts use measured samples only. Idle readings
 stay on the baseline. The table sizes its columns to the panel, including
 the space taken by the service sidebar. Check the first reading, the next
 reading and access to the actions menu in both desktop and narrow views.
+
+Paged lists fit the panel and show the navigation controls. Verify that
+the next page changes the records and that returning restores the first
+page. Include audit logs and service logs in the layout check.
 
 The browser now refreshes public settings after its native WebSocket
 subscription reconnects. Setting changes invalidate the normalized LB image
