@@ -25,7 +25,8 @@ SPECIAL = {
 def inputs(source):
     args = {}
     for key, value in re.findall(r"^ARG (\w+)=(\S+)\s*$", source, re.M):
-        if key in args and args[key] != value and key.endswith(("_SHA256", "_RELEASE_TAG", "_VERSION", "_RELEASE_BASE_URL")):
+        if key in args and args[key] != value and key.endswith(("_SHA256", "_RELEASE_TAG", "_VERSION",
+                                                              "_RELEASE_BASE_URL", "_ASSET_API_URL", "_ARTIFACT")):
             raise ValueError("Conflicting pin: " + key)
         args[key] = value
     seen = set()
@@ -50,20 +51,30 @@ def inputs(source):
         if identity in seen:
             raise ValueError("Duplicate asset: " + filename)
         seen.add(identity)
-        yield (*identity, digest)
+        asset_key = name + ("_SBOM" if kind == "RUNTIME_SBOM" else "") + "_ASSET_API_URL"
+        asset_id = None
+        if asset_key in args or name in ("COMPOSE_EXECUTOR", "ORCHESTRATION_ENGINE", "WEB_CONSOLE"):
+            pinned = re.fullmatch(r"https://api\.github\.com/repos/" + re.escape(repo[1]) +
+                                  r"/releases/assets/([1-9]\d*)", args.get(asset_key, ""))
+            if not pinned:
+                raise ValueError("Invalid or missing native coordinate: " + asset_key)
+            asset_id = int(pinned[1])
+        yield (*identity, digest, asset_id)
     if len(seen) < 18 or not {"WEB_CONSOLE_ARTIFACT_SHA256", "WEB_CONSOLE_RUNTIME_SBOM_SHA256"} <= args.keys():
         raise ValueError("Incomplete component input inventory")
 
 
 def verify(pin):
-    repo, tag, name, expected = pin
-    record = dict(repo=repo, tag=tag, name=name, expected=expected, ok=False)
+    repo, tag, name, expected, asset_id = pin
+    record = dict(repo=repo, tag=tag, name=name, expected=expected, pinnedAssetId=asset_id, ok=False)
     try:
         release = json.loads(subprocess.check_output(
             ["gh", "api", f"repos/{repo}/releases/tags/{tag}"], timeout=60))
         if release["draft"] or release["prerelease"] or release["tag_name"] != tag:
             raise ValueError("not an exact stable release")
         asset, = [a for a in release["assets"] if a["name"] == name]
+        if asset_id is not None and asset["id"] != asset_id:
+            raise ValueError("Dockerfile download points at a different release asset")
         if asset["state"] != "uploaded" or asset["size"] <= 0 or asset.get("digest") not in (None, "sha256:" + expected):
             raise ValueError("unexpected release metadata")
         sha = hashlib.sha256()
