@@ -1,9 +1,9 @@
 {
   "@context": "https://openvex.dev/ns/v0.2.0",
-  "@id": "https://github.com/PastureStack/server/security/openvex/v1.6.617",
+  "@id": "https://github.com/PastureStack/server/security/openvex/v1.6.618",
   "author": "PastureStack Security",
-  "timestamp": "2026-11-28T20:56:54.421053Z",
-  "version": 96,
+  "timestamp": "2026-12-12T09:28:25Z",
+  "version": 97,
   "statements": [
     {
       "vulnerability": {
@@ -48,10 +48,10 @@
       },
       "products": [
         {
-          "@id": "pkg:deb/ubuntu/login.defs@4.17.4-2ubuntu3?arch=all&distro=ubuntu-26.04&epoch=1"
+          "@id": "pkg:deb/ubuntu/login.defs@4.17.4-2ubuntu3.1?arch=all&distro=ubuntu-26.04&epoch=1"
         },
         {
-          "@id": "pkg:deb/ubuntu/passwd@4.17.4-2ubuntu3?arch=amd64&distro=ubuntu-26.04&epoch=1"
+          "@id": "pkg:deb/ubuntu/passwd@4.17.4-2ubuntu3.1?arch=amd64&distro=ubuntu-26.04&epoch=1"
         }
       ],
       "status": "not_affected",
@@ -424,20 +424,20 @@
       },
       "products": [
         {
-          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.5?arch=all&distro=ubuntu-26.04"
         }
       ],
       "status": "fixed",
-      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-12087. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.4 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
+      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-12087. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.5 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
     },
     {
       "vulnerability": {
@@ -445,20 +445,20 @@
       },
       "products": [
         {
-          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.5?arch=all&distro=ubuntu-26.04"
         }
       ],
       "status": "fixed",
-      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-13221. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.4 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
+      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-13221. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.5 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
     },
     {
       "vulnerability": {
@@ -466,20 +466,20 @@
       },
       "products": [
         {
-          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.5?arch=all&distro=ubuntu-26.04"
         }
       ],
       "status": "fixed",
-      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-57432. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.4 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
+      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-57432. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.5 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
     },
     {
       "vulnerability": {
@@ -487,20 +487,20 @@
       },
       "products": [
         {
-          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.5?arch=all&distro=ubuntu-26.04"
         }
       ],
       "status": "fixed",
-      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-57433. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.4 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
+      "impact_statement": "Ubuntu USN-8675-2 identifies 5.40.1-7ubuntu0.3 as the Ubuntu 26.04 fixed revision for CVE-2026-57433. The runtime installs and exact-verifies the superseding 5.40.1-7ubuntu0.5 from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
     },
     {
       "vulnerability": {
@@ -980,20 +980,20 @@
       },
       "products": [
         {
-          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
         },
         {
-          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04"
+          "@id": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.5?arch=all&distro=ubuntu-26.04"
         }
       ],
       "status": "fixed",
-      "impact_statement": "https://ubuntu.com/security/CVE-2026-82560 identifies 5.40.1-7ubuntu0.4 as the fixed Ubuntu 26.04 Perl revision. The runtime installs and exact-verifies all four packages from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
+      "impact_statement": "https://ubuntu.com/security/CVE-2026-82560 identifies 5.40.1-7ubuntu0.5 as the fixed Ubuntu 26.04 Perl revision. The runtime installs and exact-verifies all four packages from the official Ubuntu security archive with SHA-256 pins verified against the signed index."
     }
   ]
 }
