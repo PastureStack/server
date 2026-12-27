@@ -34,6 +34,31 @@ source fixes. Runtime SBOMs retain actual Sass, Webpack and embedded-source
 ownership. Advisory-index limitations and original findings remain explicit in
 the release evidence.
 
+## Source build for v1.6.619
+
+This checkout targets Web Console 1.6.255, Node Agent 0.13.41 and Host API
+0.38.13. Release checks are pending. The installation commands below use
+the published Server. See the [candidate notes](docs/releases/server-1.6.619.md)
+for package identities and upgrade checks.
+
+On Linux, install the matching Host API before updating the Node Agent.
+Preserve the host ID and all three named volumes. The bootstrap image
+and Node Agent package have separate versions.
+
+### Upgrade a managed load balancer
+
+Open the yellow image update link in the stack or service details.
+Confirm that the target is newer. Check the running HAProxy version,
+traffic at both backends and session affinity before choosing **Finish upgrade**. If a check fails, choose **Roll back** while the previous
+configuration is available. A single replica using stop-first can
+interrupt traffic during replacement.
+
+### Check container metrics
+
+Open the service's Containers tab. CPU, memory, network and storage should
+show the first real sample as a point and a trend from the second sample.
+Verify that IP, host and action columns remain reachable after resizing.
+
 ## Component capabilities
 
 Browser users can select an environment by name and review switching context or
@@ -177,6 +202,15 @@ versioned assets, SHA-256 checksums, and release records. Built-in templates com
 from pinned [`catalog-templates`](https://github.com/PastureStack/catalog-templates)
 source. Historical changes belong in [release notes](docs/releases).
 
+### Verify the embedded console after a Server update
+
+Check the Server version and the Web Console files served by that instance.
+An independently published console is not automatically installed with an
+older Server. After reloading the page, check CPU, memory, network and storage
+as the first samples arrive. Open a paged list in a wide and a narrow panel.
+Make sure automatic columns follow the available width, page changes show the
+correct rows and a manually adjusted column keeps its size.
+
 ### Verify service upgrades in the UI
 
 Updating Server does not replace existing load balancers or system stacks.
@@ -188,6 +222,7 @@ or a missing upgrade action needs separate review. For Catalog stacks, check
 the installed revision and the chosen target revision before submitting.
 
 In QA, use one transaction to test rollback and another to finish the upgrade.
+Verify that the newer image is never offered a downgrade.
 Check the running image, embedded binary, traffic and retained configuration
 after each transition. Reopen the page to confirm the candidate is gone.
 Test every affected service type before recommending the update to operators.

@@ -1,5 +1,15 @@
 # Compatibility Contract
 
+## Server v1.6.619 source
+
+The candidate bundles Web Console 1.6.255, with the existing managed
+LB v0.9.38 and HAProxy 3.5.0. Updating Server preserves saved LB images.
+The service upgrade and the Server deployment have separate rollback steps.
+
+The target Node Agent package is 0.13.41 with Host API 0.38.13. The
+bootstrap image remains v1.2.37. Verify the package versions on each host
+separately from the bootstrap image tag.
+
 ## Server v1.6.617 published
 
 Immutable image `ghcr.io/pasturestack/server:v1.6.617@sha256:035a6cbbf185f2dc2b4058539997a668d8b006b93f486cb78190c009e1abcfab`.

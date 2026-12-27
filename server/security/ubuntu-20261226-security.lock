@@ -1,0 +1,12 @@
+dpkg=1.23.7ubuntu1.1
+gcc-16-base=16-20260322-1ubuntu1.1
+liberror-perl=0.17030-1ubuntu0.26.04.1
+libexpat1=2.7.4-1ubuntu0.6
+libgcc-s1=16-20260322-1ubuntu1.1
+libgssapi-krb5-2=1.22.1-2ubuntu4.4
+libk5crypto3=1.22.1-2ubuntu4.4
+libkrb5-3=1.22.1-2ubuntu4.4
+libkrb5support0=1.22.1-2ubuntu4.4
+libpopt0=1.19+dfsg-2ubuntu0.26.04.1
+libstdc++6=16-20260322-1ubuntu1.1
+libzstd1=1.5.7+dfsg-3ubuntu0.1

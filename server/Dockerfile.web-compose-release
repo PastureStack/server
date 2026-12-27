@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-ARG ARTIFACT_HELPER_IMAGE=golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea
+ARG ARTIFACT_HELPER_IMAGE=golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
 ARG UBUNTU_SECURITY_IMAGE=ubuntu:26.04@sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b
 ARG BASE_IMAGE=ghcr.io/pasturestack/server:v1.6.460@sha256:c855af8aea232dacc5bb6df68e2271d482c68b53c43ab0c108ec19118f5ab403
 
@@ -24,7 +24,7 @@ FROM ${ARTIFACT_HELPER_IMAGE} AS console_broker_build
 WORKDIR /src
 COPY console-broker/go.mod console-broker/go.sum ./
 RUN set -eux; \
-    test "$(go version | awk '{print $3}')" = go1.27.4; \
+    test "$(go version | awk '{print $3}')" = go1.27.5; \
     go mod download; \
     go mod verify
 COPY console-broker/*.go ./
@@ -38,7 +38,7 @@ RUN set -eux; \
         -buildvcs=false \
         -ldflags='-s -w -buildid=' \
         -o /out/pasturestack-console-broker .; \
-    test "$(go version -m /out/pasturestack-console-broker | awk 'NR==1 {print $2}')" = go1.27.4;
+    test "$(go version -m /out/pasturestack-console-broker | awk 'NR==1 {print $2}')" = go1.27.5;
 
 FROM scratch AS component_input
 COPY artifacts/component-input.txt /remote-input.txt
@@ -65,100 +65,100 @@ ARG API_EXPLORER_RELEASE_TAG=v1.1.22
 ARG API_EXPLORER_ARTIFACT=api-explorer-1.1.22.tar.gz
 ARG API_EXPLORER_ARTIFACT_SHA256=31564c3409313b7f5ce95486f6445f099646957f7c984de3f045245884e5c5f0
 ARG API_EXPLORER_COMMIT=f84aad3e40f4a364aab42273e46767f756fb551f
-ARG HOST_API_VERSION=0.38.12
+ARG HOST_API_VERSION=0.38.13
 ARG HOST_API_PACKAGE_MODE=producer
 ARG HOST_API_RELEASE_BASE_URL=https://github.com/PastureStack/host-api/releases/download
-ARG HOST_API_RELEASE_TAG=v0.38.12
-ARG HOST_API_ARCHIVE_SHA256=4761c2a9f79f683e11b72c27ccf8416df3b96391cfd918145ea6085fb556044a
-ARG HOST_API_PACKAGE_ID=7283936664b1e1783547a8c80117e8db
-ARG HOST_API_BINARY_SHA256=a9bd3018172a3a988b2202fdb330c47d6744d647403669e1ca74bc5cbbe27e68
+ARG HOST_API_RELEASE_TAG=v0.38.13
+ARG HOST_API_ARCHIVE_SHA256=792d73f54bd74892a5990b929432dd681d0621e63af69a93e859169c5453cc6d
+ARG HOST_API_PACKAGE_ID=1e455a0da96b5c75602826c3f73e44d2
+ARG HOST_API_BINARY_SHA256=4ff61a317ba9b6be85e2d786f5d2702aedb50d3c93388734f7d74eba72d03a26
 ARG HOST_API_APPLY_SHA256=8a21f63099832afb571755011bbcf8d97710994a50c419b20700cbc31efced0f
-ARG HOST_API_COMMIT=7283936664b1e1783547a8c80117e8db8e4c301c
-ARG NODE_AGENT_VERSION=0.13.40
+ARG HOST_API_COMMIT=1e455a0da96b5c75602826c3f73e44d2c40982c2
+ARG NODE_AGENT_VERSION=0.13.41
 ARG NODE_AGENT_RELEASE_BASE_URL=https://github.com/PastureStack/node-agent/releases/download
-ARG NODE_AGENT_COMMIT=1dbc1de3f7e6e01cbd04ee6bc8f1fa9efc960775
-ARG NODE_AGENT_PACKAGE_ID=1dbc1de3f7e6e01cbd04ee6bc8f1fa9e
-ARG NODE_AGENT_ARCHIVE_SHA256=f18a8039406fba7bdeba4c8b3fa9c1c7b5cf75b87476b6ca85baf5ef77598708
-ARG NODE_AGENT_BINARY_SHA256=60568606462e3fd8e948fb798251d3bcedb86dbb4026b62f46809f4e958abc76
+ARG NODE_AGENT_COMMIT=1bf4755f909202ab1fea8859268e8f5c26abe897
+ARG NODE_AGENT_PACKAGE_ID=1bf4755f909202ab1fea8859268e8f5c
+ARG NODE_AGENT_ARCHIVE_SHA256=fa567fbf2d21962b9c18baa9aeef59baac1e61ed7b2bf0f002b93859d2f2a10f
+ARG NODE_AGENT_BINARY_SHA256=184c76276c02bfd8883d9ea9b9d6e26d7e1a0574e7a8239e47bfac07fb36bd31
 ARG NODE_AGENT_APPLY_SHA256=dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9
-ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=605b122679d12586fa37b40dcde44efc10c4e2c7d50c0dded444b76733b80faa
-ARG NODE_AGENT_WINDOWS_BINARY_SHA256=d7a7969992f807d0e1ab2601a8808697a06e58cb31a879630a30a27c333f71ff
+ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=c762ef94f7f310c9c040c90ea2473539f9d971812f41a320b24e37ff038d125d
+ARG NODE_AGENT_WINDOWS_BINARY_SHA256=435acb339fa4fab0afa4bb91daebd4a4438a8333c6a886035365a9627c38b24a
 ARG NODE_AGENT_WINDOWS_STARTUP_SHA256=e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca
 
-# Official original-CI CNI025 bytes; no embedded VCS by the producer's buildvcs=false contract.
-ARG PER_HOST_SUBNET_VERSION=0.2.6
+# The independently packaged CNI executable uses buildvcs=false. Verify archive, startup script and build receipt.
+ARG PER_HOST_SUBNET_VERSION=0.2.9
 ARG PER_HOST_SUBNET_RELEASE_BASE_URL=https://github.com/PastureStack/per-host-subnet/releases/download
-ARG PER_HOST_SUBNET_PRODUCER_COMMIT=05c69dba52ab770062e81a9b60b69408cbe58218
-ARG PER_HOST_SUBNET_ARCHIVE_SHA256=a3a7592582c443f4f36b31c54a0a3c87d5961d664e3604b20acb97dec55725be
-ARG PER_HOST_SUBNET_BINARY_SHA256=a0e8d6aaa44cfc0579878611a15ace3a939d52d709165b92fb4d45eed49a112c
+ARG PER_HOST_SUBNET_PRODUCER_COMMIT=62b427cada629e6414e65569e8a70f4e054dbaae
+ARG PER_HOST_SUBNET_ARCHIVE_SHA256=c6e2ca47441c6704a5ffd5f3392826f6ab3a82e8867b20c7c68607da24563383
+ARG PER_HOST_SUBNET_BINARY_SHA256=3bec840f9a497eb0b74adbce38b0917b9dc152e2c97f5554ed1fd272e5a390a2
 ARG PER_HOST_SUBNET_STARTUP_SHA256=f22b41f18d1733c037babed4d2e0474efeedc6017a96849d4309dd864f5f86d1
-ARG PER_HOST_SUBNET_PROVENANCE_SHA256=272ea108e8d938c352cf47a4fa82e0dab3c81b6f3b181d0d12b71e1469f87edd
+ARG PER_HOST_SUBNET_PROVENANCE_SHA256=6327fb3f51884b79e419c695037da74082f33988ab10df62a7ef3cc123788279
 
 ARG WEB_CONSOLE_RELEASE_BASE_URL=https://github.com/PastureStack/web-console/releases/download
-ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/870701255
-ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/870701224
-ARG WEB_CONSOLE_RELEASE_TAG=1.6.253
-ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.253.tar.gz
-ARG WEB_CONSOLE_ARTIFACT_SHA256=6b26313941a2e174403123a475f736d80884e22598f63df7b57001fc9bc9b432
-ARG WEB_CONSOLE_COMMIT=10855b789dddfe74201376b77ec4feec38c77f1d
-ARG WEB_CONSOLE_LOCK_SHA256=f61997f36a5b37562c19ddc5a0b817fe0983823a81c2b0b7a7d3a1380fa3d5c1
-ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.253-runtime.cdx.json
-ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=5c908fb8f2fc1fa5e25c2fedba6613e54a4e1d7428d75b971f76a512c9c7a41a
+ARG WEB_CONSOLE_ASSET_API_URL=https://github.com/PastureStack/web-console/releases/download/1.6.255/web-console-1.6.255.tar.gz
+ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://github.com/PastureStack/web-console/releases/download/1.6.255/web-console-1.6.255-runtime.cdx.json
+ARG WEB_CONSOLE_RELEASE_TAG=1.6.255
+ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.255.tar.gz
+ARG WEB_CONSOLE_ARTIFACT_SHA256=c49c3a8dcb5eda83d14f5aabc2d2ee2f97f0c24c885f08ff2b7c005e022c7cb0
+ARG WEB_CONSOLE_COMMIT=0351220e7194aba0a5dfade5eea573e890d0a5e3
+ARG WEB_CONSOLE_LOCK_SHA256=6eb03b09dada719fe50c14d5eac78d244877b2cda83b3c167e93caa16323e976
+ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.255-runtime.cdx.json
+ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=51318596e78018df4082cc7162e6c88b38f21845ec1b52de2879d69d610ccf62
 ARG CATALOG_SERVICE_RELEASE_BASE_URL=https://github.com/PastureStack/catalog-service/releases/download
-ARG CATALOG_SERVICE_VERSION=0.20.20
-ARG CATALOG_SERVICE_COMMIT=bced4b96b0c6a0fe7d3db044f5c30a5b33d01172
-ARG CATALOG_SERVICE_ARCHIVE_SHA256=6bce527300205aeb0d589b67f4b38e037be3bdb8e6da5ea04f7357d287eedf6d
-ARG CATALOG_SERVICE_BINARY_SHA256=acf89922925f62ce2ae9333636568f50c7fa6a2dee8b843e68dd8be43d8342b4
-ARG CATALOG_SERVICE_SQLITE_BINARY_SHA256=c7e6c53d2382d7955edaf8b77869d6df3aa9e7cab2b7bf7646080791b3169e16
+ARG CATALOG_SERVICE_VERSION=0.20.21
+ARG CATALOG_SERVICE_COMMIT=a3ac73437e8260f25f0bb0bcf39d213eb5161c22
+ARG CATALOG_SERVICE_ARCHIVE_SHA256=dbc2a9a0dfc3ee5f44bd7b0abb7c61a8b921d128f97d1bf1507b53d66db2e798
+ARG CATALOG_SERVICE_BINARY_SHA256=10200ff3e3cc8f9bbe12d35c423f2dab00da224b0b17301799279bfa050b02c7
+ARG CATALOG_SERVICE_SQLITE_BINARY_SHA256=f6248612a57afb067e5458a23c51a6b38d7dca589c93811051ec37558061036d
 ARG CATALOG_SERVICE_LICENSE_SHA256=0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 ARG AUTHENTICATION_SERVICE_RELEASE_BASE_URL=https://github.com/PastureStack/authentication-service/releases/download
-ARG AUTHENTICATION_SERVICE_VERSION=0.4.48
-ARG AUTHENTICATION_SERVICE_ARCHIVE_SHA256=99e17b267ce3534d31e228438216faf41be84c790f34ac052809034ef3f090a8
-ARG AUTHENTICATION_SERVICE_BINARY_SHA256=57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35
+ARG AUTHENTICATION_SERVICE_VERSION=0.4.49
+ARG AUTHENTICATION_SERVICE_ARCHIVE_SHA256=852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93
+ARG AUTHENTICATION_SERVICE_BINARY_SHA256=0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf
 ARG WEBSOCKET_PROXY_RELEASE_BASE_URL=https://github.com/PastureStack/websocket-proxy/releases/download
-ARG WEBSOCKET_PROXY_VERSION=0.23.20
-ARG WEBSOCKET_PROXY_ARCHIVE_SHA256=1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735
-ARG WEBSOCKET_PROXY_BINARY_SHA256=19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f
-ARG WEBSOCKET_PROXY_COMMIT=7f7423b659bfd9e931922740418527ad144bacfe
+ARG WEBSOCKET_PROXY_VERSION=0.23.21
+ARG WEBSOCKET_PROXY_ARCHIVE_SHA256=b9e9f047974ea3e54fc6df5828570440f2c381ae551db3cc5723b52ce564448a
+ARG WEBSOCKET_PROXY_BINARY_SHA256=d004f097f171946c758b6108e1755aa8f0bd02bc4ad451ace9d7ed41a2af3dbb
+ARG WEBSOCKET_PROXY_COMMIT=76037d7a12335577140a75f0fbab387aebdfec28
 ARG WEBHOOK_AUTOMATION_SERVICE_RELEASE_BASE_URL=https://github.com/PastureStack/webhook-automation-service/releases/download
-ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.7
-ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f
-ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256
+ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.8
+ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=de32ceb01669295b3786316b5521a3201076e40bddbf7a0b7bf2c76ebbd1d367
+ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed
 ARG ORCHESTRATION_ENGINE_RELEASE_BASE_URL=https://github.com/PastureStack/orchestration-engine/releases/download
 ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/830732138
 ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.402
 ARG ORCHESTRATION_ENGINE_ARTIFACT=cattle.jar
 ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=4d78a5de239ed23397653b9c4f0326505be05b3afc0d2c7c918616ebc4f1a6e1
 ARG COMPOSE_EXECUTOR_RELEASE_BASE_URL=https://github.com/PastureStack/compose-cli/releases/download
-ARG COMPOSE_EXECUTOR_ASSET_API_URL=https://api.github.com/repos/PastureStack/compose-cli/releases/assets/805738586
-ARG COMPOSE_EXECUTOR_VERSION=0.14.47
-ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797
-ARG COMPOSE_EXECUTOR_BINARY_SHA256=41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140
+ARG COMPOSE_EXECUTOR_ASSET_API_URL=https://github.com/PastureStack/compose-cli/releases/download/v0.14.48/compose-executor-0.14.48-linux-amd64.gz
+ARG COMPOSE_EXECUTOR_VERSION=0.14.48
+ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f
+ARG COMPOSE_EXECUTOR_BINARY_SHA256=fd201fc77275dd64bffcb41a7ce2c71c337eb38a21c2ddd3b86a052a6b3ac971
 ARG VSPHERE_CLI_BUNDLE_RELEASE_BASE_URL=https://github.com/PastureStack/vsphere-cli-bundle/releases/download
-ARG VSPHERE_CLI_BUNDLE_VERSION=0.55.5
-ARG VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256=bc3fda8383746c4d9927eb0d91155df5ca43a689668f07bcc4621bf808bb9ec6
-ARG GOVC_BINARY_SHA256=7319102b997d19d3a1571b36485c52fd881a23338dfa0410546719b6d4719784
+ARG VSPHERE_CLI_BUNDLE_VERSION=0.55.6
+ARG VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256=a00764952a3ac4d707aba104673cb44b71f09b881e391473f260540e79785b1e
+ARG GOVC_BINARY_SHA256=585ba65bbbabbb10c2d643a05ac0af3481f52d98e8db9fc5e38de7e8d2167289
 ARG HOST_PROVISIONER_RELEASE_BASE_URL=https://github.com/PastureStack/host-provisioner/releases/download
-ARG HOST_PROVISIONER_VERSION=0.39.13
-ARG HOST_PROVISIONER_COMMIT=90ff25ab0b9b258f190ecc83726a12cfb60cbd18
-ARG HOST_PROVISIONER_ARCHIVE_SHA256=3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b
-ARG HOST_PROVISIONER_BINARY_SHA256=08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972
+ARG HOST_PROVISIONER_VERSION=0.39.14
+ARG HOST_PROVISIONER_COMMIT=2e2bc040b02df5b0d04f5361eba431ff7466d853
+ARG HOST_PROVISIONER_ARCHIVE_SHA256=aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe
+ARG HOST_PROVISIONER_BINARY_SHA256=6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e
 ARG SECRET_DELIVERY_API_RELEASE_BASE_URL=https://github.com/PastureStack/secret-delivery-api/releases/download
-ARG SECRET_DELIVERY_API_VERSION=0.3.5
-ARG SECRET_DELIVERY_API_COMMIT=b97466fd1cfc11253ca8e095a5016a2d44513f6d
-ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492
-ARG SECRET_DELIVERY_API_BINARY_SHA256=8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2
+ARG SECRET_DELIVERY_API_VERSION=0.3.6
+ARG SECRET_DELIVERY_API_COMMIT=43686c681f9e7b5403b01330ba132d88c58fa0c4
+ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=f3373abaad74c1c59bee854120fef7f7d9c7f29e26763f836cbd19942897ab08
+ARG SECRET_DELIVERY_API_BINARY_SHA256=e589fc90ec66868a2b53cd71c8d031ab52e0c5e705e33d6e7135d96b790afffb
 ARG USAGE_TELEMETRY_AGENT_RELEASE_BASE_URL=https://github.com/PastureStack/usage-telemetry-agent/releases/download
-ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.5
-ARG USAGE_TELEMETRY_AGENT_COMMIT=88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0
-ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9
-ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca
+ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.6
+ARG USAGE_TELEMETRY_AGENT_COMMIT=b9f97a20283c57f59c3fdbd51c7020ab8d08159a
+ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=920d9e4f58c663d0bbb64cf87e44e254b4b36b29003bc5eb50255b9a17383f74
+ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=5782b753e4dc7fccc7a3df9faa68535297a453970a128a66d3846d3d0bd6fa6b
 ARG MACHINE_DRIVER_BUNDLE_RELEASE_BASE_URL=https://github.com/PastureStack/machine-driver-bundle/releases/download
-ARG MACHINE_DRIVER_BUNDLE_VERSION=0.16.8
-ARG MACHINE_DRIVER_BUNDLE_COMMIT=dd68f951a6c463c5592e2ec743acf62aad85f3c0
-ARG MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256=7889717ae42aec9c924e1a8c5a8c09b6e8242465b517f859440b93767b73f178
-ARG MACHINE_DRIVER_BINARY_SHA256=3d78d962b6aa7f4d5bc1b63a9db703710eed4084bd354b233d62528f49d41116
-ARG PACKET_DRIVER_BINARY_SHA256=0f1bf952c603f05c18970ea46be3fc2481544d0f78015aa98339dee1bbbe8764
+ARG MACHINE_DRIVER_BUNDLE_VERSION=0.16.9
+ARG MACHINE_DRIVER_BUNDLE_COMMIT=868a6d51c65bb465661f534e553ce5f4fdc4146d
+ARG MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256=883cab5bf34859657937d88864cf6bc89257f0b46f79cbc687b6fc6147827b57
+ARG MACHINE_DRIVER_BINARY_SHA256=cafc1dc2ff33c7f55ff4336bd34b4c650ed9789b86ad3b6798daf7ca4f7560aa
+ARG PACKET_DRIVER_BINARY_SHA256=6a28c7ad30b14cd99760d452805b2dd70c8f5e9ba9660aa7c2e9c7d40b553e58
 
 RUN set -eux; \
     for release_base_url in "${COMPOSE_EXECUTOR_RELEASE_BASE_URL}" "${VSPHERE_CLI_BUNDLE_RELEASE_BASE_URL}"; do \
@@ -406,7 +406,7 @@ RUN set -eux; \
     chmod 0755 /out/webhook-automation-service/webhook-automation-service; \
     /out/webhook-automation-service/webhook-automation-service --version | \
         grep -Fx "webhook-automation-service version ${WEBHOOK_AUTOMATION_SERVICE_VERSION}"; \
-    grep -Fx 'Release source commit: f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7' \
+    grep -Fx 'Release source commit: 75e77604af8d6aed5cca2ca781917c5f3ea59714' \
         /out/webhook-automation-service/webhook-automation-service-SOURCES.txt; \
     compose_archive=/tmp/compose-executor.gz; \
     compose_release_url="${COMPOSE_EXECUTOR_RELEASE_BASE_URL%/}/v${COMPOSE_EXECUTOR_VERSION}/compose-executor-${COMPOSE_EXECUTOR_VERSION}-linux-amd64.gz"; \
@@ -462,7 +462,7 @@ RUN set -eux; \
     test "$(/out/vsphere-cli-bundle/govc version)" = "govc ${VSPHERE_CLI_BUNDLE_VERSION}"; \
     grep -Fx 'Pinned source commit: a668d9c60399552ea96782b8751c956720a0b8fb' \
         /out/vsphere-cli-bundle/vsphere-cli-bundle-SOURCES.txt >/dev/null; \
-    grep -Fx 'Build Go version: 1.27.4' \
+    grep -Fx 'Build Go version: 1.27.5' \
         /out/vsphere-cli-bundle/vsphere-cli-bundle-SOURCES.txt >/dev/null; \
     grep -Fx "Binary SHA-256: ${GOVC_BINARY_SHA256}" \
         /out/vsphere-cli-bundle/vsphere-cli-bundle-SOURCES.txt >/dev/null; \
@@ -522,7 +522,7 @@ RUN set -eux; \
     install -m 0755 /out/machine-driver-bundle/docker-machine-driver-packet /out/runtime-bin/docker-machine-driver-packet; \
     for ssh_binary in /out/runtime-bin/host-provisioner.real /out/runtime-bin/compose-executor.real; do \
         metadata="$(go version -m "${ssh_binary}")"; \
-        printf '%s\n' "${metadata}" | grep -F "$(printf 'dep\tgolang.org/x/crypto\tv0.59.0\t')" >/dev/null; \
+        printf '%s\n' "${metadata}" | grep -F "$(printf 'dep\tgolang.org/x/crypto\tv0.60.0\t')" >/dev/null; \
     done; \
     cp -a /out/machine-driver-bundle/licenses /out/runtime-licenses/machine-driver-bundle; \
     cp -a /out/catalog-service-licenses /out/runtime-licenses/catalog-service; \
@@ -555,7 +555,7 @@ RUN set -eux; \
         test "${HOST_API_PACKAGE_MODE}" = producer; \
         cp /tmp/host-api-original.tar.gz /out/host-api.tar.gz; \
     fi; \
-    verify-host-api-package /out/host-api.tar.gz "${HOST_API_PACKAGE_ID}" "${HOST_API_BINARY_SHA256}" "${HOST_API_APPLY_SHA256}" "${HOST_API_COMMIT}" 1.27.4 "${HOST_API_VERSION}"
+    verify-host-api-package /out/host-api.tar.gz "${HOST_API_PACKAGE_ID}" "${HOST_API_BINARY_SHA256}" "${HOST_API_APPLY_SHA256}" "${HOST_API_COMMIT}" 1.27.5 "${HOST_API_VERSION}"
 
 RUN set -eux; \
     fetch-server-component "${COMPONENT_ARTIFACT_MODE}" \
@@ -563,7 +563,7 @@ RUN set -eux; \
         "node-agent-${NODE_AGENT_VERSION}.tar.gz" "${NODE_AGENT_ARCHIVE_SHA256}" /out/node-agent.tar.gz; \
     EXPECTED_HOST_API_PRODUCER_VERSION="${HOST_API_VERSION}" \
     verify-agent-package.sh node-agent /out/node-agent.tar.gz "${NODE_AGENT_PACKAGE_ID}" \
-        "${NODE_AGENT_BINARY_SHA256}" "${NODE_AGENT_APPLY_SHA256}" "${NODE_AGENT_COMMIT}" 1.27.4 "${NODE_AGENT_VERSION}"; \
+        "${NODE_AGENT_BINARY_SHA256}" "${NODE_AGENT_APPLY_SHA256}" "${NODE_AGENT_COMMIT}" 1.27.5 "${NODE_AGENT_VERSION}"; \
     fetch-server-component "${COMPONENT_ARTIFACT_MODE}" \
         "${NODE_AGENT_RELEASE_BASE_URL%/}/v${NODE_AGENT_VERSION}/node-agent-${NODE_AGENT_VERSION}-windows-amd64.zip" \
         "node-agent-${NODE_AGENT_VERSION}-windows-amd64.zip" "${NODE_AGENT_WINDOWS_ARCHIVE_SHA256}" /out/node-agent-windows.zip; \
@@ -629,10 +629,10 @@ SH
 FROM ${UBUNTU_SECURITY_IMAGE} AS runtime_security_packages
 
 ARG PCRE2_PACKAGE_VERSION=10.46-1build1+pasturestack.1
-ARG CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.8
+ARG CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.9
 ARG OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8
 ARG UBUNTU_CURRENT_SECURITY_SNAPSHOT=20261203T200000Z
-ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5
+ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.6
 ARG FREETYPE_PACKAGE_VERSION=2.14.2+dfsg-1ubuntu0.2
 ARG LIBPNG_PACKAGE_VERSION=1.6.57-1ubuntu0.1
 ARG BROTLI_PACKAGE_VERSION=1.2.0-3ubuntu0.1
@@ -646,7 +646,7 @@ COPY security/ubuntu-security-approved-records.tsv /build/ubuntu-security-approv
 COPY security/official-brotli.lock.json /build/official-brotli.lock.json
 COPY security/official-apt.lock.json /build/official-apt.lock.json
 ADD --checksum=sha256:9737a6cce092902c6808caee114d2e8179f7b003dbf41ae71fdb96b2c76f2057 \
-    https://security.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35+dfsg-4ubuntu0.4_amd64.deb \
+    https://snapshot.ubuntu.com/ubuntu/20261214T000000Z/pool/main/t/tar/tar_1.35+dfsg-4ubuntu0.4_amd64.deb \
     /tmp/tar.deb
 ADD --checksum=sha256:0de729b8fe0e1c67c04e8e8d5bd6e0420dbd47f75b93f0b71c8e740edc2d5ffc \
     https://security.ubuntu.com/ubuntu/pool/main/a/apt/apt_3.2.1ubuntu0.1_amd64.deb \
@@ -666,17 +666,17 @@ ADD --checksum=sha256:6d7d532b7d0c57639deb3b228f1f0d786cf5305d613ef7df9ba76c776a
 ADD --checksum=sha256:f24a7f7c0428d74e33ea934696987b7336ec0962f212535185f0493792e7536e \
     https://security.ubuntu.com/ubuntu/pool/main/libp/libpng1.6/libpng16-16t64_1.6.57-1ubuntu0.1_amd64.deb \
     /tmp/libpng16.deb
-ADD --checksum=sha256:cb7ec6ccd000de34a320de9362d10f7e07bf4c1603a74a5c47153d2003ad8829 \
-    https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.5_amd64.deb \
+ADD --checksum=sha256:cd8ee7dac0c0df786c34c9e9bf9c51cf555f13b079c1f1e60b4a953a6827ea32 \
+    https://security.ubuntu.com/ubuntu/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.6_amd64.deb \
     /tmp/libdbi-perl.deb
-ADD --checksum=sha256:2c418a61d7165d0cde01d9cb05ae025cc41fc75ef6d3f095996bd045ba0945dc \
-    https://security.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.8_amd64.deb \
+ADD --checksum=sha256:e4b7e372b6c276decd03b2c355ce8793c6565df871f4200f99aee61fb5b4ce6c \
+    https://security.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9_amd64.deb \
     /tmp/curl.deb
-ADD --checksum=sha256:8db913e1fa5a694ca6ba7b828bd18c5204e6853ac07fe7ed9c6e1f94e3444d8e \
-    https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3t64-gnutls_8.18.0-1ubuntu2.8_amd64.deb \
+ADD --checksum=sha256:769cfaf793ab8a6f8c01e12dd5cf77f085719bcfe74e66bbb23eb815ada59cbb \
+    https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3t64-gnutls_8.18.0-1ubuntu2.9_amd64.deb \
     /tmp/libcurl3t64-gnutls.deb
-ADD --checksum=sha256:7c0b37592f83a629cc22f0c98effa176da9edbd6d77b3f38184a9d0ddc5e0266 \
-    https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4t64_8.18.0-1ubuntu2.8_amd64.deb \
+ADD --checksum=sha256:6cdaee677c3c8f56c081ff5dec02130ac63925801c3db3a6ee18b2b47f3d5a43 \
+    https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4t64_8.18.0-1ubuntu2.9_amd64.deb \
     /tmp/libcurl4t64.deb
 RUN set -eux; \
     printf '%s  %s\n' 0de729b8fe0e1c67c04e8e8d5bd6e0420dbd47f75b93f0b71c8e740edc2d5ffc /tmp/apt.deb 94e5d41303265b66af0f8c70ade18bfb77260ad286edee6c8045faddef82b94c /tmp/libapt-pkg7.0.deb | sha256sum -c -; \
@@ -799,27 +799,27 @@ RUN set -eux; \
     cd /out; \
     sha256sum packages/*.deb official-brotli/* official-apt/* tar openssl-runtime.sha256 libdbi-perl-runtime.sha256 freetype-runtime.sha256 libpng-runtime.sha256 > SHA256SUMS
 
-ADD --checksum=sha256:1e4e2e2194a5fb6261d733097117a9df7437211d14bbe05c573c1047ce2b549e https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.43-2ubuntu2.8_amd64.deb /out/official-glibc/libc6.deb
-ADD --checksum=sha256:f890c70313734279294846091b35cfe51d02a462795e86b7768b22535bb2defb https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.43-2ubuntu2.8_amd64.deb /out/official-glibc/libc-bin.deb
-ADD --checksum=sha256:bc4cc8e34b91444100fe7b5e184efbe41bb2fb1cff8bcbcb3f401b8f8a773a61 https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-gconv-modules-extra_2.43-2ubuntu2.8_amd64.deb /out/official-glibc/libc-gconv-modules-extra.deb
+ADD --checksum=sha256:7da449937f888e93ff88cdd94a0025b6093a635fe0ff3627a16cf76c1e907754 https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.43-2ubuntu2.9_amd64.deb /out/official-glibc/libc6.deb
+ADD --checksum=sha256:b8d60b46503630cdef584f0f6b3aa9cbaa8c64fe72c71a324803e8d086e490ad https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.43-2ubuntu2.9_amd64.deb /out/official-glibc/libc-bin.deb
+ADD --checksum=sha256:d7225150d31eb23a1ca2f0d4d3fee35f54cb91b784f6ac2c7d7018b69be48c79 https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-gconv-modules-extra_2.43-2ubuntu2.9_amd64.deb /out/official-glibc/libc-gconv-modules-extra.deb
 
 # Shadow's runtime command surface is removed later, but its package metadata
 # is retained. Install the released Ubuntu fix so raw artifact scans agree.
-ADD --checksum=sha256:f7872da9e12b28f37e33e1d15af77fee4ed3d90798a2cc71a13334256bf86405 https://security.ubuntu.com/ubuntu/pool/main/s/shadow/login.defs_4.17.4-2ubuntu3.1_all.deb /out/official-shadow/login.defs.deb
-ADD --checksum=sha256:95d17d5019481c70000340cb5d7d0cf003dabb519c199a0075f6df7fc1c972fe https://security.ubuntu.com/ubuntu/pool/main/s/shadow/passwd_4.17.4-2ubuntu3.1_amd64.deb /out/official-shadow/passwd.deb
+ADD --checksum=sha256:c30acd71f93b9d48b32cbbfc19838639e06fc375ecddc63a9cac92010576d031 https://security.ubuntu.com/ubuntu/pool/main/s/shadow/login.defs_4.17.4-2ubuntu3.2_all.deb /out/official-shadow/login.defs.deb
+ADD --checksum=sha256:ad891409b350fd1948436d4fb8d81fc01c639e49105bce1cc4a6a5dd39e0f392 https://security.ubuntu.com/ubuntu/pool/main/s/shadow/passwd_4.17.4-2ubuntu3.2_amd64.deb /out/official-shadow/passwd.deb
 
 COPY security/ubuntu-perl-security.lock /build/ubuntu-perl-security.lock
-ADD --checksum=sha256:cd127ebd0f6a375b34d7d2c1dcf8f664781787a9a9ab4d46cb24f5497d0a8ffc \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/libperl5.40_5.40.1-7ubuntu0.5_amd64.deb \
+ADD --checksum=sha256:cc48197d30b6d43389d9dd8ee0d9d5d1bfcc98505bc9973088d8caeaa36fc3e6 \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/libperl5.40_5.40.1-7ubuntu0.7_amd64.deb \
     /out/perl-security-updates/libperl5.40.deb
-ADD --checksum=sha256:11a957575e3c414d88c5bd52af383af0579ebe64c90b7f06b546ad0038fa566e \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.5_amd64.deb \
+ADD --checksum=sha256:7d9e2999c292af7a7eca91e4af2f149a41b4d77c15ea7d146946732019b062d6 \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.7_amd64.deb \
     /out/perl-security-updates/perl.deb
-ADD --checksum=sha256:d369c73b0e959da9c666ed4da00e4f379cc66ce89e63723439ef5b0dfbe06aa8 \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-base_5.40.1-7ubuntu0.5_amd64.deb \
+ADD --checksum=sha256:aebe6bea7aa098fb1ee388859c7a16b22caf4463ee5b969ebaece7fd22cfb0d5 \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-base_5.40.1-7ubuntu0.7_amd64.deb \
     /out/perl-security-updates/perl-base.deb
-ADD --checksum=sha256:a1aeb33af5a038f4972a650e1bfbf349bc2ec6bfd4a894ae74f6ceb824302183 \
-    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-modules-5.40_5.40.1-7ubuntu0.5_all.deb \
+ADD --checksum=sha256:cc4de851220b7224ab61cc4c25a5fc6b59f3626a3af159e168a66c044d33ca50 \
+    https://security.ubuntu.com/ubuntu/pool/main/p/perl/perl-modules-5.40_5.40.1-7ubuntu0.7_all.deb \
     /out/perl-security-updates/perl-modules-5.40.deb
 RUN set -eux; \
     cd /out/perl-security-updates; \
@@ -831,6 +831,32 @@ RUN set -eux; \
       case "$arch" in amd64|all) ;; *) exit 1;; esac; \
       printf '%s\t%s\t%s\t%s\t%s.deb\n' "$package" "$version" "$arch" "$(sha256sum "$package.deb" | cut -d ' ' -f 1)" "$package" >> manifest.tsv; \
     done < /build/ubuntu-perl-security.lock
+
+COPY security/ubuntu-20261226-security.lock /build/ubuntu-20261226-security.lock
+ADD --checksum=sha256:c01f081c344b3b0f3a64e30762403e2ae25b6a7b972a922371bac52a9b7e823a https://security.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu1.1_amd64.deb /out/security-refresh/dpkg.deb
+ADD --checksum=sha256:8a023eac6371ce5e088911eeccf40b185c99b769bb9c44c498d877781cda716d https://security.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16-base_16-20260322-1ubuntu1.1_amd64.deb /out/security-refresh/gcc-16-base.deb
+ADD --checksum=sha256:0547ee4390def44d907d41ccda18869a65087c5c4b72ff994f41bfd176e4115c https://security.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1ubuntu0.26.04.1_all.deb /out/security-refresh/liberror-perl.deb
+ADD --checksum=sha256:39e342ddd5fc554976fd6ef5bd773f4d1cea7d59c347037bd19c48ffa2f8fec6 https://security.ubuntu.com/ubuntu/pool/main/e/expat/libexpat1_2.7.4-1ubuntu0.6_amd64.deb /out/security-refresh/libexpat1.deb
+ADD --checksum=sha256:834fc1d3daaf53ed5dda13a9ac16695f48cc54797557dbb86db90db64e4f7c5e https://security.ubuntu.com/ubuntu/pool/main/g/gcc-16/libgcc-s1_16-20260322-1ubuntu1.1_amd64.deb /out/security-refresh/libgcc-s1.deb
+ADD --checksum=sha256:b86c8ab24f3b09b62f58322baa5e4800ce84b36a72203d117358fccbe73308e0 https://security.ubuntu.com/ubuntu/pool/main/k/krb5/libgssapi-krb5-2_1.22.1-2ubuntu4.4_amd64.deb /out/security-refresh/libgssapi-krb5-2.deb
+ADD --checksum=sha256:74488bb9511e4f6f0e9af71caaab66f8b45f7d5edb770725e6057cd41117fdc8 https://security.ubuntu.com/ubuntu/pool/main/k/krb5/libk5crypto3_1.22.1-2ubuntu4.4_amd64.deb /out/security-refresh/libk5crypto3.deb
+ADD --checksum=sha256:ee7da68d1bfebc6149655a93426259ccb7b8ef0ee3c8a8b883bf2b22d6ebe83f https://security.ubuntu.com/ubuntu/pool/main/k/krb5/libkrb5-3_1.22.1-2ubuntu4.4_amd64.deb /out/security-refresh/libkrb5-3.deb
+ADD --checksum=sha256:9d82b8e581f7cab4ca79a740bef747e199768ea4ab49065f5982255f06738faa https://security.ubuntu.com/ubuntu/pool/main/k/krb5/libkrb5support0_1.22.1-2ubuntu4.4_amd64.deb /out/security-refresh/libkrb5support0.deb
+ADD --checksum=sha256:953103cf9a6b651d729c780ef87b9b795e44fff6f17750479ee4da5283ac79ef https://security.ubuntu.com/ubuntu/pool/main/p/popt/libpopt0_1.19+dfsg-2ubuntu0.26.04.1_amd64.deb /out/security-refresh/libpopt0.deb
+ADD --checksum=sha256:c5ec55659cb6ec16583cc929ec4fe4b2ef179708788120d98f0991745382a0a1 https://security.ubuntu.com/ubuntu/pool/main/g/gcc-16/libstdc++6_16-20260322-1ubuntu1.1_amd64.deb /out/security-refresh/libstdc++6.deb
+ADD --checksum=sha256:12d958379a71fc393867e74934ad9b8ef48dbf0cf6fc52f6ca70543fcbc06697 https://security.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-3ubuntu0.1_amd64.deb /out/security-refresh/libzstd1.deb
+RUN set -eux; \
+    cd /out/security-refresh; \
+    printf 'lock-sha256\t%s\n' "$(sha256sum /build/ubuntu-20261226-security.lock | cut -d ' ' -f 1)" > manifest.tsv; \
+    while IFS='=' read -r package version; do \
+      test "$(dpkg-deb -f "$package.deb" Package)" = "$package"; \
+      test "$(dpkg-deb -f "$package.deb" Version)" = "$version"; \
+      arch=$(dpkg-deb -f "$package.deb" Architecture); \
+      case "$arch" in amd64|all) ;; *) exit 1;; esac; \
+      printf '%s\t%s\t%s\t%s\t%s.deb\n' "$package" "$version" "$arch" "$(sha256sum "$package.deb" | cut -d ' ' -f 1)" "$package" >> manifest.tsv; \
+    done < /build/ubuntu-20261226-security.lock
+
+RUN cd /out && sha256sum security-refresh/*.deb security-refresh/manifest.tsv >> SHA256SUMS
 
 # The immutable bundle was qualified by the released Server551 producer. This
 # builder only derives the legacy PCRE runtime receipt from those exact deb bytes.
@@ -874,11 +900,11 @@ RUN set -eux; \
 
 ARG SOURCE_DATE_EPOCH
 ARG PASTURESTACK_SERVER_REVISION
-ARG PER_HOST_SUBNET_VERSION=0.2.6
-ARG PER_HOST_SUBNET_PRODUCER_COMMIT=05c69dba52ab770062e81a9b60b69408cbe58218
-ARG PER_HOST_SUBNET_ARCHIVE_SHA256=a3a7592582c443f4f36b31c54a0a3c87d5961d664e3604b20acb97dec55725be
-ARG PER_HOST_SUBNET_PROVENANCE_SHA256=272ea108e8d938c352cf47a4fa82e0dab3c81b6f3b181d0d12b71e1469f87edd
-ARG SERVER_RELEASE_TAG=v1.6.618
+ARG PER_HOST_SUBNET_VERSION=0.2.9
+ARG PER_HOST_SUBNET_PRODUCER_COMMIT=62b427cada629e6414e65569e8a70f4e054dbaae
+ARG PER_HOST_SUBNET_ARCHIVE_SHA256=c6e2ca47441c6704a5ffd5f3392826f6ab3a82e8867b20c7c68607da24563383
+ARG PER_HOST_SUBNET_PROVENANCE_SHA256=6327fb3f51884b79e419c695037da74082f33988ab10df62a7ef3cc123788279
+ARG SERVER_RELEASE_TAG=v1.6.619
 ARG API_EXPLORER_RELEASE_TAG=v1.1.22
 ARG API_EXPLORER_ARTIFACT_SHA256=31564c3409313b7f5ce95486f6445f099646957f7c984de3f045245884e5c5f0
 ARG API_EXPLORER_COMMIT=f84aad3e40f4a364aab42273e46767f756fb551f
@@ -886,82 +912,82 @@ ARG ORCHESTRATION_ENGINE_RELEASE_TAG=v0.183.402
 ARG ORCHESTRATION_ENGINE_VERSION=0.183.402
 ARG ENGINE_READONLY_SCHEMA_SHA256=7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233
 ARG ENGINE_RESTRICTED_SCHEMA_SHA256=f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51
-ARG HOST_API_VERSION=0.38.12
-ARG HOST_API_PACKAGE_ID=7283936664b1e1783547a8c80117e8db
-ARG HOST_API_COMMIT=7283936664b1e1783547a8c80117e8db8e4c301c
-ARG HOST_API_ARCHIVE_SHA256=4761c2a9f79f683e11b72c27ccf8416df3b96391cfd918145ea6085fb556044a
-ARG NODE_AGENT_VERSION=0.13.40
-ARG NODE_AGENT_COMMIT=1dbc1de3f7e6e01cbd04ee6bc8f1fa9efc960775
-ARG NODE_AGENT_ARCHIVE_SHA256=f18a8039406fba7bdeba4c8b3fa9c1c7b5cf75b87476b6ca85baf5ef77598708
+ARG HOST_API_VERSION=0.38.13
+ARG HOST_API_PACKAGE_ID=1e455a0da96b5c75602826c3f73e44d2
+ARG HOST_API_COMMIT=1e455a0da96b5c75602826c3f73e44d2c40982c2
+ARG HOST_API_ARCHIVE_SHA256=792d73f54bd74892a5990b929432dd681d0621e63af69a93e859169c5453cc6d
+ARG NODE_AGENT_VERSION=0.13.41
+ARG NODE_AGENT_COMMIT=1bf4755f909202ab1fea8859268e8f5c26abe897
+ARG NODE_AGENT_ARCHIVE_SHA256=fa567fbf2d21962b9c18baa9aeef59baac1e61ed7b2bf0f002b93859d2f2a10f
 ARG UBUNTU_RUNTIME_SECURITY_SNAPSHOT=20261002T000000Z
-ARG CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.8
+ARG CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.9
 ARG OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8
 ARG UBUNTU_CURRENT_SECURITY_SNAPSHOT=20261203T200000Z
-ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5
+ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.6
 ARG FREETYPE_PACKAGE_VERSION=2.14.2+dfsg-1ubuntu0.2
 ARG LIBPNG_PACKAGE_VERSION=1.6.57-1ubuntu0.1
 ARG BROTLI_PACKAGE_VERSION=1.2.0-3ubuntu0.1
 ARG APT_PACKAGE_VERSION=3.2.1ubuntu0.1
 ARG CA_CERTIFICATES_PACKAGE_VERSION=20261130ubuntu0.26.04.1
-ARG GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.8
-ARG GLIBC_RUNTIME_PACKAGE_VERSION=2.43-2ubuntu2.8
-ARG PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.5
+ARG GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.9
+ARG GLIBC_RUNTIME_PACKAGE_VERSION=2.43-2ubuntu2.9
+ARG PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.7
 ARG PCRE2_PACKAGE_VERSION=10.46-1build1+pasturestack.1
-ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/870701255
-ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/870701224
-ARG WEB_CONSOLE_RELEASE_TAG=1.6.253
-ARG WEB_CONSOLE_ARTIFACT_SHA256=6b26313941a2e174403123a475f736d80884e22598f63df7b57001fc9bc9b432
-ARG WEB_CONSOLE_COMMIT=10855b789dddfe74201376b77ec4feec38c77f1d
-ARG WEB_CONSOLE_LOCK_SHA256=f61997f36a5b37562c19ddc5a0b817fe0983823a81c2b0b7a7d3a1380fa3d5c1
-ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=5c908fb8f2fc1fa5e25c2fedba6613e54a4e1d7428d75b971f76a512c9c7a41a
-ARG CATALOG_SERVICE_VERSION=0.20.20
-ARG CATALOG_SERVICE_COMMIT=bced4b96b0c6a0fe7d3db044f5c30a5b33d01172
-ARG CATALOG_SERVICE_ARCHIVE_SHA256=6bce527300205aeb0d589b67f4b38e037be3bdb8e6da5ea04f7357d287eedf6d
-ARG CATALOG_SERVICE_BINARY_SHA256=acf89922925f62ce2ae9333636568f50c7fa6a2dee8b843e68dd8be43d8342b4
-ARG CATALOG_SERVICE_SQLITE_BINARY_SHA256=c7e6c53d2382d7955edaf8b77869d6df3aa9e7cab2b7bf7646080791b3169e16
+ARG WEB_CONSOLE_ASSET_API_URL=https://github.com/PastureStack/web-console/releases/download/1.6.255/web-console-1.6.255.tar.gz
+ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://github.com/PastureStack/web-console/releases/download/1.6.255/web-console-1.6.255-runtime.cdx.json
+ARG WEB_CONSOLE_RELEASE_TAG=1.6.255
+ARG WEB_CONSOLE_ARTIFACT_SHA256=c49c3a8dcb5eda83d14f5aabc2d2ee2f97f0c24c885f08ff2b7c005e022c7cb0
+ARG WEB_CONSOLE_COMMIT=0351220e7194aba0a5dfade5eea573e890d0a5e3
+ARG WEB_CONSOLE_LOCK_SHA256=6eb03b09dada719fe50c14d5eac78d244877b2cda83b3c167e93caa16323e976
+ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=51318596e78018df4082cc7162e6c88b38f21845ec1b52de2879d69d610ccf62
+ARG CATALOG_SERVICE_VERSION=0.20.21
+ARG CATALOG_SERVICE_COMMIT=a3ac73437e8260f25f0bb0bcf39d213eb5161c22
+ARG CATALOG_SERVICE_ARCHIVE_SHA256=dbc2a9a0dfc3ee5f44bd7b0abb7c61a8b921d128f97d1bf1507b53d66db2e798
+ARG CATALOG_SERVICE_BINARY_SHA256=10200ff3e3cc8f9bbe12d35c423f2dab00da224b0b17301799279bfa050b02c7
+ARG CATALOG_SERVICE_SQLITE_BINARY_SHA256=f6248612a57afb067e5458a23c51a6b38d7dca589c93811051ec37558061036d
 ARG CATALOG_SERVICE_LICENSE_SHA256=0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
-ARG AUTHENTICATION_SERVICE_VERSION=0.4.48
-ARG AUTHENTICATION_SERVICE_COMMIT=3f8f08a0ba387990b521095f694537f1f5059094
-ARG AUTHENTICATION_SERVICE_ARCHIVE_SHA256=99e17b267ce3534d31e228438216faf41be84c790f34ac052809034ef3f090a8
-ARG AUTHENTICATION_SERVICE_BINARY_SHA256=57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35
-ARG WEBSOCKET_PROXY_VERSION=0.23.20
-ARG WEBSOCKET_PROXY_COMMIT=7f7423b659bfd9e931922740418527ad144bacfe
-ARG WEBSOCKET_PROXY_ARCHIVE_SHA256=1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735
-ARG WEBSOCKET_PROXY_BINARY_SHA256=19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f
-ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.7
-ARG WEBHOOK_AUTOMATION_SERVICE_COMMIT=f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7
-ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f
-ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256
+ARG AUTHENTICATION_SERVICE_VERSION=0.4.49
+ARG AUTHENTICATION_SERVICE_COMMIT=fb442ba3535301e34823670ad29a185eb6976b86
+ARG AUTHENTICATION_SERVICE_ARCHIVE_SHA256=852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93
+ARG AUTHENTICATION_SERVICE_BINARY_SHA256=0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf
+ARG WEBSOCKET_PROXY_VERSION=0.23.21
+ARG WEBSOCKET_PROXY_COMMIT=76037d7a12335577140a75f0fbab387aebdfec28
+ARG WEBSOCKET_PROXY_ARCHIVE_SHA256=b9e9f047974ea3e54fc6df5828570440f2c381ae551db3cc5723b52ce564448a
+ARG WEBSOCKET_PROXY_BINARY_SHA256=d004f097f171946c758b6108e1755aa8f0bd02bc4ad451ace9d7ed41a2af3dbb
+ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.8
+ARG WEBHOOK_AUTOMATION_SERVICE_COMMIT=75e77604af8d6aed5cca2ca781917c5f3ea59714
+ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=de32ceb01669295b3786316b5521a3201076e40bddbf7a0b7bf2c76ebbd1d367
+ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed
 ARG ORCHESTRATION_ENGINE_ARTIFACT_SHA256=4d78a5de239ed23397653b9c4f0326505be05b3afc0d2c7c918616ebc4f1a6e1
 ARG ORCHESTRATION_ENGINE_COMMIT=33a286c829693f0be99d5f3e1ad4fd9a1c308e1a
-ARG HOST_PROVISIONER_VERSION=0.39.13
-ARG HOST_PROVISIONER_COMMIT=90ff25ab0b9b258f190ecc83726a12cfb60cbd18
-ARG HOST_PROVISIONER_ARCHIVE_SHA256=3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b
-ARG HOST_PROVISIONER_BINARY_SHA256=08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972
-ARG SECRET_DELIVERY_API_VERSION=0.3.5
-ARG SECRET_DELIVERY_API_COMMIT=b97466fd1cfc11253ca8e095a5016a2d44513f6d
-ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492
-ARG SECRET_DELIVERY_API_BINARY_SHA256=8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2
-ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.5
-ARG USAGE_TELEMETRY_AGENT_COMMIT=88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0
-ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9
-ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca
-ARG COMPOSE_EXECUTOR_VERSION=0.14.47
-ARG COMPOSE_EXECUTOR_COMMIT=e67eacd34020110a8b1ab635e24d17e34bcc47ca
-ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797
-ARG COMPOSE_EXECUTOR_BINARY_SHA256=41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140
-ARG VSPHERE_CLI_BUNDLE_VERSION=0.55.5
-ARG VSPHERE_CLI_BUNDLE_COMMIT=2388ea4277ed63f6b05d0a8003cda7f662daa3d9
-ARG VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256=bc3fda8383746c4d9927eb0d91155df5ca43a689668f07bcc4621bf808bb9ec6
-ARG GOVC_BINARY_SHA256=7319102b997d19d3a1571b36485c52fd881a23338dfa0410546719b6d4719784
-ARG MACHINE_DRIVER_BUNDLE_VERSION=0.16.8
-ARG MACHINE_DRIVER_BUNDLE_COMMIT=dd68f951a6c463c5592e2ec743acf62aad85f3c0
-ARG MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256=7889717ae42aec9c924e1a8c5a8c09b6e8242465b517f859440b93767b73f178
-ARG MACHINE_DRIVER_BINARY_SHA256=3d78d962b6aa7f4d5bc1b63a9db703710eed4084bd354b233d62528f49d41116
-ARG PACKET_DRIVER_BINARY_SHA256=0f1bf952c603f05c18970ea46be3fc2481544d0f78015aa98339dee1bbbe8764
+ARG HOST_PROVISIONER_VERSION=0.39.14
+ARG HOST_PROVISIONER_COMMIT=2e2bc040b02df5b0d04f5361eba431ff7466d853
+ARG HOST_PROVISIONER_ARCHIVE_SHA256=aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe
+ARG HOST_PROVISIONER_BINARY_SHA256=6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e
+ARG SECRET_DELIVERY_API_VERSION=0.3.6
+ARG SECRET_DELIVERY_API_COMMIT=43686c681f9e7b5403b01330ba132d88c58fa0c4
+ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=f3373abaad74c1c59bee854120fef7f7d9c7f29e26763f836cbd19942897ab08
+ARG SECRET_DELIVERY_API_BINARY_SHA256=e589fc90ec66868a2b53cd71c8d031ab52e0c5e705e33d6e7135d96b790afffb
+ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.6
+ARG USAGE_TELEMETRY_AGENT_COMMIT=b9f97a20283c57f59c3fdbd51c7020ab8d08159a
+ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=920d9e4f58c663d0bbb64cf87e44e254b4b36b29003bc5eb50255b9a17383f74
+ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=5782b753e4dc7fccc7a3df9faa68535297a453970a128a66d3846d3d0bd6fa6b
+ARG COMPOSE_EXECUTOR_VERSION=0.14.48
+ARG COMPOSE_EXECUTOR_COMMIT=1ebc884c674b13ac44c94ebeadd7f2d59c2b7383
+ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f
+ARG COMPOSE_EXECUTOR_BINARY_SHA256=fd201fc77275dd64bffcb41a7ce2c71c337eb38a21c2ddd3b86a052a6b3ac971
+ARG VSPHERE_CLI_BUNDLE_VERSION=0.55.6
+ARG VSPHERE_CLI_BUNDLE_COMMIT=c62f5d53e9d6b870a595326d99a0a808a9f52872
+ARG VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256=a00764952a3ac4d707aba104673cb44b71f09b881e391473f260540e79785b1e
+ARG GOVC_BINARY_SHA256=585ba65bbbabbb10c2d643a05ac0af3481f52d98e8db9fc5e38de7e8d2167289
+ARG MACHINE_DRIVER_BUNDLE_VERSION=0.16.9
+ARG MACHINE_DRIVER_BUNDLE_COMMIT=868a6d51c65bb465661f534e553ce5f4fdc4146d
+ARG MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256=883cab5bf34859657937d88864cf6bc89257f0b46f79cbc687b6fc6147827b57
+ARG MACHINE_DRIVER_BINARY_SHA256=cafc1dc2ff33c7f55ff4336bd34b4c650ed9789b86ad3b6798daf7ca4f7560aa
+ARG PACKET_DRIVER_BINARY_SHA256=6a28c7ad30b14cd99760d452805b2dd70c8f5e9ba9660aa7c2e9c7d40b553e58
 
 COPY --from=runtime_security_packages /out/ /tmp/pasturestack-runtime-security/
-COPY scripts/install-ubuntu-security-updates.sh security/ubuntu-security-packages.lock security/ubuntu-perl-security.lock security/ubuntu-20261127-security.lock artifacts/verify-pcre2-runtime.sh artifacts/verify-brotli-runtime.sh /tmp/pasturestack-security-input/
+COPY scripts/install-ubuntu-security-updates.sh security/ubuntu-20261226-security.lock security/ubuntu-security-packages.lock security/ubuntu-perl-security.lock security/ubuntu-20261127-security.lock artifacts/verify-pcre2-runtime.sh artifacts/verify-brotli-runtime.sh /tmp/pasturestack-security-input/
 # Keep the official zlib backport active: ldconfig otherwise prefers the old
 # upstream 1.3.2 library, which is affected by USN-8954-1 / CVE-2026-85091.
 # Retain the base image's removed, unused Git DAV/Expat surface after updating.
@@ -1007,6 +1033,9 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
     install -D -m 0644 /tmp/pasturestack-security-input/ubuntu-20261127-security.lock /usr/share/pasturestack/security/ubuntu-20261127-security.lock; \
     sh /tmp/pasturestack-security-input/install-ubuntu-security-updates.sh /usr/share/pasturestack/security/ubuntu-20261127-security.lock /tmp/pasturestack-runtime-security/supplemental-security-updates; \
     install -D -m 0644 supplemental-security-updates/manifest.tsv /usr/share/pasturestack/security/ubuntu-20261127-security-manifest.tsv; \
+    install -D -m 0644 /tmp/pasturestack-security-input/ubuntu-20261226-security.lock /usr/share/pasturestack/security/ubuntu-20261226-security.lock; \
+    sh /tmp/pasturestack-security-input/install-ubuntu-security-updates.sh /usr/share/pasturestack/security/ubuntu-20261226-security.lock /tmp/pasturestack-runtime-security/security-refresh; \
+    install -D -m 0644 security-refresh/manifest.tsv /usr/share/pasturestack/security/ubuntu-20261226-security-manifest.tsv; \
     rm -f /usr/lib/x86_64-linux-gnu/libz.so.1.3.2; \
     ldconfig; \
     test "$(readlink -f /usr/lib/x86_64-linux-gnu/libz.so.1)" = /usr/lib/x86_64-linux-gnu/libz.so.1.3.1; \
@@ -1041,12 +1070,12 @@ RUN --mount=from=ubuntu_security_backports,source=/out,target=/opt/pasturestack/
     for package in login.defs passwd; do \
       archive="official-shadow/${package}.deb"; \
       test "$(dpkg-deb -f "$archive" Package)" = "$package"; \
-      test "$(dpkg-deb -f "$archive" Version)" = '1:4.17.4-2ubuntu3.1'; \
+      test "$(dpkg-deb -f "$archive" Version)" = '1:4.17.4-2ubuntu3.2'; \
     done; \
     DEBIAN_FRONTEND=noninteractive dpkg --install official-shadow/login.defs.deb official-shadow/passwd.deb; \
     test -z "$(dpkg --audit)"; \
     for package in login.defs passwd; do \
-      test "$(dpkg-query -W -f='${Version}' "$package")" = '1:4.17.4-2ubuntu3.1'; \
+      test "$(dpkg-query -W -f='${Version}' "$package")" = '1:4.17.4-2ubuntu3.2'; \
     done; \
     install -D -m 0755 /tmp/pasturestack-security-input/verify-brotli-runtime.sh /usr/local/libexec/pasturestack/verify-brotli-runtime.sh; \
     install -D -m 0644 official-brotli/lock.json /usr/share/pasturestack/security/brotli-official/lock.json; \
@@ -1164,11 +1193,12 @@ COPY --from=release_artifacts --chmod=0755 /out/runtime-bin/ /usr/bin/
 COPY catalog-sources/ /usr/share/pasturestack/catalog-sources/
 COPY --from=release_artifacts /out/runtime-licenses/ /usr/share/licenses/pasturestack/
 COPY --from=release_artifacts /out/orchestration-engine.jar /tmp/orchestration-engine.jar
-COPY --from=release_artifacts /out/host-api.tar.gz /usr/share/cattle/artifacts/host-api-${HOST_API_VERSION}.tar.gz
-COPY --from=release_artifacts /out/node-agent.tar.gz /usr/share/cattle/artifacts/node-agent-${NODE_AGENT_VERSION}.tar.gz
-COPY --from=release_artifacts /out/node-agent-windows.zip /usr/share/cattle/artifacts/node-agent-${NODE_AGENT_VERSION}-windows-amd64.zip
-COPY --from=release_artifacts /out/per-host-subnet.zip /usr/share/cattle/artifacts/per-host-subnet-${PER_HOST_SUBNET_VERSION}-windows-amd64.zip
-COPY --from=release_artifacts /out/machine-driver-bundle.tar.xz /usr/share/cattle/artifacts/machine-driver-bundle-${MACHINE_DRIVER_BUNDLE_VERSION}-linux-amd64.tar.xz
+# The JVM reads these packages as an unprivileged user, including on a fresh install.
+COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/host-api.tar.gz /usr/share/cattle/artifacts/host-api-${HOST_API_VERSION}.tar.gz
+COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/node-agent.tar.gz /usr/share/cattle/artifacts/node-agent-${NODE_AGENT_VERSION}.tar.gz
+COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/node-agent-windows.zip /usr/share/cattle/artifacts/node-agent-${NODE_AGENT_VERSION}-windows-amd64.zip
+COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/per-host-subnet.zip /usr/share/cattle/artifacts/per-host-subnet-${PER_HOST_SUBNET_VERSION}-windows-amd64.zip
+COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/machine-driver-bundle.tar.xz /usr/share/cattle/artifacts/machine-driver-bundle-${MACHINE_DRIVER_BUNDLE_VERSION}-linux-amd64.tar.xz
 COPY --chmod=0755 artifacts/prune-superseded-agent-packages.sh /tmp/prune-superseded-agent-packages.sh
 RUN set -eux; \
     cd /usr/share/cattle/artifacts; \
@@ -1189,6 +1219,12 @@ RUN set -eux; \
     printf 'export DEFAULT_CATTLE_AGENT_PACKAGE_PER_HOST_SUBNET_URL=/usr/share/cattle/artifacts/per-host-subnet-%s-windows-amd64.zip\nexport CATTLE_AGENT_PACKAGE_PER_HOST_SUBNET_URL=/usr/share/cattle/artifacts/per-host-subnet-%s-windows-amd64.zip\n' \
         "${PER_HOST_SUBNET_VERSION}" "${PER_HOST_SUBNET_VERSION}" >> /usr/share/cattle/env_vars; \
     /tmp/prune-superseded-agent-packages.sh /usr/share/cattle/artifacts /usr/share/cattle/env_vars "${HOST_API_VERSION}" "${NODE_AGENT_VERSION}" "${PER_HOST_SUBNET_VERSION}"; \
+    setpriv --reuid=10001 --regid=10001 --clear-groups sh -ec 'for f do test -f "$f"; test ! -L "$f"; test -r "$f"; test ! -w "$f"; test ! -x "$f"; done' sh \
+        "host-api-${HOST_API_VERSION}.tar.gz" \
+        "node-agent-${NODE_AGENT_VERSION}.tar.gz" \
+        "node-agent-${NODE_AGENT_VERSION}-windows-amd64.zip" \
+        "per-host-subnet-${PER_HOST_SUBNET_VERSION}-windows-amd64.zip" \
+        "machine-driver-bundle-${MACHINE_DRIVER_BUNDLE_VERSION}-linux-amd64.tar.xz"; \
     rm -f /tmp/prune-superseded-agent-packages.sh
 COPY --from=console_broker_build --chmod=0755 /out/pasturestack-console-broker /usr/bin/pasturestack-console-broker
 COPY patches/service-auth.json /tmp/pasturestack-server-overlays/schema/service/service-auth.json
@@ -1450,7 +1486,7 @@ RUN set -eux; \
     for component in host-provisioner secret-delivery-api usage-telemetry-agent; do \
         license_dir="/usr/share/licenses/pasturestack/${component}"; \
         test ! -e "${license_dir}/${component}"; \
-        grep -Fx 'Go compiler: 1.27.4' "${license_dir}/SERVER-PRODUCER-SOURCES.txt" >/dev/null; \
+        grep -Fx 'Go compiler: 1.27.5' "${license_dir}/SERVER-PRODUCER-SOURCES.txt" >/dev/null; \
         if test "${component}" != host-provisioner; then \
             for suffix in LICENSES.txt SOURCES.txt THIRD-PARTY-NOTICES.md; do \
                 test -s "${license_dir}/${component}-${suffix}"; \
@@ -1566,7 +1602,7 @@ ENV PASTURESTACK_AUTHENTICATION_SERVICE_VERSION=${AUTHENTICATION_SERVICE_VERSION
 ENV PASTURESTACK_AUTHENTICATION_SERVICE_COMMIT=${AUTHENTICATION_SERVICE_COMMIT}
 ENV PASTURESTACK_AUTHENTICATION_SERVICE_ARCHIVE_SHA256=${AUTHENTICATION_SERVICE_ARCHIVE_SHA256}
 ENV PASTURESTACK_AUTHENTICATION_SERVICE_BINARY_SHA256=${AUTHENTICATION_SERVICE_BINARY_SHA256}
-ENV PASTURESTACK_RUNTIME_GO_VERSION=1.27.4
+ENV PASTURESTACK_RUNTIME_GO_VERSION=1.27.5
 ENV PASTURESTACK_MACHINE_DRIVER_BUNDLE_VERSION=${MACHINE_DRIVER_BUNDLE_VERSION}
 ENV PASTURESTACK_MACHINE_DRIVER_BUNDLE_COMMIT=${MACHINE_DRIVER_BUNDLE_COMMIT}
 ENV PASTURESTACK_MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256=${MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256}
@@ -1577,7 +1613,7 @@ ENV PASTURESTACK_SYSTEM_SECURITY_SNAPSHOT=20261023T000000Z
 ENV PASTURESTACK_SUPPLEMENTAL_SECURITY_SNAPSHOT=20261127T000000Z \
     PASTURESTACK_EXPAT_PACKAGE_VERSION=2.7.4-1ubuntu0.4 \
     PASTURESTACK_KRB5_PACKAGE_VERSION=1.22.1-2ubuntu4.3
-ENV PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.4
+ENV PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.5
 ENV PASTURESTACK_HOST_PROVISIONER_VERSION=${HOST_PROVISIONER_VERSION}
 ENV PASTURESTACK_HOST_PROVISIONER_COMMIT=${HOST_PROVISIONER_COMMIT}
 ENV PASTURESTACK_HOST_PROVISIONER_ARCHIVE_SHA256=${HOST_PROVISIONER_ARCHIVE_SHA256}

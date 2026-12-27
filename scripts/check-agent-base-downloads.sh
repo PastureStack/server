@@ -39,7 +39,7 @@ require_marker agent-base/Dockerfile 'org.opencontainers.image.version="v0.3.11"
 require_marker agent-base/Dockerfile 'COPY ./share-mnt /usr/bin/share-mnt' AGENT_BASE_SHARE_MNT_NOT_CONTEXT_BACKED
 require_marker agent-base/Dockerfile 'COPY ./r /usr/bin/r' AGENT_BASE_NETWORK_HELPER_NOT_CONTEXT_BACKED
 require_marker agent-base/Dockerfile 'COPY ./update-platform-ssl /usr/bin/update-platform-ssl' AGENT_BASE_SSL_SCRIPT_NOT_CONTEXT_BACKED
-require_marker agent-base/Dockerfile 'golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea' AGENT_BASE_GO_COMPILER_NOT_PINNED
+require_marker agent-base/Dockerfile 'golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e' AGENT_BASE_GO_COMPILER_NOT_PINNED
 require_marker agent-base/Dockerfile 'ADD --checksum=sha256:36d502ba53623c50c51fe44f916aeff4c4051b1132aabde2e8982895d0361651 https://codeload.github.com/docker/cli/tar.gz/5457199aa57c45e990c59c89cab5f02b817238d7' AGENT_BASE_DOCKER_CLI_SOURCE_NOT_PINNED
 require_marker agent-base/Dockerfile 'go get golang.org/x/net@v0.62.0' AGENT_BASE_DOCKER_NETWORKING_MODULE_NOT_FIXED
 require_marker agent-base/Dockerfile 'COPY --from=docker_cli /out/docker /usr/bin/docker' AGENT_BASE_DOCKER_BINARY_NOT_BUILT

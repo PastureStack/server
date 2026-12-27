@@ -162,7 +162,7 @@ docker run --rm --network none --entrypoint /bin/bash "$candidate" -ec '
 ' |& tee "$evidence/runtime-tools.txt"
 docker run --rm --network none --entrypoint cat "$candidate" /usr/bin/docker >"$scratch/docker-cli"
 go version -m "$scratch/docker-cli" | tee "$evidence/docker-cli-go-version.txt"
-head -1 "$evidence/docker-cli-go-version.txt" | grep -F 'go1.27.4'
+head -1 "$evidence/docker-cli-go-version.txt" | grep -F 'go1.27.5'
 awk '$1=="dep" && $2=="golang.org/x/net" && $3=="v0.62.0" { found=1 } END { exit !found }' "$evidence/docker-cli-go-version.txt"
 awk '$1=="dep" && $2 ~ /^go[.]opentelemetry[.]io[/]otel($|[/])/ {
         if ($3!="v1.47.0" || NF!=4) exit 1

@@ -9,7 +9,8 @@ def load_review(version):
     # command-line file. New releases require their reviewed record in source.
     registered = {'0.14.45': 'compose-0.14.45-openpgp.json',
                   '0.14.46': 'compose-0.14.46-openpgp.json',
-                  '0.14.47': 'compose-0.14.47-release.json'}
+                  '0.14.47': 'compose-0.14.47-release.json',
+                  '0.14.48': 'compose-0.14.48-local.json'}
     if version not in registered:
         raise ValueError('ComposeReleaseIdentityReviewRequired')
     path = Path(__file__).resolve().parent / 'reviews' / registered[version]

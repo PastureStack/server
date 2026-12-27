@@ -14,7 +14,7 @@ def load(path, name):
     return module
 
 
-GLIBC_VERSION = '2.43-2ubuntu2.7'
+GLIBC_VERSION = '2.43-2ubuntu2.9'
 GLIBC_PACKAGES = ('libc6', 'libc-bin', 'libc-gconv-modules-extra')
 
 
