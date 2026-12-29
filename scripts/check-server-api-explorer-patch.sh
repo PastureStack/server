@@ -617,13 +617,13 @@ for release_host_marker in \
 done
 for release_node_marker in \
     'ARG NODE_AGENT_VERSION=0.13.41' \
-    'ARG NODE_AGENT_COMMIT=1bf4755f909202ab1fea8859268e8f5c26abe897' \
-    'ARG NODE_AGENT_PACKAGE_ID=1bf4755f909202ab1fea8859268e8f5c' \
-    'ARG NODE_AGENT_ARCHIVE_SHA256=fa567fbf2d21962b9c18baa9aeef59baac1e61ed7b2bf0f002b93859d2f2a10f' \
-    'ARG NODE_AGENT_BINARY_SHA256=184c76276c02bfd8883d9ea9b9d6e26d7e1a0574e7a8239e47bfac07fb36bd31' \
+    'ARG NODE_AGENT_COMMIT=c6dc488d63e1e1a0416bbf48c7c15c7b933e4a72' \
+    'ARG NODE_AGENT_PACKAGE_ID=c6dc488d63e1e1a0416bbf48c7c15c7b' \
+    'ARG NODE_AGENT_ARCHIVE_SHA256=8d90011048e8a4c989f6f2bf015cccf071d33f1f4fae92be6424105e0dc043c8' \
+    'ARG NODE_AGENT_BINARY_SHA256=b8b1d0fd144982fe6433a317316138987e160df5b4bfa8709f29b519fb38f11d' \
     'ARG NODE_AGENT_APPLY_SHA256=dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9' \
-    'ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=c762ef94f7f310c9c040c90ea2473539f9d971812f41a320b24e37ff038d125d' \
-    'ARG NODE_AGENT_WINDOWS_BINARY_SHA256=435acb339fa4fab0afa4bb91daebd4a4438a8333c6a886035365a9627c38b24a' \
+    'ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=05120f77d0df7e0699ce48802753023b6dd850ff0692f4e038ddfa5fd676532f' \
+    'ARG NODE_AGENT_WINDOWS_BINARY_SHA256=780986461f85f1f6087ca704c0c722f5a11e242158300e9582abdcf3910fd53b' \
     'ARG NODE_AGENT_WINDOWS_STARTUP_SHA256=e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca'; do
     require_marker "$release_dockerfile" "$release_node_marker" \
         SERVER_NODE_AGENT_PRODUCER_IDENTITY_MISSING
@@ -742,7 +742,7 @@ done
 # Active incremental producer/toolchain contracts are distinct from the historical base patch below.
 for incremental_producer_marker in \
     'ARG HOST_PROVISIONER_VERSION=0.39.14' \
-    'ARG HOST_PROVISIONER_COMMIT=2e2bc040b02df5b0d04f5361eba431ff7466d853' \
+    'ARG HOST_PROVISIONER_COMMIT=e170268295bf53631de7feb87ec4580c24ef0b82' \
     'ARG HOST_PROVISIONER_ARCHIVE_SHA256=aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe' \
     'ARG HOST_PROVISIONER_BINARY_SHA256=6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e' \
     'ARG SECRET_DELIVERY_API_VERSION=0.3.6' \
@@ -760,7 +760,7 @@ for incremental_producer_marker in \
 done
 for incremental_producer_build_marker in \
     'host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.14}' \
-    'host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-2e2bc040b02df5b0d04f5361eba431ff7466d853}' \
+    'host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-e170268295bf53631de7feb87ec4580c24ef0b82}' \
     'host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe}' \
     'host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e}' \
     'secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.6}' \
@@ -979,8 +979,8 @@ for release_proxy_build_marker in \
 done
 for release_webhook_marker in \
     'ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.8' \
-    'ARG WEBHOOK_AUTOMATION_SERVICE_COMMIT=75e77604af8d6aed5cca2ca781917c5f3ea59714' \
-    'ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=de32ceb01669295b3786316b5521a3201076e40bddbf7a0b7bf2c76ebbd1d367' \
+    'ARG WEBHOOK_AUTOMATION_SERVICE_COMMIT=111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3' \
+    'ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=ca23d6da4a2ffe72480c475a069d5b92baf738198feb7f9102fb203f31ad573c' \
     'ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed' \
     'LC_ALL=C sort "${webhook_listing}" | cmp "${webhook_expected}" -' \
     'tar --no-same-owner --no-same-permissions -xJf "${webhook_archive}"' \
@@ -991,8 +991,8 @@ for release_webhook_marker in \
 done
 for release_webhook_build_marker in \
     'webhook_automation_service_version=${WEBHOOK_AUTOMATION_SERVICE_VERSION:-0.10.8}' \
-    'webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-75e77604af8d6aed5cca2ca781917c5f3ea59714}' \
-    'webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-de32ceb01669295b3786316b5521a3201076e40bddbf7a0b7bf2c76ebbd1d367}' \
+    'webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3}' \
+    'webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-ca23d6da4a2ffe72480c475a069d5b92baf738198feb7f9102fb203f31ad573c}' \
     'webhook_automation_service_binary_sha256=${WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256:-824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed}' \
     'WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=${webhook_automation_service_archive_sha256}' \
     '824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed  /usr/bin/webhook-automation-service' \
@@ -1214,7 +1214,7 @@ fi
 for release_auth_marker in \
     'ARG AUTHENTICATION_SERVICE_RELEASE_BASE_URL=https://github.com/PastureStack/authentication-service/releases/download' \
     'ARG AUTHENTICATION_SERVICE_VERSION=0.4.49' \
-    'ARG AUTHENTICATION_SERVICE_COMMIT=fb442ba3535301e34823670ad29a185eb6976b86' \
+    'ARG AUTHENTICATION_SERVICE_COMMIT=e733c9fd56bb368fcaefca47e59c024868adbdb1' \
     'ARG AUTHENTICATION_SERVICE_ARCHIVE_SHA256=852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93' \
     'ARG AUTHENTICATION_SERVICE_BINARY_SHA256=0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf' \
     'Authentication Service archive may not contain links' \
@@ -1226,7 +1226,7 @@ for release_auth_marker in \
 done
 for release_auth_build_marker in \
     'authentication_service_version=${AUTHENTICATION_SERVICE_VERSION:-0.4.49}' \
-    'authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-fb442ba3535301e34823670ad29a185eb6976b86}' \
+    'authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-e733c9fd56bb368fcaefca47e59c024868adbdb1}' \
     'authentication_service_archive_sha256=${AUTHENTICATION_SERVICE_ARCHIVE_SHA256:-852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93}' \
     'authentication_service_binary_sha256=${AUTHENTICATION_SERVICE_BINARY_SHA256:-0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf}' \
     '--build-arg "AUTHENTICATION_SERVICE_VERSION=${authentication_service_version}"' \

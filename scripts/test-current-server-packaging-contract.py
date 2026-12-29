@@ -149,7 +149,7 @@ INCREMENTAL_CONTRACTS = [
         "server/Dockerfile.web-compose-release",
         [
             "ARG HOST_PROVISIONER_VERSION=0.39.14",
-            "ARG HOST_PROVISIONER_COMMIT=2e2bc040b02df5b0d04f5361eba431ff7466d853",
+            "ARG HOST_PROVISIONER_COMMIT=e170268295bf53631de7feb87ec4580c24ef0b82",
             "ARG HOST_PROVISIONER_ARCHIVE_SHA256=aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe",
             "ARG HOST_PROVISIONER_BINARY_SHA256=6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e",
             "ARG SECRET_DELIVERY_API_VERSION=0.3.6",
@@ -169,7 +169,7 @@ INCREMENTAL_CONTRACTS = [
         "server/build-api-explorer-patch-image.sh",
         [
             "host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.14}",
-            "host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-2e2bc040b02df5b0d04f5361eba431ff7466d853}",
+            "host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-e170268295bf53631de7feb87ec4580c24ef0b82}",
             "host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe}",
             "host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e}",
             "secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.6}",
@@ -938,7 +938,7 @@ class Tests(unittest.TestCase):
         "AUTHENTICATION_SERVICE",
         "authentication_service",
         "0.4.49",
-        "fb442ba3535301e34823670ad29a185eb6976b86",
+        "e733c9fd56bb368fcaefca47e59c024868adbdb1",
         "852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93",
         "0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf"
     ],
@@ -954,8 +954,8 @@ class Tests(unittest.TestCase):
         "WEBHOOK_AUTOMATION_SERVICE",
         "webhook_automation_service",
         "0.10.8",
-        "75e77604af8d6aed5cca2ca781917c5f3ea59714",
-        "de32ceb01669295b3786316b5521a3201076e40bddbf7a0b7bf2c76ebbd1d367",
+        "111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3",
+        "ca23d6da4a2ffe72480c475a069d5b92baf738198feb7f9102fb203f31ad573c",
         "824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed"
     ],
     [
@@ -1133,13 +1133,13 @@ class Tests(unittest.TestCase):
             'HOST_API_BINARY_SHA256': '4ff61a317ba9b6be85e2d786f5d2702aedb50d3c93388734f7d74eba72d03a26',
             'HOST_API_APPLY_SHA256': '8a21f63099832afb571755011bbcf8d97710994a50c419b20700cbc31efced0f',
             'NODE_AGENT_VERSION': '0.13.41',
-            'NODE_AGENT_COMMIT': '1bf4755f909202ab1fea8859268e8f5c26abe897',
-            'NODE_AGENT_PACKAGE_ID': '1bf4755f909202ab1fea8859268e8f5c',
-            'NODE_AGENT_ARCHIVE_SHA256': 'fa567fbf2d21962b9c18baa9aeef59baac1e61ed7b2bf0f002b93859d2f2a10f',
-            'NODE_AGENT_BINARY_SHA256': '184c76276c02bfd8883d9ea9b9d6e26d7e1a0574e7a8239e47bfac07fb36bd31',
+            'NODE_AGENT_COMMIT': 'c6dc488d63e1e1a0416bbf48c7c15c7b933e4a72',
+            'NODE_AGENT_PACKAGE_ID': 'c6dc488d63e1e1a0416bbf48c7c15c7b',
+            'NODE_AGENT_ARCHIVE_SHA256': '8d90011048e8a4c989f6f2bf015cccf071d33f1f4fae92be6424105e0dc043c8',
+            'NODE_AGENT_BINARY_SHA256': 'b8b1d0fd144982fe6433a317316138987e160df5b4bfa8709f29b519fb38f11d',
             'NODE_AGENT_APPLY_SHA256': 'dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9',
-            'NODE_AGENT_WINDOWS_ARCHIVE_SHA256': 'c762ef94f7f310c9c040c90ea2473539f9d971812f41a320b24e37ff038d125d',
-            'NODE_AGENT_WINDOWS_BINARY_SHA256': '435acb339fa4fab0afa4bb91daebd4a4438a8333c6a886035365a9627c38b24a',
+            'NODE_AGENT_WINDOWS_ARCHIVE_SHA256': '05120f77d0df7e0699ce48802753023b6dd850ff0692f4e038ddfa5fd676532f',
+            'NODE_AGENT_WINDOWS_BINARY_SHA256': '780986461f85f1f6087ca704c0c722f5a11e242158300e9582abdcf3910fd53b',
             'NODE_AGENT_WINDOWS_STARTUP_SHA256': 'e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca',
         }
         repeated = {'HOST_API_VERSION', 'HOST_API_COMMIT', 'HOST_API_PACKAGE_ID',

@@ -37,13 +37,13 @@ host_api_apply_sha256=${HOST_API_APPLY_SHA256:-8a21f63099832afb571755011bbcf8d97
 host_api_commit=${HOST_API_COMMIT:-1e455a0da96b5c75602826c3f73e44d2c40982c2}
 node_agent_version=${NODE_AGENT_VERSION:-0.13.41}
 node_agent_release_base_url=${NODE_AGENT_RELEASE_BASE_URL:-https://github.com/PastureStack/node-agent/releases/download}
-node_agent_commit=${NODE_AGENT_COMMIT:-1bf4755f909202ab1fea8859268e8f5c26abe897}
+node_agent_commit=${NODE_AGENT_COMMIT:-c6dc488d63e1e1a0416bbf48c7c15c7b933e4a72}
 node_agent_package_id=${NODE_AGENT_PACKAGE_ID:-${node_agent_commit:0:32}}
-node_agent_archive_sha256=${NODE_AGENT_ARCHIVE_SHA256:-fa567fbf2d21962b9c18baa9aeef59baac1e61ed7b2bf0f002b93859d2f2a10f}
-node_agent_binary_sha256=${NODE_AGENT_BINARY_SHA256:-184c76276c02bfd8883d9ea9b9d6e26d7e1a0574e7a8239e47bfac07fb36bd31}
+node_agent_archive_sha256=${NODE_AGENT_ARCHIVE_SHA256:-8d90011048e8a4c989f6f2bf015cccf071d33f1f4fae92be6424105e0dc043c8}
+node_agent_binary_sha256=${NODE_AGENT_BINARY_SHA256:-b8b1d0fd144982fe6433a317316138987e160df5b4bfa8709f29b519fb38f11d}
 node_agent_apply_sha256=${NODE_AGENT_APPLY_SHA256:-dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9}
-node_agent_windows_archive_sha256=${NODE_AGENT_WINDOWS_ARCHIVE_SHA256:-c762ef94f7f310c9c040c90ea2473539f9d971812f41a320b24e37ff038d125d}
-node_agent_windows_binary_sha256=${NODE_AGENT_WINDOWS_BINARY_SHA256:-435acb339fa4fab0afa4bb91daebd4a4438a8333c6a886035365a9627c38b24a}
+node_agent_windows_archive_sha256=${NODE_AGENT_WINDOWS_ARCHIVE_SHA256:-05120f77d0df7e0699ce48802753023b6dd850ff0692f4e038ddfa5fd676532f}
+node_agent_windows_binary_sha256=${NODE_AGENT_WINDOWS_BINARY_SHA256:-780986461f85f1f6087ca704c0c722f5a11e242158300e9582abdcf3910fd53b}
 node_agent_windows_startup_sha256=${NODE_AGENT_WINDOWS_STARTUP_SHA256:-e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca}
 per_host_subnet_version=${PER_HOST_SUBNET_VERSION:-0.2.9}
 per_host_subnet_release_base_url=${PER_HOST_SUBNET_RELEASE_BASE_URL:-https://github.com/PastureStack/per-host-subnet/releases/download}
@@ -82,7 +82,7 @@ catalog_service_sqlite_binary_sha256=${CATALOG_SERVICE_SQLITE_BINARY_SHA256:-f62
 catalog_service_license_sha256=${CATALOG_SERVICE_LICENSE_SHA256:-0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594}
 authentication_service_release_base_url=${AUTHENTICATION_SERVICE_RELEASE_BASE_URL:-https://github.com/PastureStack/authentication-service/releases/download}
 authentication_service_version=${AUTHENTICATION_SERVICE_VERSION:-0.4.49}
-authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-fb442ba3535301e34823670ad29a185eb6976b86}
+authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-e733c9fd56bb368fcaefca47e59c024868adbdb1}
 authentication_service_archive_sha256=${AUTHENTICATION_SERVICE_ARCHIVE_SHA256:-852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93}
 authentication_service_binary_sha256=${AUTHENTICATION_SERVICE_BINARY_SHA256:-0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf}
 websocket_proxy_release_base_url=${WEBSOCKET_PROXY_RELEASE_BASE_URL:-https://github.com/PastureStack/websocket-proxy/releases/download}
@@ -92,8 +92,8 @@ websocket_proxy_archive_sha256=${WEBSOCKET_PROXY_ARCHIVE_SHA256:-b9e9f047974ea3e
 websocket_proxy_binary_sha256=${WEBSOCKET_PROXY_BINARY_SHA256:-d004f097f171946c758b6108e1755aa8f0bd02bc4ad451ace9d7ed41a2af3dbb}
 webhook_automation_service_release_base_url=${WEBHOOK_AUTOMATION_SERVICE_RELEASE_BASE_URL:-https://github.com/PastureStack/webhook-automation-service/releases/download}
 webhook_automation_service_version=${WEBHOOK_AUTOMATION_SERVICE_VERSION:-0.10.8}
-webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-75e77604af8d6aed5cca2ca781917c5f3ea59714}
-webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-de32ceb01669295b3786316b5521a3201076e40bddbf7a0b7bf2c76ebbd1d367}
+webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3}
+webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-ca23d6da4a2ffe72480c475a069d5b92baf738198feb7f9102fb203f31ad573c}
 webhook_automation_service_binary_sha256=${WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256:-824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed}
 compose_executor_release_base_url=${COMPOSE_EXECUTOR_RELEASE_BASE_URL:-https://github.com/PastureStack/compose-cli/releases/download}
 compose_executor_asset_api_url=${COMPOSE_EXECUTOR_ASSET_API_URL:-https://github.com/PastureStack/compose-cli/releases/download/v0.14.48/compose-executor-0.14.48-linux-amd64.gz}
@@ -119,7 +119,7 @@ vsphere_cli_bundle_archive_sha256=${VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256:-a00764952
 govc_binary_sha256=${GOVC_BINARY_SHA256:-585ba65bbbabbb10c2d643a05ac0af3481f52d98e8db9fc5e38de7e8d2167289}
 host_provisioner_release_base_url=${HOST_PROVISIONER_RELEASE_BASE_URL:-https://github.com/PastureStack/host-provisioner/releases/download}
 host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.14}
-host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-2e2bc040b02df5b0d04f5361eba431ff7466d853}
+host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-e170268295bf53631de7feb87ec4580c24ef0b82}
 host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe}
 host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e}
 secret_delivery_api_release_base_url=${SECRET_DELIVERY_API_RELEASE_BASE_URL:-https://github.com/PastureStack/secret-delivery-api/releases/download}
@@ -944,7 +944,7 @@ EOF
     /usr/bin/usage-telemetry-agent --version | grep -F "0.4.6" >/dev/null
     /usr/bin/webhook-automation-service --version | grep -F "0.10.8" >/dev/null
     test "$(readlink -f /usr/bin/webhook-service)" = /usr/bin/webhook-automation-service
-    grep -Fx "Release source commit: 75e77604af8d6aed5cca2ca781917c5f3ea59714" \
+    grep -Fx "Release source commit: 111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3" \
         /usr/share/licenses/pasturestack/webhook-automation-service/webhook-automation-service-SOURCES.txt >/dev/null
     test "$(/usr/bin/govc version)" = "govc ${PASTURESTACK_VSPHERE_CLI_BUNDLE_VERSION}"
     test "$(/usr/bin/docker-machine version)" = "docker-machine version ${PASTURESTACK_MACHINE_DRIVER_BUNDLE_VERSION}, build 95d190cb"
