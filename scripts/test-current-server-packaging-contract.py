@@ -40,16 +40,16 @@ LB_RUNTIME_MARKERS = [
 PUBLISHED_508 = 'Server `v1.6.508` 已正式發布，封裝 Web Console `1.6.171`。'
 STALE_508_CANDIDATE = 'Server `v1.6.508` candidate packages Web Console `1.6.171`'
 COMPATIBILITY_CODE = 'SERVER_CREATE_RESPONSE_ORDER_COMPATIBILITY_MISSING'
-WEB_SHA = '6b26313941a2e174403123a475f736d80884e22598f63df7b57001fc9bc9b432'
-WEB_SOURCE = '10855b789dddfe74201376b77ec4feec38c77f1d'
-WEB_SBOM_SHA = '5c908fb8f2fc1fa5e25c2fedba6613e54a4e1d7428d75b971f76a512c9c7a41a'
-WEB_LOCK_SHA = 'f61997f36a5b37562c19ddc5a0b817fe0983823a81c2b0b7a7d3a1380fa3d5c1'
+WEB_SHA = 'c49c3a8dcb5eda83d14f5aabc2d2ee2f97f0c24c885f08ff2b7c005e022c7cb0'
+WEB_SOURCE = '0351220e7194aba0a5dfade5eea573e890d0a5e3'
+WEB_SBOM_SHA = '51318596e78018df4082cc7162e6c88b38f21845ec1b52de2879d69d610ccf62'
+WEB_LOCK_SHA = '6eb03b09dada719fe50c14d5eac78d244877b2cda83b3c167e93caa16323e976'
 CATALOG_COMMIT = 'e7aa3a4f91be9b88f2d62ebdbdd89483b2bab8cb'
 ENGINE_SHA = '4d78a5de239ed23397653b9c4f0326505be05b3afc0d2c7c918616ebc4f1a6e1'
 ENGINE_SOURCE = '33a286c829693f0be99d5f3e1ad4fd9a1c308e1a'
 OLD_COORDINATES = {
-    'v1.6.618': 'v1.6.521',
-    '1.6.253': '1.6.181',
+    'v1.6.619': 'v1.6.521',
+    '1.6.255': '1.6.181',
     WEB_SHA: '9199681f2c4311f3fbe8727fcf0f6fa136c9bafe9fbe9d13878c55df442a7a03',
     WEB_SOURCE: '7f2bdad0c90a3241693c2ddd4475202ababba550',
     CATALOG_COMMIT: '7670ffd81d5f0b5570197fb03c7e55b46da45bf3',
@@ -58,11 +58,11 @@ OLD_COORDINATES = {
 # Published521 component values remain mutation controls.
 # Component coordinates do not establish Server artifact/runtime acceptance.
 CATALOG_FIELDS = (
-    ('VERSION', 'version', '0.20.20'),
-    ('COMMIT', 'commit', 'bced4b96b0c6a0fe7d3db044f5c30a5b33d01172'),
-    ('ARCHIVE_SHA256', 'archive_sha256', '6bce527300205aeb0d589b67f4b38e037be3bdb8e6da5ea04f7357d287eedf6d'),
-    ('BINARY_SHA256', 'binary_sha256', 'acf89922925f62ce2ae9333636568f50c7fa6a2dee8b843e68dd8be43d8342b4'),
-    ('SQLITE_BINARY_SHA256', 'sqlite_binary_sha256', 'c7e6c53d2382d7955edaf8b77869d6df3aa9e7cab2b7bf7646080791b3169e16'),
+    ('VERSION', 'version', '0.20.21'),
+    ('COMMIT', 'commit', 'a3ac73437e8260f25f0bb0bcf39d213eb5161c22'),
+    ('ARCHIVE_SHA256', 'archive_sha256', 'dbc2a9a0dfc3ee5f44bd7b0abb7c61a8b921d128f97d1bf1507b53d66db2e798'),
+    ('BINARY_SHA256', 'binary_sha256', '10200ff3e3cc8f9bbe12d35c423f2dab00da224b0b17301799279bfa050b02c7'),
+    ('SQLITE_BINARY_SHA256', 'sqlite_binary_sha256', 'f6248612a57afb067e5458a23c51a6b38d7dca589c93811051ec37558061036d'),
     ('LICENSE_SHA256', 'license_sha256', '0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594'),
 )
 LEGACY_ENGINE_COORDINATES = {
@@ -72,23 +72,23 @@ LEGACY_ENGINE_COORDINATES = {
 }
 EXPECTED = {
     COMPATIBILITY_CODE: (COMPATIBILITY, PUBLISHED_508),
-    'SERVER_INCREMENTAL_RELEASE_DEFAULT_MISSING': (DOCKER, 'ARG SERVER_RELEASE_TAG=v1.6.618'),
+    'SERVER_INCREMENTAL_RELEASE_DEFAULT_MISSING': (DOCKER, 'ARG SERVER_RELEASE_TAG=v1.6.619'),
     'SERVER_INCREMENTAL_RELEASE_VERSION_MISSING': (DOCKER, 'org.opencontainers.image.version="${SERVER_RELEASE_TAG}"'),
     'SERVER_INCREMENTAL_RELEASE_RUNTIME_VERSION_MISSING': (DOCKER, 'ENV CATTLE_RANCHER_SERVER_VERSION=${SERVER_RELEASE_TAG}'),
-    'SERVER_INCREMENTAL_WEB_CONSOLE_VERSION_MISSING': (DOCKER, 'ARG WEB_CONSOLE_RELEASE_TAG=1.6.253'),
-    'SERVER_INCREMENTAL_WEB_CONSOLE_ARTIFACT_MISSING': (DOCKER, 'ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.253.tar.gz'),
+    'SERVER_INCREMENTAL_WEB_CONSOLE_VERSION_MISSING': (DOCKER, 'ARG WEB_CONSOLE_RELEASE_TAG=1.6.255'),
+    'SERVER_INCREMENTAL_WEB_CONSOLE_ARTIFACT_MISSING': (DOCKER, 'ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.255.tar.gz'),
     'SERVER_INCREMENTAL_WEB_CONSOLE_HASH_MISSING': (DOCKER, 'ARG WEB_CONSOLE_ARTIFACT_SHA256=' + WEB_SHA),
     'SERVER_INCREMENTAL_WEB_CONSOLE_COMMIT_MISSING': (DOCKER, 'ARG WEB_CONSOLE_COMMIT=' + WEB_SOURCE),
     'SERVER_INCREMENTAL_WEB_CONSOLE_LOCK_HASH_MISSING': (DOCKER, 'ARG WEB_CONSOLE_LOCK_SHA256=' + WEB_LOCK_SHA),
     'SERVER_INCREMENTAL_WEB_CONSOLE_SBOM_HASH_MISSING': (DOCKER, 'ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=' + WEB_SBOM_SHA),
     'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_COMMIT_MISSING': (BUILD, 'web_console_commit=${WEB_CONSOLE_COMMIT:-' + WEB_SOURCE + '}'),
-    'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_VERSION_MISSING': (BUILD, 'web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.253}'),
-    'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_ARTIFACT_MISSING': (BUILD, 'web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.253.tar.gz}'),
+    'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_VERSION_MISSING': (BUILD, 'web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.255}'),
+    'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_ARTIFACT_MISSING': (BUILD, 'web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.255.tar.gz}'),
     'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_HASH_MISSING': (BUILD, 'web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-' + WEB_SHA + '}'),
     'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_LOCK_HASH_MISSING': (BUILD, 'web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-' + WEB_LOCK_SHA + '}'),
     'SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_SBOM_HASH_MISSING': (BUILD, 'web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-' + WEB_SBOM_SHA + '}'),
-    'SERVER_INCREMENTAL_RELEASE_BUILD_VERSION_MISSING': (BUILD, 'image=${IMAGE:-pasturestack-validation/server:v1.6.618}'),
-    'SERVER_INCREMENTAL_RELEASE_BUILD_DEFAULT_MISSING': (BUILD, 'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.618}'),
+    'SERVER_INCREMENTAL_RELEASE_BUILD_VERSION_MISSING': (BUILD, 'image=${IMAGE:-pasturestack-validation/server:v1.6.619}'),
+    'SERVER_INCREMENTAL_RELEASE_BUILD_DEFAULT_MISSING': (BUILD, 'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.619}'),
     'SERVER_INCREMENTAL_RELEASE_BUILD_RUNTIME_VERSION_MISSING': (BUILD, 'CATTLE_RANCHER_SERVER_VERSION="${server_release_tag}"'),
     'SERVER_WEB_CONSOLE_RUNTIME_VERSION_GATE_MISSING': (BUILD, 'test "$(cat "${web_root}/VERSION.txt")" = "${WEB_CONSOLE_RELEASE_TAG}"'),
     'SERVER_VOLUME_NATIVE_READ_ONLY_BUILD_GATE_MISSING': (DOCKER, 'grep -F \'"volume.isNative" : "r"\' >/dev/null'),
@@ -148,42 +148,42 @@ INCREMENTAL_CONTRACTS = [
         "incremental_producer_marker",
         "server/Dockerfile.web-compose-release",
         [
-            "ARG HOST_PROVISIONER_VERSION=0.39.13",
-            "ARG HOST_PROVISIONER_COMMIT=90ff25ab0b9b258f190ecc83726a12cfb60cbd18",
-            "ARG HOST_PROVISIONER_ARCHIVE_SHA256=3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b",
-            "ARG HOST_PROVISIONER_BINARY_SHA256=08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972",
-            "ARG SECRET_DELIVERY_API_VERSION=0.3.5",
-            "ARG SECRET_DELIVERY_API_COMMIT=b97466fd1cfc11253ca8e095a5016a2d44513f6d",
-            "ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492",
-            "ARG SECRET_DELIVERY_API_BINARY_SHA256=8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2",
-            "ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.5",
-            "ARG USAGE_TELEMETRY_AGENT_COMMIT=88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0",
-            "ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9",
-            "ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca",
-            "ARG COMPOSE_EXECUTOR_COMMIT=e67eacd34020110a8b1ab635e24d17e34bcc47ca",
-            "ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797"
+            "ARG HOST_PROVISIONER_VERSION=0.39.14",
+            "ARG HOST_PROVISIONER_COMMIT=e170268295bf53631de7feb87ec4580c24ef0b82",
+            "ARG HOST_PROVISIONER_ARCHIVE_SHA256=aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe",
+            "ARG HOST_PROVISIONER_BINARY_SHA256=6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e",
+            "ARG SECRET_DELIVERY_API_VERSION=0.3.6",
+            "ARG SECRET_DELIVERY_API_COMMIT=43686c681f9e7b5403b01330ba132d88c58fa0c4",
+            "ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=f3373abaad74c1c59bee854120fef7f7d9c7f29e26763f836cbd19942897ab08",
+            "ARG SECRET_DELIVERY_API_BINARY_SHA256=e589fc90ec66868a2b53cd71c8d031ab52e0c5e705e33d6e7135d96b790afffb",
+            "ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.6",
+            "ARG USAGE_TELEMETRY_AGENT_COMMIT=b9f97a20283c57f59c3fdbd51c7020ab8d08159a",
+            "ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=920d9e4f58c663d0bbb64cf87e44e254b4b36b29003bc5eb50255b9a17383f74",
+            "ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=5782b753e4dc7fccc7a3df9faa68535297a453970a128a66d3846d3d0bd6fa6b",
+            "ARG COMPOSE_EXECUTOR_COMMIT=1ebc884c674b13ac44c94ebeadd7f2d59c2b7383",
+            "ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f"
         ]
     ],
     [
         "incremental_producer_build_marker",
         "server/build-api-explorer-patch-image.sh",
         [
-            "host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.13}",
-            "host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-90ff25ab0b9b258f190ecc83726a12cfb60cbd18}",
-            "host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b}",
-            "host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972}",
-            "secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.5}",
-            "secret_delivery_api_commit=${SECRET_DELIVERY_API_COMMIT:-b97466fd1cfc11253ca8e095a5016a2d44513f6d}",
-            "secret_delivery_api_archive_sha256=${SECRET_DELIVERY_API_ARCHIVE_SHA256:-9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492}",
-            "secret_delivery_api_binary_sha256=${SECRET_DELIVERY_API_BINARY_SHA256:-8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2}",
-            "usage_telemetry_agent_version=${USAGE_TELEMETRY_AGENT_VERSION:-0.4.5}",
-            "usage_telemetry_agent_commit=${USAGE_TELEMETRY_AGENT_COMMIT:-88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0}",
-            "usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9}",
-            "usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}",
-            "compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.47}",
-            "compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-e67eacd34020110a8b1ab635e24d17e34bcc47ca}",
-            "compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797}",
-            "compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140}"
+            "host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.14}",
+            "host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-e170268295bf53631de7feb87ec4580c24ef0b82}",
+            "host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe}",
+            "host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e}",
+            "secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.6}",
+            "secret_delivery_api_commit=${SECRET_DELIVERY_API_COMMIT:-43686c681f9e7b5403b01330ba132d88c58fa0c4}",
+            "secret_delivery_api_archive_sha256=${SECRET_DELIVERY_API_ARCHIVE_SHA256:-f3373abaad74c1c59bee854120fef7f7d9c7f29e26763f836cbd19942897ab08}",
+            "secret_delivery_api_binary_sha256=${SECRET_DELIVERY_API_BINARY_SHA256:-e589fc90ec66868a2b53cd71c8d031ab52e0c5e705e33d6e7135d96b790afffb}",
+            "usage_telemetry_agent_version=${USAGE_TELEMETRY_AGENT_VERSION:-0.4.6}",
+            "usage_telemetry_agent_commit=${USAGE_TELEMETRY_AGENT_COMMIT:-b9f97a20283c57f59c3fdbd51c7020ab8d08159a}",
+            "usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-920d9e4f58c663d0bbb64cf87e44e254b4b36b29003bc5eb50255b9a17383f74}",
+            "usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-5782b753e4dc7fccc7a3df9faa68535297a453970a128a66d3846d3d0bd6fa6b}",
+            "compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.48}",
+            "compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-1ebc884c674b13ac44c94ebeadd7f2d59c2b7383}",
+            "compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f}",
+            "compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-fd201fc77275dd64bffcb41a7ce2c71c337eb38a21c2ddd3b86a052a6b3ac971}"
         ]
     ],
     [
@@ -210,7 +210,7 @@ INCREMENTAL_CONTRACTS = [
             "/usr/bin/usage-telemetry-agent --version | grep -F \"usage-telemetry-agent ${USAGE_TELEMETRY_AGENT_VERSION} (\" >/dev/null;",
             "test \"$(readlink -f /usr/bin/telemetry)\" = /usr/bin/usage-telemetry-agent;",
             "test ! -e \"${license_dir}/${component}\";",
-            "grep -Fx 'Go compiler: 1.27.4' \"${license_dir}/SERVER-PRODUCER-SOURCES.txt\" >/dev/null;",
+            "grep -Fx 'Go compiler: 1.27.5' \"${license_dir}/SERVER-PRODUCER-SOURCES.txt\" >/dev/null;",
             "test -s \"${license_dir}/${component}-${suffix}\";",
             "test -s /usr/share/licenses/pasturestack/usage-telemetry-agent/usage-telemetry-agent-PRIVACY.md;"
         ]
@@ -219,11 +219,11 @@ INCREMENTAL_CONTRACTS = [
         "incremental_go_marker",
         "server/Dockerfile.web-compose-release",
         [
-            "ARG ARTIFACT_HELPER_IMAGE=golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
-            "test \"$(go version | awk '{print $3}')\" = go1.27.4;",
-            "test \"$(go version -m /out/pasturestack-console-broker | awk 'NR==1 {print $2}')\" = go1.27.4;",
-            "ENV PASTURESTACK_RUNTIME_GO_VERSION=1.27.4",
-            "ENV PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.4",
+            "ARG ARTIFACT_HELPER_IMAGE=golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e",
+            "test \"$(go version | awk '{print $3}')\" = go1.27.5;",
+            "test \"$(go version -m /out/pasturestack-console-broker | awk 'NR==1 {print $2}')\" = go1.27.5;",
+            "ENV PASTURESTACK_RUNTIME_GO_VERSION=1.27.5",
+            "ENV PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.5",
             "ARG ENGINE_READONLY_SCHEMA_SHA256=7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233",
             "ARG ENGINE_RESTRICTED_SCHEMA_SHA256=f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51"
         ]
@@ -232,13 +232,13 @@ INCREMENTAL_CONTRACTS = [
         "incremental_go_build_marker",
         "server/build-api-explorer-patch-image.sh",
         [
-            "PASTURESTACK_RUNTIME_GO_VERSION=1.27.4",
-            "PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.4",
+            "PASTURESTACK_RUNTIME_GO_VERSION=1.27.5",
+            "PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.5",
             "test -x /usr/bin/pasturestack-console-broker",
-            "grep -aF \"go1.27.4\" /usr/bin/pasturestack-console-broker >/dev/null",
-            "console_broker_go=1.27.4",
-            "grep -aF \"go1.27.4\" \"${binary}\" >/dev/null",
-            "runtime_go=1.27.4",
+            "grep -aF \"go1.27.5\" /usr/bin/pasturestack-console-broker >/dev/null",
+            "console_broker_go=1.27.5",
+            "grep -aF \"go1.27.5\" \"${binary}\" >/dev/null",
+            "runtime_go=1.27.5",
             "engine_readonly_schema_sha256=${ENGINE_READONLY_SCHEMA_SHA256:-7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233}",
             "engine_restricted_schema_sha256=${ENGINE_RESTRICTED_SCHEMA_SHA256:-f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51}"
         ]
@@ -615,15 +615,15 @@ def verify(files, gate=GATE):
                 pipeline = r'(?:^|[;\n])\s*' + re.escape(marker) + r'(?=\s*(?:;|\n|$))'
                 if len(re.findall(pipeline, source)) != 1:
                     raise AssertionError('CURRENT_CATALOG_HASH_BYPASS')
-    if 'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.618"' not in gate:
+    if 'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.619"' not in gate:
         raise AssertionError('CURRENT_VEX_GATE_PIN_MISMATCH')
-    if '"$vendor_pending_fixture" v1.6.618 >/dev/null' not in gate:
+    if '"$vendor_pending_fixture" v1.6.619 >/dev/null' not in gate:
         raise AssertionError('CURRENT_VENDOR_GATE_PIN_MISMATCH')
-    if json.loads(files[VEX]).get('@id') != 'https://github.com/PastureStack/server/security/openvex/v1.6.618':
+    if json.loads(files[VEX]).get('@id') != 'https://github.com/PastureStack/server/security/openvex/v1.6.619':
         raise AssertionError('CURRENT_VEX_RELEASE_MISMATCH')
-    if json.loads(files[VENDOR]).get('release') != 'v1.6.618':
+    if json.loads(files[VENDOR]).get('release') != 'v1.6.619':
         raise AssertionError('CURRENT_VENDOR_RELEASE_MISMATCH')
-    if 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.618 base=v1.6.460 engine=0.183.402 web_console=1.6.253 catalog_service=0.20.20 ' not in gate:
+    if 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.619 base=v1.6.460 engine=0.183.402 web_console=1.6.255 catalog_service=0.20.21 ' not in gate:
         raise AssertionError('CURRENT_SUMMARY_MISMATCH')
     verify_incremental_contract(files, gate)
     verify_load_balancer_contract(files, gate)
@@ -638,11 +638,11 @@ def previous_gate(gate=GATE):
         if stale(marker) != marker:
             replacements["'" + marker + "' "] = "'" + stale(marker) + "' "
     replacements.update({
-        'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.618"':
+        'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.619"':
             'and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.521"',
-        '"$vendor_pending_fixture" v1.6.618 >/dev/null':
+        '"$vendor_pending_fixture" v1.6.619 >/dev/null':
             '"$vendor_pending_fixture" v1.6.521 >/dev/null',
-        'SERVER_API_EXPLORER_PATCH_OK release=v1.6.618 base=v1.6.460 engine=0.183.402 web_console=1.6.253 catalog_service=0.20.20 ':
+        'SERVER_API_EXPLORER_PATCH_OK release=v1.6.619 base=v1.6.460 engine=0.183.402 web_console=1.6.255 catalog_service=0.20.21 ':
             'SERVER_API_EXPLORER_PATCH_OK release=v1.6.521 base=v1.6.460 engine=0.183.340 web_console=1.6.181 catalog_service=0.20.12 ',
     })
     for marker, stale_marker in replacements.items():
@@ -809,11 +809,11 @@ class Tests(unittest.TestCase):
 
     def test_official_curl_fixed_debs_are_pinned_outside_the_unchanged_snapshot(self):
         recipe, builder = FILES[DOCKER], FILES[BUILD]
-        version = '8.18.0-1ubuntu2.8'
+        version = '8.18.0-1ubuntu2.9'
         expected = {
-            'curl': '2c418a61d7165d0cde01d9cb05ae025cc41fc75ef6d3f095996bd045ba0945dc',
-            'libcurl3t64-gnutls': '8db913e1fa5a694ca6ba7b828bd18c5204e6853ac07fe7ed9c6e1f94e3444d8e',
-            'libcurl4t64': '7c0b37592f83a629cc22f0c98effa176da9edbd6d77b3f38184a9d0ddc5e0266',
+            'curl': 'e4b7e372b6c276decd03b2c355ce8793c6565df871f4200f99aee61fb5b4ce6c',
+            'libcurl3t64-gnutls': '769cfaf793ab8a6f8c01e12dd5cf77f085719bcfe74e66bbb23eb815ada59cbb',
+            'libcurl4t64': '6cdaee677c3c8f56c081ff5dec02130ac63925801c3db3a6ee18b2b47f3d5a43',
         }
         declared = engine_gate_markers(GATE, 'release_curl_official_deb_marker')
         normalized = recipe.replace('\\\n', ' ')
@@ -849,8 +849,8 @@ class Tests(unittest.TestCase):
         self.assertTrue(all(marker in recipe for marker in declared))
         for marker in declared:
             replacements = ['REMOVED_CURL_PIN']
-            if '8.18.0-1ubuntu2.8' in marker:
-                replacements.append(marker.replace('8.18.0-1ubuntu2.8', '8.18.0-1ubuntu2.7'))
+            if '8.18.0-1ubuntu2.9' in marker:
+                replacements.append(marker.replace('8.18.0-1ubuntu2.9', '8.18.0-1ubuntu2.7'))
             if 'ADD --checksum=sha256:' in marker:
                 replacements.append('ADD --checksum=sha256:' + '0' * 64)
             for replacement in replacements:
@@ -875,21 +875,21 @@ class Tests(unittest.TestCase):
 
     def test_official_dbi_security_update_is_isolated_and_hash_pinned(self):
         recipe, builder = FILES[DOCKER], FILES[BUILD]
-        # DBI .5 requires Perl >= .4. The same checked Perl installer must run
+        # DBI .6 requires Perl >= .5. The same checked Perl installer must run
         # before the ordinary package transaction; a later repair is too late.
         perl_install='sh /tmp/pasturestack-security-input/install-ubuntu-security-updates.sh /usr/share/pasturestack/security/ubuntu-perl-security.lock /tmp/pasturestack-runtime-security/perl-security-updates;'
         dbi_install='dpkg -i packages/*.deb;'
         self.assertEqual(recipe.count(perl_install),1)
         self.assertEqual(recipe.count(dbi_install),1)
         self.assertLess(recipe.index(perl_install),recipe.index(dbi_install))
-        digest = 'cb7ec6ccd000de34a320de9362d10f7e07bf4c1603a74a5c47153d2003ad8829'
-        url = 'https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.5_amd64.deb'
+        digest = 'cd8ee7dac0c0df786c34c9e9bf9c51cf555f13b079c1f1e60b4a953a6827ea32'
+        url = 'https://security.ubuntu.com/ubuntu/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.6_amd64.deb'
         self.assertIn('ADD --checksum=sha256:' + digest, recipe)
         self.assertIn(url, recipe)
-        self.assertEqual(recipe.count('ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5'), 2)
+        self.assertEqual(recipe.count('ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.6'), 2)
         self.assertNotIn('apt-get download "libdbi-perl=', recipe)
         self.assertIn('cp /tmp/libdbi-perl.deb "/out/packages/libdbi-perl_${LIBDBI_PERL_PACKAGE_VERSION}_amd64.deb"', recipe)
-        self.assertIn('PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5', builder)
+        self.assertIn('PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.6', builder)
         self.assertIn('ARG UBUNTU_RUNTIME_SECURITY_SNAPSHOT=20261002T000000Z', recipe)
         self.assertNotIn('1.647-1ubuntu0.26.04.3', recipe + builder + GATE)
         self.assertNotIn('1.647-1ubuntu0.26.04.4', recipe + builder + GATE)
@@ -937,41 +937,41 @@ class Tests(unittest.TestCase):
     [
         "AUTHENTICATION_SERVICE",
         "authentication_service",
-        "0.4.48",
-        "3f8f08a0ba387990b521095f694537f1f5059094",
-        "99e17b267ce3534d31e228438216faf41be84c790f34ac052809034ef3f090a8",
-        "57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35"
+        "0.4.49",
+        "e733c9fd56bb368fcaefca47e59c024868adbdb1",
+        "852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93",
+        "0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf"
     ],
     [
         "WEBSOCKET_PROXY",
         "websocket_proxy",
-        "0.23.20",
-        "7f7423b659bfd9e931922740418527ad144bacfe",
-        "1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735",
-        "19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f"
+        "0.23.21",
+        "76037d7a12335577140a75f0fbab387aebdfec28",
+        "b9e9f047974ea3e54fc6df5828570440f2c381ae551db3cc5723b52ce564448a",
+        "d004f097f171946c758b6108e1755aa8f0bd02bc4ad451ace9d7ed41a2af3dbb"
     ],
     [
         "WEBHOOK_AUTOMATION_SERVICE",
         "webhook_automation_service",
-        "0.10.7",
-        "f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7",
-        "54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f",
-        "5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256"
+        "0.10.8",
+        "111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3",
+        "ca23d6da4a2ffe72480c475a069d5b92baf738198feb7f9102fb203f31ad573c",
+        "824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed"
     ],
     [
         "COMPOSE_EXECUTOR",
         "compose_executor",
-        "0.14.47",
-        "e67eacd34020110a8b1ab635e24d17e34bcc47ca",
-        "874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797",
-        "41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140"
+        "0.14.48",
+        "1ebc884c674b13ac44c94ebeadd7f2d59c2b7383",
+        "e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f",
+        "fd201fc77275dd64bffcb41a7ce2c71c337eb38a21c2ddd3b86a052a6b3ac971"
     ],
     [
         "VSPHERE_CLI_BUNDLE",
         "vsphere_cli_bundle",
-        "0.55.5",
-        "2388ea4277ed63f6b05d0a8003cda7f662daa3d9",
-        "bc3fda8383746c4d9927eb0d91155df5ca43a689668f07bcc4621bf808bb9ec6",
+        "0.55.6",
+        "c62f5d53e9d6b870a595326d99a0a808a9f52872",
+        "a00764952a3ac4d707aba104673cb44b71f09b881e391473f260540e79785b1e",
         None
     ]
 ]
@@ -991,7 +991,7 @@ class Tests(unittest.TestCase):
                     # its producer and hashes are also bound in the build gate.
                     if not (upper == 'WEBSOCKET_PROXY' and field == 'VERSION'):
                         self.assertIn(build_marker, gate)
-            self.assertIn('ARG GOVC_BINARY_SHA256=7319102b997d19d3a1571b36485c52fd881a23338dfa0410546719b6d4719784', files[DOCKER])
+            self.assertIn('ARG GOVC_BINARY_SHA256=585ba65bbbabbb10c2d643a05ac0af3481f52d98e8db9fc5e38de7e8d2167289', files[DOCKER])
 
         check(FILES)
         for upper, lower, version, commit, archive, binary in coordinates:
@@ -1014,9 +1014,9 @@ class Tests(unittest.TestCase):
     def test_current_go_producers_do_not_rewrite_historical_base_go(self):
         codeql = (REPO / '.github/workflows/codeql.yml').read_text(encoding='utf-8')
         compiler = codeql.split('- name: Set up the production Go compiler', 1)[1].split('- name:', 1)[0]
-        self.assertIn("go-version: '1.27.4'", compiler)
+        self.assertIn("go-version: '1.27.5'", compiler)
         self.assertNotIn('1.27.2', compiler)
-        self.assertIn('test "$(go env GOVERSION)" = \'go1.27.4\'', codeql)
+        self.assertIn('test "$(go env GOVERSION)" = \'go1.27.5\'', codeql)
         verify_incremental_contract(FILES)
         historical = (
             'ARG GO_BUILDER_IMAGE=golang:1.27.0-bookworm@sha256:ded31c68586d2e49e760acc2e65a884b23d032e9bbbed0ae0c55abd3fcaf4452',
@@ -1030,7 +1030,7 @@ class Tests(unittest.TestCase):
         for name in (DOCKER, BUILD):
             with self.subTest(active=name):
                 with self.assertRaisesRegex(AssertionError, 'CURRENT_INCREMENTAL_SOURCE_CONTRACT_MISMATCH'):
-                    verify_incremental_contract(dict(FILES, **{name: FILES[name].replace('1.27.4', '1.27.3')}))
+                    verify_incremental_contract(dict(FILES, **{name: FILES[name].replace('1.27.5', '1.27.3')}))
 
     def test_incremental_formal_producer_pins_and_every_missing_gate_rejected(self):
         verify_incremental_contract(FILES)
@@ -1068,9 +1068,9 @@ class Tests(unittest.TestCase):
                     with self.assertRaisesRegex(AssertionError, 'CURRENT_(?:INCREMENTAL|RUNTIME)_.*(?:MISMATCH|BYPASS)'):
                         verify_incremental_contract(dict(FILES, **{DOCKER: FILES[DOCKER].replace(marker, replacement)}))
         for upper, version, digest, binary in (
-            ('HOST_PROVISIONER', '0.39.13', '08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972', '/usr/bin/host-provisioner.real'),
-            ('SECRET_DELIVERY_API', '0.3.5', '8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2', '/usr/bin/secret-delivery-api'),
-            ('USAGE_TELEMETRY_AGENT', '0.4.5', '48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca', '/usr/bin/usage-telemetry-agent'),
+            ('HOST_PROVISIONER', '0.39.14', '6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e', '/usr/bin/host-provisioner.real'),
+            ('SECRET_DELIVERY_API', '0.3.6', 'e589fc90ec66868a2b53cd71c8d031ab52e0c5e705e33d6e7135d96b790afffb', '/usr/bin/secret-delivery-api'),
+            ('USAGE_TELEMETRY_AGENT', '0.4.6', '5782b753e4dc7fccc7a3df9faa68535297a453970a128a66d3846d3d0bd6fa6b', '/usr/bin/usage-telemetry-agent'),
         ):
             self.assertIn(digest + '  ' + binary, FILES[BUILD])
             self.assertIn('PASTURESTACK_' + upper + '_VERSION="' + '$' + '{' + upper.lower() + '_version}"', FILES[BUILD])
@@ -1088,12 +1088,12 @@ class Tests(unittest.TestCase):
 
     def test_cni025_source_pins_typed_qualifier_and_final_env_override(self):
         cni = {
-            'VERSION': '0.2.6',
-            'PRODUCER_COMMIT': '05c69dba52ab770062e81a9b60b69408cbe58218',
-            'ARCHIVE_SHA256': 'a3a7592582c443f4f36b31c54a0a3c87d5961d664e3604b20acb97dec55725be',
-            'BINARY_SHA256': 'a0e8d6aaa44cfc0579878611a15ace3a939d52d709165b92fb4d45eed49a112c',
+            'VERSION': '0.2.9',
+            'PRODUCER_COMMIT': '62b427cada629e6414e65569e8a70f4e054dbaae',
+            'ARCHIVE_SHA256': 'c6e2ca47441c6704a5ffd5f3392826f6ab3a82e8867b20c7c68607da24563383',
+            'BINARY_SHA256': '3bec840f9a497eb0b74adbce38b0917b9dc152e2c97f5554ed1fd272e5a390a2',
             'STARTUP_SHA256': 'f22b41f18d1733c037babed4d2e0474efeedc6017a96849d4309dd864f5f86d1',
-            'PROVENANCE_SHA256': '272ea108e8d938c352cf47a4fa82e0dab3c81b6f3b181d0d12b71e1469f87edd',
+            'PROVENANCE_SHA256': '6327fb3f51884b79e419c695037da74082f33988ab10df62a7ef3cc123788279',
         }
         def exact_cni_sources(files):
             for suffix, value in cni.items():
@@ -1104,7 +1104,7 @@ class Tests(unittest.TestCase):
                 if lower + '=${' + upper + ':-' + value + '}\n' not in files[BUILD]:
                     raise ValueError('CNI025_EXACT_BUILD_PIN_REQUIRED')
             for marker in (
-                'COPY --from=release_artifacts /out/per-host-subnet.zip /usr/share/cattle/artifacts/per-host-subnet-${PER_HOST_SUBNET_VERSION}-windows-amd64.zip',
+                'COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/per-host-subnet.zip /usr/share/cattle/artifacts/per-host-subnet-${PER_HOST_SUBNET_VERSION}-windows-amd64.zip',
                 'ENV RC16_PER_HOST_SUBNET_VERSION=${PER_HOST_SUBNET_VERSION}',
                 'CATTLE_AGENT_PACKAGE_PER_HOST_SUBNET_URL=/usr/share/cattle/artifacts/per-host-subnet-%s-windows-amd64.zip',
                 '"${HOST_API_VERSION}" "${NODE_AGENT_VERSION}" "${PER_HOST_SUBNET_VERSION}"',
@@ -1125,21 +1125,21 @@ class Tests(unittest.TestCase):
 
     def test_current_host_node_coordinates_match_official_original_bytes(self):
         coordinates = {
-            'HOST_API_VERSION': '0.38.12',
-            'HOST_API_RELEASE_TAG': 'v0.38.12',
-            'HOST_API_COMMIT': '7283936664b1e1783547a8c80117e8db8e4c301c',
-            'HOST_API_PACKAGE_ID': '7283936664b1e1783547a8c80117e8db',
-            'HOST_API_ARCHIVE_SHA256': '4761c2a9f79f683e11b72c27ccf8416df3b96391cfd918145ea6085fb556044a',
-            'HOST_API_BINARY_SHA256': 'a9bd3018172a3a988b2202fdb330c47d6744d647403669e1ca74bc5cbbe27e68',
+            'HOST_API_VERSION': '0.38.13',
+            'HOST_API_RELEASE_TAG': 'v0.38.13',
+            'HOST_API_COMMIT': '1e455a0da96b5c75602826c3f73e44d2c40982c2',
+            'HOST_API_PACKAGE_ID': '1e455a0da96b5c75602826c3f73e44d2',
+            'HOST_API_ARCHIVE_SHA256': '792d73f54bd74892a5990b929432dd681d0621e63af69a93e859169c5453cc6d',
+            'HOST_API_BINARY_SHA256': '4ff61a317ba9b6be85e2d786f5d2702aedb50d3c93388734f7d74eba72d03a26',
             'HOST_API_APPLY_SHA256': '8a21f63099832afb571755011bbcf8d97710994a50c419b20700cbc31efced0f',
-            'NODE_AGENT_VERSION': '0.13.40',
-            'NODE_AGENT_COMMIT': '1dbc1de3f7e6e01cbd04ee6bc8f1fa9efc960775',
-            'NODE_AGENT_PACKAGE_ID': '1dbc1de3f7e6e01cbd04ee6bc8f1fa9e',
-            'NODE_AGENT_ARCHIVE_SHA256': 'f18a8039406fba7bdeba4c8b3fa9c1c7b5cf75b87476b6ca85baf5ef77598708',
-            'NODE_AGENT_BINARY_SHA256': '60568606462e3fd8e948fb798251d3bcedb86dbb4026b62f46809f4e958abc76',
+            'NODE_AGENT_VERSION': '0.13.41',
+            'NODE_AGENT_COMMIT': 'c6dc488d63e1e1a0416bbf48c7c15c7b933e4a72',
+            'NODE_AGENT_PACKAGE_ID': 'c6dc488d63e1e1a0416bbf48c7c15c7b',
+            'NODE_AGENT_ARCHIVE_SHA256': '8d90011048e8a4c989f6f2bf015cccf071d33f1f4fae92be6424105e0dc043c8',
+            'NODE_AGENT_BINARY_SHA256': 'b8b1d0fd144982fe6433a317316138987e160df5b4bfa8709f29b519fb38f11d',
             'NODE_AGENT_APPLY_SHA256': 'dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9',
-            'NODE_AGENT_WINDOWS_ARCHIVE_SHA256': '605b122679d12586fa37b40dcde44efc10c4e2c7d50c0dded444b76733b80faa',
-            'NODE_AGENT_WINDOWS_BINARY_SHA256': 'd7a7969992f807d0e1ab2601a8808697a06e58cb31a879630a30a27c333f71ff',
+            'NODE_AGENT_WINDOWS_ARCHIVE_SHA256': '05120f77d0df7e0699ce48802753023b6dd850ff0692f4e038ddfa5fd676532f',
+            'NODE_AGENT_WINDOWS_BINARY_SHA256': '780986461f85f1f6087ca704c0c722f5a11e242158300e9582abdcf3910fd53b',
             'NODE_AGENT_WINDOWS_STARTUP_SHA256': 'e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca',
         }
         repeated = {'HOST_API_VERSION', 'HOST_API_COMMIT', 'HOST_API_PACKAGE_ID',
@@ -1203,7 +1203,7 @@ class Tests(unittest.TestCase):
         source = (REPO / 'server/artifacts/verify-runtime-producer.sh').read_text(encoding='utf-8')
         for marker in (
             'echo "$binary_sha  $output/$type" | sha256sum -c -',
-            'test "$(printf \'%s\\n\' "$metadata" | awk \'NR==1 {print $2}\')" = go1.27.4',
+            'test "$(printf \'%s\\n\' "$metadata" | awk \'NR==1 {print $2}\')" = go1.27.5',
             "'CGO_ENABLED=0' 'GOOS=linux' 'GOARCH=amd64' 'GOAMD64=v1'",
             'test ! -s "$duplicates"',
             "if grep -Eq '^[lh]' \"$verbose\"; then",
@@ -1415,7 +1415,7 @@ class Tests(unittest.TestCase):
 
     def test_previous_server566_engine367_web206_component_pins_cannot_mix(self):
         previous = {
-            'v1.6.618': 'v1.6.566', '1.6.253': '1.6.206', '0.183.402': '0.183.367',
+            'v1.6.619': 'v1.6.566', '1.6.255': '1.6.206', '0.183.402': '0.183.367',
             ENGINE_SHA: '4435aec3508fafeb1b1d88f455b7cef815c026957820b9127a391728130aa86c',
             ENGINE_SOURCE: '7cdacb4aad8cfbee3db239bb602a6a047da31fcf',
             WEB_SHA: 'c385bd89cb9458650259a9fc46baa5a46e60dd6a67fd116a3ed13bcf372a2075',
@@ -1506,7 +1506,7 @@ class Tests(unittest.TestCase):
 
     def test_engine352_actual_war_producer_and_previous351_350_boundary(self):
         candidate = (REPO / 'server/build-component-candidate.sh').read_text(encoding='utf-8')
-        self.assertIn('export SERVER_RELEASE_TAG=${SERVER_RELEASE_TAG:-v1.6.618}', candidate)
+        self.assertIn('export SERVER_RELEASE_TAG=${SERVER_RELEASE_TAG:-v1.6.619}', candidate)
         self.assertIn('export ORCHESTRATION_ENGINE_RELEASE_TAG=${ORCHESTRATION_ENGINE_RELEASE_TAG:-v0.183.402}', candidate)
         for old in (
             {'0.183.402': '0.183.351',
@@ -1736,9 +1736,9 @@ class Tests(unittest.TestCase):
 
     def test_proxy_binary_readback_uses_the_verified_component_parameter(self):
         for field, value in (
-            ('COMMIT', '7f7423b659bfd9e931922740418527ad144bacfe'),
-            ('ARCHIVE_SHA256', '1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735'),
-            ('BINARY_SHA256', '19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f'),
+            ('COMMIT', '76037d7a12335577140a75f0fbab387aebdfec28'),
+            ('ARCHIVE_SHA256', 'b9e9f047974ea3e54fc6df5828570440f2c381ae551db3cc5723b52ce564448a'),
+            ('BINARY_SHA256', 'd004f097f171946c758b6108e1755aa8f0bd02bc4ad451ace9d7ed41a2af3dbb'),
         ):
             docker_marker = 'ARG WEBSOCKET_PROXY_' + field + '=' + value
             build_marker = 'websocket_proxy_' + field.lower() + '=${WEBSOCKET_PROXY_' + field + ':-' + value + '}'
@@ -1757,10 +1757,10 @@ class Tests(unittest.TestCase):
 
     def test_govc_fixed_dependency_and_binary_readback_use_formal_pins(self):
         for upper, lower, value in (
-            ('VSPHERE_CLI_BUNDLE_VERSION', 'vsphere_cli_bundle_version', '0.55.5'),
-            ('VSPHERE_CLI_BUNDLE_COMMIT', 'vsphere_cli_bundle_commit', '2388ea4277ed63f6b05d0a8003cda7f662daa3d9'),
-            ('VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256', 'vsphere_cli_bundle_archive_sha256', 'bc3fda8383746c4d9927eb0d91155df5ca43a689668f07bcc4621bf808bb9ec6'),
-            ('GOVC_BINARY_SHA256', 'govc_binary_sha256', '7319102b997d19d3a1571b36485c52fd881a23338dfa0410546719b6d4719784'),
+            ('VSPHERE_CLI_BUNDLE_VERSION', 'vsphere_cli_bundle_version', '0.55.6'),
+            ('VSPHERE_CLI_BUNDLE_COMMIT', 'vsphere_cli_bundle_commit', 'c62f5d53e9d6b870a595326d99a0a808a9f52872'),
+            ('VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256', 'vsphere_cli_bundle_archive_sha256', 'a00764952a3ac4d707aba104673cb44b71f09b881e391473f260540e79785b1e'),
+            ('GOVC_BINARY_SHA256', 'govc_binary_sha256', '585ba65bbbabbb10c2d643a05ac0af3481f52d98e8db9fc5e38de7e8d2167289'),
         ):
             docker_marker = 'ARG ' + upper + '=' + value
             build_marker = lower + '=${' + upper + ':-' + value + '}'
@@ -1790,13 +1790,33 @@ class Tests(unittest.TestCase):
         for marker in markers:
             self.assertIn(marker, readme)
 
+    def test_runtime_agent_archives_are_readable_without_root(self):
+        # Local build inputs may be 0600. Never inherit that mode in the runtime image.
+        packages = {
+            'host-api.tar.gz': 'host-api-${HOST_API_VERSION}.tar.gz',
+            'node-agent.tar.gz': 'node-agent-${NODE_AGENT_VERSION}.tar.gz',
+            'node-agent-windows.zip': 'node-agent-${NODE_AGENT_VERSION}-windows-amd64.zip',
+            'per-host-subnet.zip': 'per-host-subnet-${PER_HOST_SUBNET_VERSION}-windows-amd64.zip',
+            'machine-driver-bundle.tar.xz': 'machine-driver-bundle-${MACHINE_DRIVER_BUNDLE_VERSION}-linux-amd64.tar.xz',
+        }
+        expected = ['COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/'
+                    + src + ' /usr/share/cattle/artifacts/' + dst for src, dst in packages.items()]
+        recipe = FILES[DOCKER]
+        self.assertCountEqual(expected, [line for line in recipe.splitlines()
+                                         if line.startswith('COPY ') and ' /usr/share/cattle/artifacts/' in line])
+        check = recipe.split('setpriv --reuid=10001 --regid=10001 --clear-groups sh -ec ', 1)[1].split('; \\\n', 1)[0]
+        for marker in ('test -r "$f"', 'test ! -w "$f"', 'test ! -x "$f"'):
+            self.assertIn(marker, check)
+        for dst in packages.values():
+            self.assertIn('"' + dst + '"', check)
+
     def test_machine_actual_binary_package_and_retired_boundary_are_verified(self):
         for name, value in (
-            ('MACHINE_DRIVER_BUNDLE_VERSION', '0.16.8'),
-            ('MACHINE_DRIVER_BUNDLE_COMMIT', 'dd68f951a6c463c5592e2ec743acf62aad85f3c0'),
-            ('MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256', '7889717ae42aec9c924e1a8c5a8c09b6e8242465b517f859440b93767b73f178'),
-            ('MACHINE_DRIVER_BINARY_SHA256', '3d78d962b6aa7f4d5bc1b63a9db703710eed4084bd354b233d62528f49d41116'),
-            ('PACKET_DRIVER_BINARY_SHA256', '0f1bf952c603f05c18970ea46be3fc2481544d0f78015aa98339dee1bbbe8764'),
+            ('MACHINE_DRIVER_BUNDLE_VERSION', '0.16.9'),
+            ('MACHINE_DRIVER_BUNDLE_COMMIT', '868a6d51c65bb465661f534e553ce5f4fdc4146d'),
+            ('MACHINE_DRIVER_BUNDLE_ARCHIVE_SHA256', '883cab5bf34859657937d88864cf6bc89257f0b46f79cbc687b6fc6147827b57'),
+            ('MACHINE_DRIVER_BINARY_SHA256', 'cafc1dc2ff33c7f55ff4336bd34b4c650ed9789b86ad3b6798daf7ca4f7560aa'),
+            ('PACKET_DRIVER_BINARY_SHA256', '6a28c7ad30b14cd99760d452805b2dd70c8f5e9ba9660aa7c2e9c7d40b553e58'),
         ):
             self.assertEqual(2, FILES[DOCKER].count('ARG ' + name + '=' + value))
             self.assertIn(name.lower() + '=${' + name + ':-' + value + '}', FILES[BUILD])
@@ -1806,7 +1826,7 @@ class Tests(unittest.TestCase):
         self.assertIn("if grep -Eq '^[^-]' \"$verbose\"; then", helper)
         self.assertIn('PACKET_DRIVER_NEW_INSTALL_DEFAULT=false', helper)
         self.assertIn('preserve-for-rollback', helper)
-        self.assertIn('COPY --from=release_artifacts /out/machine-driver-bundle.tar.xz', FILES[DOCKER])
+        self.assertIn('COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/machine-driver-bundle.tar.xz', FILES[DOCKER])
         self.assertIn('ENV DEFAULT_CATTLE_SERVICE_PACKAGE_DOCKER_MACHINE_URL=', FILES[DOCKER])
         self.assertNotIn("printf 'export DEFAULT_CATTLE_SERVICE_PACKAGE_DOCKER_MACHINE_URL=", FILES[DOCKER])
         self.assertNotRegex(FILES[DOCKER], r'(?m)^ENV CATTLE_SERVICE_PACKAGE_DOCKER_MACHINE_URL=')
@@ -1814,7 +1834,7 @@ class Tests(unittest.TestCase):
     def test_current_readme_status_specific_prose_does_not_block_publication_transition(self):
         common = GATE.split('for current_readme_marker in ', 1)[1].split('; do', 1)[0]
         self.assertNotIn('candidate', common)
-        self.assertNotIn('v1.6.618', common)
+        self.assertNotIn('v1.6.619', common)
         self.assertIn("grep -Fqi 'keep all three named volumes' README.md", GATE)
         status = GATE.split('# The earlier install proof validates the actual candidate/published body and identities.\n', 1)[1]
         candidate, published = status.split('elif ', 1)
@@ -1823,7 +1843,7 @@ class Tests(unittest.TestCase):
         self.assertIn('This candidate is not yet available', candidate)
         self.assertIn('SERVER_CURRENT_PUBLISHED_README_MISSING', published)
         self.assertNotIn('candidate', published)
-        self.assertNotIn('v1.6.618', published)
+        self.assertNotIn('v1.6.619', published)
 
     def test_actual_package_gate_keeps_bootstrap_separate_from_current_runtime(self):
         block='for fixed_package_gate in '+GATE.split('for fixed_package_gate in ',1)[1].split('\ndone',1)[0]+'\ndone\n'

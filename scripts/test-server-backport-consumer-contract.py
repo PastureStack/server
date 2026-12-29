@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCKER = 'server/Dockerfile.web-compose-release'
 BUILD = 'server/build-api-explorer-patch-image.sh'
 PUBLISH = '.github/workflows/publish-current-server.yml'
-FILES = {name: (ROOT / name).read_text(encoding='utf-8') for name in (DOCKER, BUILD, PUBLISH)}
+CONSUMER = 'server/security/verify-server-backport-consumer.py'
+FILES = {name: (ROOT / name).read_text(encoding='utf-8') for name in (DOCKER, BUILD, PUBLISH, CONSUMER)}
 
 
 def require(value, message):
@@ -28,15 +29,17 @@ def verify(files):
                    '/bundle/provenance/pcre2/provenance.json', '/bundle/provenance/pcre2/pcre2.lock.json',
                    'sha256sum usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 usr/lib/x86_64-linux-gnu/libpcre2-posix.so.3']:
         require(marker in native, 'Missing producer-derived PCRE compatibility receipt: ' + marker)
-    for marker in ['ARG GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.7\n',
-                   'ARG GLIBC_RUNTIME_PACKAGE_VERSION=2.43-2ubuntu2.7',
+    for marker in ['ARG GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.9\n',
+                   'ARG GLIBC_RUNTIME_PACKAGE_VERSION=2.43-2ubuntu2.9',
                    'ENV PASTURESTACK_GLIBC_OFFICIAL_PACKAGE_VERSION=${GLIBC_PACKAGE_VERSION}',
                    'ENV PASTURESTACK_GLIBC_PACKAGE_VERSION=${GLIBC_RUNTIME_PACKAGE_VERSION}',
                    'ENV PASTURESTACK_GLIBC_CVE_2026_18374_FIX=official-ubuntu-package']:
         require(marker in docker, 'Official download/custom runtime version boundary changed')
-    require('PASTURESTACK_GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.7' in build,
+    require('PASTURESTACK_GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.9' in build,
             'Runtime readback still expects the original libc version')
     runtime_version = re.findall(r'^ARG GLIBC_RUNTIME_PACKAGE_VERSION=(\S+)$', docker, re.M)
+    require(re.findall(r"^GLIBC_VERSION = '([^']+)'$", files[CONSUMER], re.M) == runtime_version,
+            'Final rootfs verifier must use the pinned glibc version')
     libc_checks = re.findall(
         r'for (?:package|glibc_package) in libc6 libc-bin libc-gconv-modules-extra; do\n(.*?)\n    done',
         build, re.S)
@@ -136,11 +139,18 @@ class ServerBackportContract(unittest.TestCase):
                 'ENV PASTURESTACK_GLIBC_PACKAGE_VERSION=${GLIBC_RUNTIME_PACKAGE_VERSION}',
                 'ENV PASTURESTACK_GLIBC_PACKAGE_VERSION=${GLIBC_PACKAGE_VERSION}')}))
 
+    def test_stale_rootfs_verifier_is_rejected(self):
+        stale = FILES[CONSUMER].replace('2.43-2ubuntu2.9', '2.43-2ubuntu2.8')
+        self.assertNotEqual(stale, FILES[CONSUMER])
+        with self.assertRaisesRegex(AssertionError, 'rootfs verifier'):
+            verify(dict(FILES, **{CONSUMER: stale}))
+
     def test_each_post_build_libc_oracle_mismatch_is_rejected(self):
         for variable in ['package', 'glibc_package']:
             pattern = rf'(for {variable} in libc6 libc-bin libc-gconv-modules-extra; do\n.*?\n    done)'
             broken = re.sub(pattern, lambda match: match[0].replace(
-                '2.43-2ubuntu2.7', '2.43-2ubuntu2.4'), FILES[BUILD], count=1, flags=re.S)
+                '2.43-2ubuntu2.9', '2.43-2ubuntu2.4'), FILES[BUILD], count=1, flags=re.S)
+            self.assertNotEqual(broken, FILES[BUILD])
             with self.subTest(variable=variable), self.assertRaises(AssertionError):
                 verify(dict(FILES, **{BUILD: broken}))
 

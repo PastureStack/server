@@ -536,7 +536,7 @@ require_marker "$release_dockerfile" \
     SERVER_INCREMENTAL_RELEASE_BASE_MISSING
 for web_sbom_release_marker in \
     'COPY --chmod=0755 artifacts/verify-web-console-sbom.py /usr/local/bin/verify-web-console-sbom' \
-    'ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.253-runtime.cdx.json' \
+    'ARG WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT=web-console-1.6.255-runtime.cdx.json' \
     '"${WEB_CONSOLE_RUNTIME_SBOM_ARTIFACT}" "${WEB_CONSOLE_RUNTIME_SBOM_SHA256}" "${web_sbom}";' \
     '--lock-sha256 "${WEB_CONSOLE_LOCK_SHA256}" --archive "${web_archive}"' \
     '--webmcp-ceiling enabled;' \
@@ -574,7 +574,7 @@ python3 scripts/test-web-console-sbom.py
 python3 server/security/test_web_console_sbom_scan.py
 
 require_marker "$release_dockerfile" \
-    'ARG SERVER_RELEASE_TAG=v1.6.618' \
+    'ARG SERVER_RELEASE_TAG=v1.6.619' \
     SERVER_INCREMENTAL_RELEASE_DEFAULT_MISSING
 require_marker "$release_dockerfile" \
     'org.opencontainers.image.version="${SERVER_RELEASE_TAG}"' \
@@ -593,7 +593,7 @@ require_marker "$build_script" 'PASTURESTACK_CLI_RELEASE_BASE_URL=https://github
 require_marker "$release_dockerfile" 'ENV CATTLE_RANCHER_CLI_VERSION=v0.6.21' SERVER_CLI_VERSION_DEFAULT_MISSING
 require_marker "$build_script" 'CATTLE_RANCHER_CLI_VERSION=v0.6.21' SERVER_CLI_VERSION_RUNTIME_READBACK_MISSING
 require_marker "$release_dockerfile" \
-    'COPY --from=release_artifacts /out/host-api.tar.gz /usr/share/cattle/artifacts/host-api-${HOST_API_VERSION}.tar.gz' \
+    'COPY --from=release_artifacts --chown=0:0 --chmod=0644 /out/host-api.tar.gz /usr/share/cattle/artifacts/host-api-${HOST_API_VERSION}.tar.gz' \
     SERVER_HOST_API_SHA256_PACKAGE_MISSING
 require_marker "$release_dockerfile" \
     'repair-host-api-sha256' \
@@ -602,28 +602,28 @@ require_marker "$publish_workflow" \
     'bash source/scripts/check-server-host-api-package.sh' \
     SERVER_HOST_API_RELEASE_CHECK_MISSING
 for release_host_marker in \
-    'ARG HOST_API_VERSION=0.38.12' \
+    'ARG HOST_API_VERSION=0.38.13' \
     'ARG HOST_API_PACKAGE_MODE=producer' \
     'ARG HOST_API_RELEASE_BASE_URL=https://github.com/PastureStack/host-api/releases/download' \
-    'ARG HOST_API_RELEASE_TAG=v0.38.12' \
-    'ARG HOST_API_COMMIT=7283936664b1e1783547a8c80117e8db8e4c301c' \
-    'ARG HOST_API_PACKAGE_ID=7283936664b1e1783547a8c80117e8db' \
-    'ARG HOST_API_ARCHIVE_SHA256=4761c2a9f79f683e11b72c27ccf8416df3b96391cfd918145ea6085fb556044a' \
-    'ARG HOST_API_BINARY_SHA256=a9bd3018172a3a988b2202fdb330c47d6744d647403669e1ca74bc5cbbe27e68' \
+    'ARG HOST_API_RELEASE_TAG=v0.38.13' \
+    'ARG HOST_API_COMMIT=1e455a0da96b5c75602826c3f73e44d2c40982c2' \
+    'ARG HOST_API_PACKAGE_ID=1e455a0da96b5c75602826c3f73e44d2' \
+    'ARG HOST_API_ARCHIVE_SHA256=792d73f54bd74892a5990b929432dd681d0621e63af69a93e859169c5453cc6d' \
+    'ARG HOST_API_BINARY_SHA256=4ff61a317ba9b6be85e2d786f5d2702aedb50d3c93388734f7d74eba72d03a26' \
     'ARG HOST_API_APPLY_SHA256=8a21f63099832afb571755011bbcf8d97710994a50c419b20700cbc31efced0f' \
     'verify-host-api-package /out/host-api.tar.gz'; do
     require_marker "$release_dockerfile" "$release_host_marker" \
         SERVER_HOST_API_PRODUCER_IDENTITY_MISSING
 done
 for release_node_marker in \
-    'ARG NODE_AGENT_VERSION=0.13.40' \
-    'ARG NODE_AGENT_COMMIT=1dbc1de3f7e6e01cbd04ee6bc8f1fa9efc960775' \
-    'ARG NODE_AGENT_PACKAGE_ID=1dbc1de3f7e6e01cbd04ee6bc8f1fa9e' \
-    'ARG NODE_AGENT_ARCHIVE_SHA256=f18a8039406fba7bdeba4c8b3fa9c1c7b5cf75b87476b6ca85baf5ef77598708' \
-    'ARG NODE_AGENT_BINARY_SHA256=60568606462e3fd8e948fb798251d3bcedb86dbb4026b62f46809f4e958abc76' \
+    'ARG NODE_AGENT_VERSION=0.13.41' \
+    'ARG NODE_AGENT_COMMIT=c6dc488d63e1e1a0416bbf48c7c15c7b933e4a72' \
+    'ARG NODE_AGENT_PACKAGE_ID=c6dc488d63e1e1a0416bbf48c7c15c7b' \
+    'ARG NODE_AGENT_ARCHIVE_SHA256=8d90011048e8a4c989f6f2bf015cccf071d33f1f4fae92be6424105e0dc043c8' \
+    'ARG NODE_AGENT_BINARY_SHA256=b8b1d0fd144982fe6433a317316138987e160df5b4bfa8709f29b519fb38f11d' \
     'ARG NODE_AGENT_APPLY_SHA256=dd8cb342518a43e7468cc121db5c4e44b16731f2620b77ea0fd03c02c03766a9' \
-    'ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=605b122679d12586fa37b40dcde44efc10c4e2c7d50c0dded444b76733b80faa' \
-    'ARG NODE_AGENT_WINDOWS_BINARY_SHA256=d7a7969992f807d0e1ab2601a8808697a06e58cb31a879630a30a27c333f71ff' \
+    'ARG NODE_AGENT_WINDOWS_ARCHIVE_SHA256=05120f77d0df7e0699ce48802753023b6dd850ff0692f4e038ddfa5fd676532f' \
+    'ARG NODE_AGENT_WINDOWS_BINARY_SHA256=780986461f85f1f6087ca704c0c722f5a11e242158300e9582abdcf3910fd53b' \
     'ARG NODE_AGENT_WINDOWS_STARTUP_SHA256=e1e84e1c5125db2b8f0c1a83ada8294556cb2390de969398a2436d9481378fca'; do
     require_marker "$release_dockerfile" "$release_node_marker" \
         SERVER_NODE_AGENT_PRODUCER_IDENTITY_MISSING
@@ -632,22 +632,22 @@ require_marker "$publish_workflow" \
     'bash source/server/artifacts/verify-host-api-package.sh' \
     SERVER_HOST_API_PRODUCER_RELEASE_CHECK_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_RELEASE_TAG=1.6.253' \
+    'ARG WEB_CONSOLE_RELEASE_TAG=1.6.255' \
     SERVER_INCREMENTAL_WEB_CONSOLE_VERSION_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.253.tar.gz' \
+    'ARG WEB_CONSOLE_ARTIFACT=web-console-1.6.255.tar.gz' \
     SERVER_INCREMENTAL_WEB_CONSOLE_ARTIFACT_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_ARTIFACT_SHA256=6b26313941a2e174403123a475f736d80884e22598f63df7b57001fc9bc9b432' \
+    'ARG WEB_CONSOLE_ARTIFACT_SHA256=c49c3a8dcb5eda83d14f5aabc2d2ee2f97f0c24c885f08ff2b7c005e022c7cb0' \
     SERVER_INCREMENTAL_WEB_CONSOLE_HASH_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_COMMIT=10855b789dddfe74201376b77ec4feec38c77f1d' \
+    'ARG WEB_CONSOLE_COMMIT=0351220e7194aba0a5dfade5eea573e890d0a5e3' \
     SERVER_INCREMENTAL_WEB_CONSOLE_COMMIT_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_LOCK_SHA256=f61997f36a5b37562c19ddc5a0b817fe0983823a81c2b0b7a7d3a1380fa3d5c1' \
+    'ARG WEB_CONSOLE_LOCK_SHA256=6eb03b09dada719fe50c14d5eac78d244877b2cda83b3c167e93caa16323e976' \
     SERVER_INCREMENTAL_WEB_CONSOLE_LOCK_HASH_MISSING
 require_marker "$release_dockerfile" \
-    'ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=5c908fb8f2fc1fa5e25c2fedba6613e54a4e1d7428d75b971f76a512c9c7a41a' \
+    'ARG WEB_CONSOLE_RUNTIME_SBOM_SHA256=51318596e78018df4082cc7162e6c88b38f21845ec1b52de2879d69d610ccf62' \
     SERVER_INCREMENTAL_WEB_CONSOLE_SBOM_HASH_MISSING
 require_marker "$release_dockerfile" \
     "grep -aF 'hostsPage.permissionDenied'" \
@@ -656,52 +656,52 @@ require_marker "$release_dockerfile" \
     '"hostsPage.permissionDenied":"您沒有權限在此環境中新增主機。"' \
     SERVER_INCREMENTAL_WEB_CONSOLE_ZH_TW_PERMISSION_MESSAGE_MISSING
 require_marker "$build_script" \
-    'web_console_commit=${WEB_CONSOLE_COMMIT:-10855b789dddfe74201376b77ec4feec38c77f1d}' \
+    'web_console_commit=${WEB_CONSOLE_COMMIT:-0351220e7194aba0a5dfade5eea573e890d0a5e3}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_COMMIT_MISSING
 require_marker "$build_script" \
-    'web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.253}' \
+    'web_console_release_tag=${WEB_CONSOLE_RELEASE_TAG:-1.6.255}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_VERSION_MISSING
 require_marker "$build_script" \
-    'web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.253.tar.gz}' \
+    'web_console_artifact=${WEB_CONSOLE_ARTIFACT:-web-console-1.6.255.tar.gz}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_ARTIFACT_MISSING
 require_marker "$build_script" \
-    'web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-6b26313941a2e174403123a475f736d80884e22598f63df7b57001fc9bc9b432}' \
+    'web_console_artifact_sha256=${WEB_CONSOLE_ARTIFACT_SHA256:-c49c3a8dcb5eda83d14f5aabc2d2ee2f97f0c24c885f08ff2b7c005e022c7cb0}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_HASH_MISSING
 require_marker "$build_script" \
-    'web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-f61997f36a5b37562c19ddc5a0b817fe0983823a81c2b0b7a7d3a1380fa3d5c1}' \
+    'web_console_lock_sha256=${WEB_CONSOLE_LOCK_SHA256:-6eb03b09dada719fe50c14d5eac78d244877b2cda83b3c167e93caa16323e976}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_LOCK_HASH_MISSING
 require_marker "$build_script" \
-    'web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-5c908fb8f2fc1fa5e25c2fedba6613e54a4e1d7428d75b971f76a512c9c7a41a}' \
+    'web_console_runtime_sbom_sha256=${WEB_CONSOLE_RUNTIME_SBOM_SHA256:-51318596e78018df4082cc7162e6c88b38f21845ec1b52de2879d69d610ccf62}' \
     SERVER_INCREMENTAL_WEB_CONSOLE_BUILD_SBOM_HASH_MISSING
 require_marker "$release_dockerfile" \
-    'ARG CATALOG_SERVICE_VERSION=0.20.20' \
+    'ARG CATALOG_SERVICE_VERSION=0.20.21' \
     SERVER_INCREMENTAL_CATALOG_VERSION_MISSING
 require_marker "$build_script" \
-    'catalog_service_version=${CATALOG_SERVICE_VERSION:-0.20.20}' \
+    'catalog_service_version=${CATALOG_SERVICE_VERSION:-0.20.21}' \
     SERVER_INCREMENTAL_CATALOG_BUILD_VERSION_MISSING
 require_marker "$release_dockerfile" \
-    'ARG CATALOG_SERVICE_COMMIT=bced4b96b0c6a0fe7d3db044f5c30a5b33d01172' \
+    'ARG CATALOG_SERVICE_COMMIT=a3ac73437e8260f25f0bb0bcf39d213eb5161c22' \
     SERVER_INCREMENTAL_CATALOG_COMMIT_MISSING
 require_marker "$build_script" \
-    'catalog_service_commit=${CATALOG_SERVICE_COMMIT:-bced4b96b0c6a0fe7d3db044f5c30a5b33d01172}' \
+    'catalog_service_commit=${CATALOG_SERVICE_COMMIT:-a3ac73437e8260f25f0bb0bcf39d213eb5161c22}' \
     SERVER_INCREMENTAL_CATALOG_BUILD_COMMIT_MISSING
 require_marker "$release_dockerfile" \
-    'ARG CATALOG_SERVICE_ARCHIVE_SHA256=6bce527300205aeb0d589b67f4b38e037be3bdb8e6da5ea04f7357d287eedf6d' \
+    'ARG CATALOG_SERVICE_ARCHIVE_SHA256=dbc2a9a0dfc3ee5f44bd7b0abb7c61a8b921d128f97d1bf1507b53d66db2e798' \
     SERVER_INCREMENTAL_CATALOG_ARCHIVE_SHA256_MISSING
 require_marker "$build_script" \
-    'catalog_service_archive_sha256=${CATALOG_SERVICE_ARCHIVE_SHA256:-6bce527300205aeb0d589b67f4b38e037be3bdb8e6da5ea04f7357d287eedf6d}' \
+    'catalog_service_archive_sha256=${CATALOG_SERVICE_ARCHIVE_SHA256:-dbc2a9a0dfc3ee5f44bd7b0abb7c61a8b921d128f97d1bf1507b53d66db2e798}' \
     SERVER_INCREMENTAL_CATALOG_BUILD_ARCHIVE_SHA256_MISSING
 require_marker "$release_dockerfile" \
-    'ARG CATALOG_SERVICE_BINARY_SHA256=acf89922925f62ce2ae9333636568f50c7fa6a2dee8b843e68dd8be43d8342b4' \
+    'ARG CATALOG_SERVICE_BINARY_SHA256=10200ff3e3cc8f9bbe12d35c423f2dab00da224b0b17301799279bfa050b02c7' \
     SERVER_INCREMENTAL_CATALOG_BINARY_SHA256_MISSING
 require_marker "$build_script" \
-    'catalog_service_binary_sha256=${CATALOG_SERVICE_BINARY_SHA256:-acf89922925f62ce2ae9333636568f50c7fa6a2dee8b843e68dd8be43d8342b4}' \
+    'catalog_service_binary_sha256=${CATALOG_SERVICE_BINARY_SHA256:-10200ff3e3cc8f9bbe12d35c423f2dab00da224b0b17301799279bfa050b02c7}' \
     SERVER_INCREMENTAL_CATALOG_BUILD_BINARY_SHA256_MISSING
 require_marker "$release_dockerfile" \
-    'ARG CATALOG_SERVICE_SQLITE_BINARY_SHA256=c7e6c53d2382d7955edaf8b77869d6df3aa9e7cab2b7bf7646080791b3169e16' \
+    'ARG CATALOG_SERVICE_SQLITE_BINARY_SHA256=f6248612a57afb067e5458a23c51a6b38d7dca589c93811051ec37558061036d' \
     SERVER_INCREMENTAL_CATALOG_SQLITE_BINARY_SHA256_MISSING
 require_marker "$build_script" \
-    'catalog_service_sqlite_binary_sha256=${CATALOG_SERVICE_SQLITE_BINARY_SHA256:-c7e6c53d2382d7955edaf8b77869d6df3aa9e7cab2b7bf7646080791b3169e16}' \
+    'catalog_service_sqlite_binary_sha256=${CATALOG_SERVICE_SQLITE_BINARY_SHA256:-f6248612a57afb067e5458a23c51a6b38d7dca589c93811051ec37558061036d}' \
     SERVER_INCREMENTAL_CATALOG_BUILD_SQLITE_BINARY_SHA256_MISSING
 require_marker "$release_dockerfile" \
     'ARG CATALOG_SERVICE_LICENSE_SHA256=0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594' \
@@ -741,40 +741,40 @@ done
 
 # Active incremental producer/toolchain contracts are distinct from the historical base patch below.
 for incremental_producer_marker in \
-    'ARG HOST_PROVISIONER_VERSION=0.39.13' \
-    'ARG HOST_PROVISIONER_COMMIT=90ff25ab0b9b258f190ecc83726a12cfb60cbd18' \
-    'ARG HOST_PROVISIONER_ARCHIVE_SHA256=3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b' \
-    'ARG HOST_PROVISIONER_BINARY_SHA256=08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972' \
-    'ARG SECRET_DELIVERY_API_VERSION=0.3.5' \
-    'ARG SECRET_DELIVERY_API_COMMIT=b97466fd1cfc11253ca8e095a5016a2d44513f6d' \
-    'ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492' \
-    'ARG SECRET_DELIVERY_API_BINARY_SHA256=8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2' \
-    'ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.5' \
-    'ARG USAGE_TELEMETRY_AGENT_COMMIT=88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0' \
-    'ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9' \
-    'ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca' \
-    'ARG COMPOSE_EXECUTOR_COMMIT=e67eacd34020110a8b1ab635e24d17e34bcc47ca' \
-    'ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797'; do
+    'ARG HOST_PROVISIONER_VERSION=0.39.14' \
+    'ARG HOST_PROVISIONER_COMMIT=e170268295bf53631de7feb87ec4580c24ef0b82' \
+    'ARG HOST_PROVISIONER_ARCHIVE_SHA256=aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe' \
+    'ARG HOST_PROVISIONER_BINARY_SHA256=6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e' \
+    'ARG SECRET_DELIVERY_API_VERSION=0.3.6' \
+    'ARG SECRET_DELIVERY_API_COMMIT=43686c681f9e7b5403b01330ba132d88c58fa0c4' \
+    'ARG SECRET_DELIVERY_API_ARCHIVE_SHA256=f3373abaad74c1c59bee854120fef7f7d9c7f29e26763f836cbd19942897ab08' \
+    'ARG SECRET_DELIVERY_API_BINARY_SHA256=e589fc90ec66868a2b53cd71c8d031ab52e0c5e705e33d6e7135d96b790afffb' \
+    'ARG USAGE_TELEMETRY_AGENT_VERSION=0.4.6' \
+    'ARG USAGE_TELEMETRY_AGENT_COMMIT=b9f97a20283c57f59c3fdbd51c7020ab8d08159a' \
+    'ARG USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256=920d9e4f58c663d0bbb64cf87e44e254b4b36b29003bc5eb50255b9a17383f74' \
+    'ARG USAGE_TELEMETRY_AGENT_BINARY_SHA256=5782b753e4dc7fccc7a3df9faa68535297a453970a128a66d3846d3d0bd6fa6b' \
+    'ARG COMPOSE_EXECUTOR_COMMIT=1ebc884c674b13ac44c94ebeadd7f2d59c2b7383' \
+    'ARG COMPOSE_EXECUTOR_ARCHIVE_SHA256=e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f'; do
     require_marker "$release_dockerfile" "$incremental_producer_marker" \
         SERVER_INCREMENTAL_RUNTIME_PRODUCER_PIN_MISSING
 done
 for incremental_producer_build_marker in \
-    'host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.13}' \
-    'host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-90ff25ab0b9b258f190ecc83726a12cfb60cbd18}' \
-    'host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-3714d045f0a3e4b9d6f3f8143d47802bd01799bd43b786cdc97adde10d45dd4b}' \
-    'host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-08781731cedc2b3a33cebf1a1f551e8b31f1dc57be386d90de6837b59b0fc972}' \
-    'secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.5}' \
-    'secret_delivery_api_commit=${SECRET_DELIVERY_API_COMMIT:-b97466fd1cfc11253ca8e095a5016a2d44513f6d}' \
-    'secret_delivery_api_archive_sha256=${SECRET_DELIVERY_API_ARCHIVE_SHA256:-9fdc7c1cc135047b86b20fc12bf17fe994f22856527158379e36eebb4a291492}' \
-    'secret_delivery_api_binary_sha256=${SECRET_DELIVERY_API_BINARY_SHA256:-8733f1c3c10f4998ea01724f3586fd45ce013a843620e954c0fc3a950ee212b2}' \
-    'usage_telemetry_agent_version=${USAGE_TELEMETRY_AGENT_VERSION:-0.4.5}' \
-    'usage_telemetry_agent_commit=${USAGE_TELEMETRY_AGENT_COMMIT:-88dd6c690e4e6af43b06ded4ee9b548cb3fd2ab0}' \
-    'usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-c330191944777ec8f68e812cc3aab2f78daf59d0519ed748dc4f4cbff0425da9}' \
-    'usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-48e22a6654c058cef7126dfa7c39da4c98a92bb939d37f09536d992f507f92ca}' \
-    'compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.47}' \
-    'compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-e67eacd34020110a8b1ab635e24d17e34bcc47ca}' \
-    'compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-874af05829bb6cc90bb429360bcb09d06d4c27cb6f3dc5d111e9fead45eae797}' \
-    'compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140}'; do
+    'host_provisioner_version=${HOST_PROVISIONER_VERSION:-0.39.14}' \
+    'host_provisioner_commit=${HOST_PROVISIONER_COMMIT:-e170268295bf53631de7feb87ec4580c24ef0b82}' \
+    'host_provisioner_archive_sha256=${HOST_PROVISIONER_ARCHIVE_SHA256:-aae212c6c5dcffc9032e21721deedcba1b12c47b41c4a044dd7189279f292cfe}' \
+    'host_provisioner_binary_sha256=${HOST_PROVISIONER_BINARY_SHA256:-6debb6989351e32747fd02fcf71813dc08c670b991b045e4682479714685dd9e}' \
+    'secret_delivery_api_version=${SECRET_DELIVERY_API_VERSION:-0.3.6}' \
+    'secret_delivery_api_commit=${SECRET_DELIVERY_API_COMMIT:-43686c681f9e7b5403b01330ba132d88c58fa0c4}' \
+    'secret_delivery_api_archive_sha256=${SECRET_DELIVERY_API_ARCHIVE_SHA256:-f3373abaad74c1c59bee854120fef7f7d9c7f29e26763f836cbd19942897ab08}' \
+    'secret_delivery_api_binary_sha256=${SECRET_DELIVERY_API_BINARY_SHA256:-e589fc90ec66868a2b53cd71c8d031ab52e0c5e705e33d6e7135d96b790afffb}' \
+    'usage_telemetry_agent_version=${USAGE_TELEMETRY_AGENT_VERSION:-0.4.6}' \
+    'usage_telemetry_agent_commit=${USAGE_TELEMETRY_AGENT_COMMIT:-b9f97a20283c57f59c3fdbd51c7020ab8d08159a}' \
+    'usage_telemetry_agent_archive_sha256=${USAGE_TELEMETRY_AGENT_ARCHIVE_SHA256:-920d9e4f58c663d0bbb64cf87e44e254b4b36b29003bc5eb50255b9a17383f74}' \
+    'usage_telemetry_agent_binary_sha256=${USAGE_TELEMETRY_AGENT_BINARY_SHA256:-5782b753e4dc7fccc7a3df9faa68535297a453970a128a66d3846d3d0bd6fa6b}' \
+    'compose_executor_version=${COMPOSE_EXECUTOR_VERSION:-0.14.48}' \
+    'compose_executor_commit=${COMPOSE_EXECUTOR_COMMIT:-1ebc884c674b13ac44c94ebeadd7f2d59c2b7383}' \
+    'compose_executor_archive_sha256=${COMPOSE_EXECUTOR_ARCHIVE_SHA256:-e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f}' \
+    'compose_executor_binary_sha256=${COMPOSE_EXECUTOR_BINARY_SHA256:-fd201fc77275dd64bffcb41a7ce2c71c337eb38a21c2ddd3b86a052a6b3ac971}'; do
     require_marker "$build_script" "$incremental_producer_build_marker" \
         SERVER_INCREMENTAL_RUNTIME_PRODUCER_BUILD_PIN_MISSING
 done
@@ -799,31 +799,31 @@ for incremental_producer_runtime_marker in \
     '/usr/bin/usage-telemetry-agent --version | grep -F "usage-telemetry-agent ${USAGE_TELEMETRY_AGENT_VERSION} (" >/dev/null;' \
     'test "$(readlink -f /usr/bin/telemetry)" = /usr/bin/usage-telemetry-agent;' \
     'test ! -e "${license_dir}/${component}";' \
-    'grep -Fx '"'"'Go compiler: 1.27.4'"'"' "${license_dir}/SERVER-PRODUCER-SOURCES.txt" >/dev/null;' \
+    'grep -Fx '"'"'Go compiler: 1.27.5'"'"' "${license_dir}/SERVER-PRODUCER-SOURCES.txt" >/dev/null;' \
     'test -s "${license_dir}/${component}-${suffix}";' \
     'test -s /usr/share/licenses/pasturestack/usage-telemetry-agent/usage-telemetry-agent-PRIVACY.md;'; do
     require_marker "$release_dockerfile" "$incremental_producer_runtime_marker" \
         SERVER_INCREMENTAL_RUNTIME_PRODUCER_GUARD_MISSING
 done
 for incremental_go_marker in \
-    'ARG ARTIFACT_HELPER_IMAGE=golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea' \
-    'test "$(go version | awk '"'"'{print $3}'"'"')" = go1.27.4;' \
-    'test "$(go version -m /out/pasturestack-console-broker | awk '"'"'NR==1 {print $2}'"'"')" = go1.27.4;' \
-    'ENV PASTURESTACK_RUNTIME_GO_VERSION=1.27.4' \
-    'ENV PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.4' \
+    'ARG ARTIFACT_HELPER_IMAGE=golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e' \
+    'test "$(go version | awk '"'"'{print $3}'"'"')" = go1.27.5;' \
+    'test "$(go version -m /out/pasturestack-console-broker | awk '"'"'NR==1 {print $2}'"'"')" = go1.27.5;' \
+    'ENV PASTURESTACK_RUNTIME_GO_VERSION=1.27.5' \
+    'ENV PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.5' \
     'ARG ENGINE_READONLY_SCHEMA_SHA256=7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233' \
     'ARG ENGINE_RESTRICTED_SCHEMA_SHA256=f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51'; do
     require_marker "$release_dockerfile" "$incremental_go_marker" \
         SERVER_INCREMENTAL_GO_OR_FROZEN_SCHEMA_MISSING
 done
 for incremental_go_build_marker in \
-    'PASTURESTACK_RUNTIME_GO_VERSION=1.27.4' \
-    'PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.4' \
+    'PASTURESTACK_RUNTIME_GO_VERSION=1.27.5' \
+    'PASTURESTACK_CONSOLE_BROKER_GO_VERSION=1.27.5' \
     'test -x /usr/bin/pasturestack-console-broker' \
-    'grep -aF "go1.27.4" /usr/bin/pasturestack-console-broker >/dev/null' \
-    'console_broker_go=1.27.4' \
-    'grep -aF "go1.27.4" "${binary}" >/dev/null' \
-    'runtime_go=1.27.4' \
+    'grep -aF "go1.27.5" /usr/bin/pasturestack-console-broker >/dev/null' \
+    'console_broker_go=1.27.5' \
+    'grep -aF "go1.27.5" "${binary}" >/dev/null' \
+    'runtime_go=1.27.5' \
     'engine_readonly_schema_sha256=${ENGINE_READONLY_SCHEMA_SHA256:-7f274219e8dd9c6d750a408a6edec1448b564f4b16ba2204c425c5b45cec2233}' \
     'engine_restricted_schema_sha256=${ENGINE_RESTRICTED_SCHEMA_SHA256:-f854ba99260f29e324ab7446a8592996946038920ac9bcf17689d98d1ebc5e51}'; do
     require_marker "$build_script" "$incremental_go_build_marker" \
@@ -958,10 +958,10 @@ if grep -Eq 'dacf7353a1e72e933ac883c3e4c5521e12bb9017706475a7d94f2803c5b5b216|23
     exit 1
 fi
 for release_proxy_marker in \
-    'ARG WEBSOCKET_PROXY_VERSION=0.23.20' \
-    'ARG WEBSOCKET_PROXY_COMMIT=7f7423b659bfd9e931922740418527ad144bacfe' \
-    'ARG WEBSOCKET_PROXY_ARCHIVE_SHA256=1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735' \
-    'ARG WEBSOCKET_PROXY_BINARY_SHA256=19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f' \
+    'ARG WEBSOCKET_PROXY_VERSION=0.23.21' \
+    'ARG WEBSOCKET_PROXY_COMMIT=76037d7a12335577140a75f0fbab387aebdfec28' \
+    'ARG WEBSOCKET_PROXY_ARCHIVE_SHA256=b9e9f047974ea3e54fc6df5828570440f2c381ae551db3cc5723b52ce564448a' \
+    'ARG WEBSOCKET_PROXY_BINARY_SHA256=d004f097f171946c758b6108e1755aa8f0bd02bc4ad451ace9d7ed41a2af3dbb' \
     'tar --no-same-owner --no-same-permissions -xJf "${websocket_archive}"' \
     'install -m 0755 /out/websocket-proxy/websocket-proxy /out/runtime-bin/websocket-proxy.real;' \
     '/usr/bin/websocket-proxy.real --help 2>&1 | grep -F -- '\''-platform-public-origin'\'''; do
@@ -969,19 +969,19 @@ for release_proxy_marker in \
         SERVER_INCREMENTAL_WEBSOCKET_PROXY_REPLACEMENT_MISSING
 done
 for release_proxy_build_marker in \
-    'websocket_proxy_commit=${WEBSOCKET_PROXY_COMMIT:-7f7423b659bfd9e931922740418527ad144bacfe}' \
-    'websocket_proxy_archive_sha256=${WEBSOCKET_PROXY_ARCHIVE_SHA256:-1ee6a475e72c1c38c0fd6cb84b43601a1645ff3039f5419c7426a3cf18fe7735}' \
-    'websocket_proxy_binary_sha256=${WEBSOCKET_PROXY_BINARY_SHA256:-19668f923235c6eca14999c091f8b0b362d0bd071ded707825f7da66d4caf51f}' \
+    'websocket_proxy_commit=${WEBSOCKET_PROXY_COMMIT:-76037d7a12335577140a75f0fbab387aebdfec28}' \
+    'websocket_proxy_archive_sha256=${WEBSOCKET_PROXY_ARCHIVE_SHA256:-b9e9f047974ea3e54fc6df5828570440f2c381ae551db3cc5723b52ce564448a}' \
+    'websocket_proxy_binary_sha256=${WEBSOCKET_PROXY_BINARY_SHA256:-d004f097f171946c758b6108e1755aa8f0bd02bc4ad451ace9d7ed41a2af3dbb}' \
     'PASTURESTACK_WEBSOCKET_PROXY_BINARY_SHA256="${websocket_proxy_binary_sha256}"' \
     'echo "${PASTURESTACK_WEBSOCKET_PROXY_BINARY_SHA256}  /usr/bin/websocket-proxy.real" | sha256sum -c -'; do
     require_marker "$build_script" "$release_proxy_build_marker" \
         SERVER_INCREMENTAL_WEBSOCKET_PROXY_RUNTIME_IDENTITY_MISSING
 done
 for release_webhook_marker in \
-    'ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.7' \
-    'ARG WEBHOOK_AUTOMATION_SERVICE_COMMIT=f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7' \
-    'ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f' \
-    'ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256' \
+    'ARG WEBHOOK_AUTOMATION_SERVICE_VERSION=0.10.8' \
+    'ARG WEBHOOK_AUTOMATION_SERVICE_COMMIT=111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3' \
+    'ARG WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=ca23d6da4a2ffe72480c475a069d5b92baf738198feb7f9102fb203f31ad573c' \
+    'ARG WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256=824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed' \
     'LC_ALL=C sort "${webhook_listing}" | cmp "${webhook_expected}" -' \
     'tar --no-same-owner --no-same-permissions -xJf "${webhook_archive}"' \
     'install -m 0755 /out/webhook-automation-service/webhook-automation-service /out/runtime-bin/webhook-automation-service;' \
@@ -990,21 +990,21 @@ for release_webhook_marker in \
         SERVER_INCREMENTAL_WEBHOOK_REPLACEMENT_MISSING
 done
 for release_webhook_build_marker in \
-    'webhook_automation_service_version=${WEBHOOK_AUTOMATION_SERVICE_VERSION:-0.10.7}' \
-    'webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-f765dd2bafd3a9a18eea8dd78c1a09b113cf2ce7}' \
-    'webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-54206c96f8641779163f57e0edd2f7d6c136d643b8ebf492ab9b1896522f741f}' \
-    'webhook_automation_service_binary_sha256=${WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256:-5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256}' \
+    'webhook_automation_service_version=${WEBHOOK_AUTOMATION_SERVICE_VERSION:-0.10.8}' \
+    'webhook_automation_service_commit=${WEBHOOK_AUTOMATION_SERVICE_COMMIT:-111d2eda2aae8d3c4498e9ecb37bd3178f5d44e3}' \
+    'webhook_automation_service_archive_sha256=${WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256:-ca23d6da4a2ffe72480c475a069d5b92baf738198feb7f9102fb203f31ad573c}' \
+    'webhook_automation_service_binary_sha256=${WEBHOOK_AUTOMATION_SERVICE_BINARY_SHA256:-824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed}' \
     'WEBHOOK_AUTOMATION_SERVICE_ARCHIVE_SHA256=${webhook_automation_service_archive_sha256}' \
-    '5857ec67c19f781aedf41a0774beba5dfe2f5e9bae47262122ca5146614af256  /usr/bin/webhook-automation-service' \
+    '824c1dd4d5dd62fae3b343e7031697627f365da58c16054f9386dbd7c2c14eed  /usr/bin/webhook-automation-service' \
     'PASTURESTACK_WEBHOOK_AUTOMATION_SERVICE_VERSION="${webhook_automation_service_version}"'; do
     require_marker "$build_script" "$release_webhook_build_marker" \
         SERVER_INCREMENTAL_WEBHOOK_BUILD_GATE_MISSING
 done
 require_marker "$release_dockerfile" \
-    'ARG COMPOSE_EXECUTOR_VERSION=0.14.47' \
+    'ARG COMPOSE_EXECUTOR_VERSION=0.14.48' \
     SERVER_INCREMENTAL_COMPOSE_VERSION_MISSING
 require_marker "$release_dockerfile" \
-    'ARG COMPOSE_EXECUTOR_BINARY_SHA256=41708b1171a00aa34bcde62dc5df6a0dd34b44d3807e76c52991cdd13bb4f140' \
+    'ARG COMPOSE_EXECUTOR_BINARY_SHA256=fd201fc77275dd64bffcb41a7ce2c71c337eb38a21c2ddd3b86a052a6b3ac971' \
     SERVER_INCREMENTAL_COMPOSE_HASH_MISSING
 require_marker "$release_dockerfile" \
     'tar --no-same-owner --no-same-permissions -xzf "${web_archive}"' \
@@ -1142,10 +1142,10 @@ require_marker "$build_script" \
     '--file server/Dockerfile.web-compose-release' \
     SERVER_INCREMENTAL_RELEASE_BUILD_PATH_MISSING
 require_marker "$build_script" \
-    'image=${IMAGE:-pasturestack-validation/server:v1.6.618}' \
+    'image=${IMAGE:-pasturestack-validation/server:v1.6.619}' \
     SERVER_INCREMENTAL_RELEASE_BUILD_VERSION_MISSING
 require_marker "$build_script" \
-    'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.618}' \
+    'server_release_tag=${SERVER_RELEASE_TAG:-v1.6.619}' \
     SERVER_INCREMENTAL_RELEASE_BUILD_DEFAULT_MISSING
 require_marker "$build_script" \
     'CATTLE_RANCHER_SERVER_VERSION="${server_release_tag}"' \
@@ -1213,10 +1213,10 @@ if grep -Eq '9ce9358d91ff002c0b64a8c1efd037b26f43ccbe11508a1446760f3baffcb564|60
 fi
 for release_auth_marker in \
     'ARG AUTHENTICATION_SERVICE_RELEASE_BASE_URL=https://github.com/PastureStack/authentication-service/releases/download' \
-    'ARG AUTHENTICATION_SERVICE_VERSION=0.4.48' \
-    'ARG AUTHENTICATION_SERVICE_COMMIT=3f8f08a0ba387990b521095f694537f1f5059094' \
-    'ARG AUTHENTICATION_SERVICE_ARCHIVE_SHA256=99e17b267ce3534d31e228438216faf41be84c790f34ac052809034ef3f090a8' \
-    'ARG AUTHENTICATION_SERVICE_BINARY_SHA256=57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35' \
+    'ARG AUTHENTICATION_SERVICE_VERSION=0.4.49' \
+    'ARG AUTHENTICATION_SERVICE_COMMIT=e733c9fd56bb368fcaefca47e59c024868adbdb1' \
+    'ARG AUTHENTICATION_SERVICE_ARCHIVE_SHA256=852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93' \
+    'ARG AUTHENTICATION_SERVICE_BINARY_SHA256=0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf' \
     'Authentication Service archive may not contain links' \
     'install -m 0755 /out/authentication-service/authentication-service /out/runtime-bin/authentication-service.real;' \
     'ENV PASTURESTACK_AUTHENTICATION_SERVICE_COMMIT=${AUTHENTICATION_SERVICE_COMMIT}' \
@@ -1225,14 +1225,14 @@ for release_auth_marker in \
         SERVER_INCREMENTAL_AUTHENTICATION_SERVICE_REPLACEMENT_MISSING
 done
 for release_auth_build_marker in \
-    'authentication_service_version=${AUTHENTICATION_SERVICE_VERSION:-0.4.48}' \
-    'authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-3f8f08a0ba387990b521095f694537f1f5059094}' \
-    'authentication_service_archive_sha256=${AUTHENTICATION_SERVICE_ARCHIVE_SHA256:-99e17b267ce3534d31e228438216faf41be84c790f34ac052809034ef3f090a8}' \
-    'authentication_service_binary_sha256=${AUTHENTICATION_SERVICE_BINARY_SHA256:-57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35}' \
+    'authentication_service_version=${AUTHENTICATION_SERVICE_VERSION:-0.4.49}' \
+    'authentication_service_commit=${AUTHENTICATION_SERVICE_COMMIT:-e733c9fd56bb368fcaefca47e59c024868adbdb1}' \
+    'authentication_service_archive_sha256=${AUTHENTICATION_SERVICE_ARCHIVE_SHA256:-852f94a02bfc841a8ff25fd93900ce85ae7bda4050c75eaff9824b2ab3c42f93}' \
+    'authentication_service_binary_sha256=${AUTHENTICATION_SERVICE_BINARY_SHA256:-0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf}' \
     '--build-arg "AUTHENTICATION_SERVICE_VERSION=${authentication_service_version}"' \
     'PASTURESTACK_AUTHENTICATION_SERVICE_COMMIT="${authentication_service_commit}"' \
-    '57dc1a3e3ca7eb63cebd9141ecb2d2b1b37b0bc1cfca14aa973e76f1331a0e35  /usr/bin/authentication-service.real' \
-    '/usr/bin/authentication-service.real --version | grep -F "0.4.48"'; do
+    '0c6576960a4e5189f1cc3cefde9b5f68fd346b26d904738ac8b6a548a9146eaf  /usr/bin/authentication-service.real' \
+    '/usr/bin/authentication-service.real --version | grep -F "0.4.49"'; do
     require_marker "$build_script" "$release_auth_build_marker" \
         SERVER_INCREMENTAL_AUTHENTICATION_SERVICE_BUILD_GATE_MISSING
 done
@@ -1271,10 +1271,10 @@ if grep -Fq -- 'test "${new_web_root}" != "${old_web_root}"' "$release_dockerfil
 fi
 
 for release_vsphere_marker in \
-    'ARG VSPHERE_CLI_BUNDLE_VERSION=0.55.5' \
-    'ARG VSPHERE_CLI_BUNDLE_COMMIT=2388ea4277ed63f6b05d0a8003cda7f662daa3d9' \
-    'ARG VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256=bc3fda8383746c4d9927eb0d91155df5ca43a689668f07bcc4621bf808bb9ec6' \
-    'ARG GOVC_BINARY_SHA256=7319102b997d19d3a1571b36485c52fd881a23338dfa0410546719b6d4719784' \
+    'ARG VSPHERE_CLI_BUNDLE_VERSION=0.55.6' \
+    'ARG VSPHERE_CLI_BUNDLE_COMMIT=c62f5d53e9d6b870a595326d99a0a808a9f52872' \
+    'ARG VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256=a00764952a3ac4d707aba104673cb44b71f09b881e391473f260540e79785b1e' \
+    'ARG GOVC_BINARY_SHA256=585ba65bbbabbb10c2d643a05ac0af3481f52d98e8db9fc5e38de7e8d2167289' \
     'install -m 0755 /out/vsphere-cli-bundle/govc /out/runtime-bin/govc;' \
     'ENV PASTURESTACK_VSPHERE_CLI_BUNDLE_VERSION=${VSPHERE_CLI_BUNDLE_VERSION}' \
     'ENV PASTURESTACK_GOVC_BINARY_SHA256=${GOVC_BINARY_SHA256}'; do
@@ -1282,10 +1282,10 @@ for release_vsphere_marker in \
         SERVER_INCREMENTAL_VSPHERE_REPLACEMENT_MISSING
 done
 for release_vsphere_build_marker in \
-    'vsphere_cli_bundle_version=${VSPHERE_CLI_BUNDLE_VERSION:-0.55.5}' \
-    'vsphere_cli_bundle_commit=${VSPHERE_CLI_BUNDLE_COMMIT:-2388ea4277ed63f6b05d0a8003cda7f662daa3d9}' \
-    'vsphere_cli_bundle_archive_sha256=${VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256:-bc3fda8383746c4d9927eb0d91155df5ca43a689668f07bcc4621bf808bb9ec6}' \
-    'govc_binary_sha256=${GOVC_BINARY_SHA256:-7319102b997d19d3a1571b36485c52fd881a23338dfa0410546719b6d4719784}' \
+    'vsphere_cli_bundle_version=${VSPHERE_CLI_BUNDLE_VERSION:-0.55.6}' \
+    'vsphere_cli_bundle_commit=${VSPHERE_CLI_BUNDLE_COMMIT:-c62f5d53e9d6b870a595326d99a0a808a9f52872}' \
+    'vsphere_cli_bundle_archive_sha256=${VSPHERE_CLI_BUNDLE_ARCHIVE_SHA256:-a00764952a3ac4d707aba104673cb44b71f09b881e391473f260540e79785b1e}' \
+    'govc_binary_sha256=${GOVC_BINARY_SHA256:-585ba65bbbabbb10c2d643a05ac0af3481f52d98e8db9fc5e38de7e8d2167289}' \
     'echo "${PASTURESTACK_GOVC_BINARY_SHA256}  /usr/bin/govc" | sha256sum -c -' \
     'test "$(/usr/bin/govc version)" = "govc ${PASTURESTACK_VSPHERE_CLI_BUNDLE_VERSION}"' \
     'grep -Fx "Security dependency: golang.org/x/text v0.41.0"'; do
@@ -1704,10 +1704,10 @@ fi
 if grep -Eq $'^## Current source candidate\r?$' README.md; then
     for candidate_readme_marker in \
         '<a id="current-release"></a>' \
-        'Server `v1.6.618` is a prepared source candidate, not a published image.' \
+        'Server `v1.6.619` is a prepared source candidate, not a published image.' \
         'run them only after its official release' \
         'This candidate is not yet available' \
-        'ghcr.io/pasturestack/server:v1.6.618'; do
+        'ghcr.io/pasturestack/server:v1.6.619'; do
         require_marker README.md "$candidate_readme_marker" \
             SERVER_CURRENT_CANDIDATE_README_MISSING
     done
@@ -1875,7 +1875,7 @@ fi
 for release_curl_security_marker in \
     'FROM ${UBUNTU_SECURITY_IMAGE} AS runtime_security_packages' \
     'ARG UBUNTU_RUNTIME_SECURITY_SNAPSHOT=20261002T000000Z' \
-    'ARG CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.8' \
+    'ARG CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.9' \
     'ARG OPENSSL_PACKAGE_VERSION=3.5.5-1ubuntu3.8' \
     'ARG UBUNTU_CURRENT_SECURITY_SNAPSHOT=20261203T200000Z' \
     'PASTURESTACK_SECURITY_SNAPSHOT=${UBUNTU_CURRENT_SECURITY_SNAPSHOT}' \
@@ -1922,20 +1922,20 @@ require_marker "$release_dockerfile" '/tmp/pasturestack-runtime-security/supplem
 python3 scripts/test-offline-ubuntu-security-updates.py
 
 for release_curl_official_deb_marker in \
-    'ADD --checksum=sha256:2c418a61d7165d0cde01d9cb05ae025cc41fc75ef6d3f095996bd045ba0945dc' \
-    'https://security.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.8_amd64.deb' \
-    'ADD --checksum=sha256:8db913e1fa5a694ca6ba7b828bd18c5204e6853ac07fe7ed9c6e1f94e3444d8e' \
-    'https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3t64-gnutls_8.18.0-1ubuntu2.8_amd64.deb' \
-    'ADD --checksum=sha256:7c0b37592f83a629cc22f0c98effa176da9edbd6d77b3f38184a9d0ddc5e0266' \
-    'https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4t64_8.18.0-1ubuntu2.8_amd64.deb' \
+    'ADD --checksum=sha256:e4b7e372b6c276decd03b2c355ce8793c6565df871f4200f99aee61fb5b4ce6c' \
+    'https://security.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9_amd64.deb' \
+    'ADD --checksum=sha256:769cfaf793ab8a6f8c01e12dd5cf77f085719bcfe74e66bbb23eb815ada59cbb' \
+    'https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3t64-gnutls_8.18.0-1ubuntu2.9_amd64.deb' \
+    'ADD --checksum=sha256:6cdaee677c3c8f56c081ff5dec02130ac63925801c3db3a6ee18b2b47f3d5a43' \
+    'https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4t64_8.18.0-1ubuntu2.9_amd64.deb' \
     'cp "/tmp/${package}.deb" "/out/packages/${package}_${CURL_PACKAGE_VERSION}_amd64.deb"'; do
     require_marker "$release_dockerfile" "$release_curl_official_deb_marker" \
         SERVER_CURL_OFFICIAL_FIXED_DEB_PIN_MISSING
 done
 for release_libdbi_security_marker in \
-    'ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5' \
-    'ADD --checksum=sha256:cb7ec6ccd000de34a320de9362d10f7e07bf4c1603a74a5c47153d2003ad8829' \
-    'https://snapshot.ubuntu.com/ubuntu/20261203T200000Z/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.5_amd64.deb' \
+    'ARG LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.6' \
+    'ADD --checksum=sha256:cd8ee7dac0c0df786c34c9e9bf9c51cf555f13b079c1f1e60b4a953a6827ea32' \
+    'https://security.ubuntu.com/ubuntu/pool/main/libd/libdbi-perl/libdbi-perl_1.647-1ubuntu0.26.04.6_amd64.deb' \
     'cp /tmp/libdbi-perl.deb "/out/packages/libdbi-perl_${LIBDBI_PERL_PACKAGE_VERSION}_amd64.deb"' \
     'dpkg-deb --extract "${package_file}" /tmp/libdbi-perl-runtime' \
     'usr/lib/x86_64-linux-gnu/perl5/5.40/DBI.pm' \
@@ -1947,7 +1947,7 @@ for release_libdbi_security_marker in \
         SERVER_LIBDBI_PERL_OFFICIAL_SECURITY_REFRESH_MISSING
 done
 for runtime_libdbi_security_marker in \
-    'PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.5' \
+    'PASTURESTACK_LIBDBI_PERL_PACKAGE_VERSION=1.647-1ubuntu0.26.04.6' \
     'sha256sum -c /usr/share/pasturestack/security/libdbi-perl-runtime.sha256' \
     'test "$(wc -l < /usr/share/pasturestack/security/libdbi-perl-runtime.sha256)" -eq 2' \
     'Unexpected DBI runtime version'; do
@@ -2014,13 +2014,13 @@ require_marker "$build_script" \
     'PASTURESTACK_CURL_SECURITY_SNAPSHOT=20261002T000000Z' \
     SERVER_CURL_IMAGE_SNAPSHOT_GATE_MISSING
 require_marker "$build_script" \
-    'PASTURESTACK_CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.8' \
+    'PASTURESTACK_CURL_PACKAGE_VERSION=8.18.0-1ubuntu2.9' \
     SERVER_CURL_IMAGE_VERSION_GATE_MISSING
 require_marker "$build_script" \
-    'PASTURESTACK_GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.8' \
+    'PASTURESTACK_GLIBC_PACKAGE_VERSION=2.43-2ubuntu2.9' \
     SERVER_GLIBC_IMAGE_VERSION_GATE_MISSING
 require_marker "$build_script" \
-    'PASTURESTACK_PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.5' \
+    'PASTURESTACK_PERL_PACKAGE_VERSION=5.40.1-7ubuntu0.7' \
     SERVER_PERL_IMAGE_VERSION_GATE_MISSING
 for runtime_reachability_marker in \
     '/usr/share/cattle/cattle.sh' \
@@ -2288,7 +2288,7 @@ require_marker "$dockerfile" \
     'licenses/inherited-vendor/LICENSE-async-0.9.0' \
     SERVER_API_EXPLORER_PATCH_LEGAL_GATE_MISSING
 require_marker "$build_script" \
-    'runtime_go=1.27.4' \
+    'runtime_go=1.27.5' \
     SERVER_RUNTIME_GO_GATE_MISSING
 require_marker "$build_script" \
     'orchestration_updated=1' \
@@ -2343,17 +2343,17 @@ done
 jq -e '
   ["CVE-2026-107928","CVE-2026-107929","CVE-2026-86409","CVE-2026-86410","CVE-2026-86412","CVE-2026-86414","CVE-2026-87862","CVE-2026-87863","CVE-2026-87864","CVE-2026-87865","CVE-2026-92386","CVE-2026-92387","CVE-2026-92388","CVE-2026-92389","CVE-2026-92390","CVE-2026-92391","CVE-2026-92392","CVE-2026-94266"] as $curl_fixed_cves
   |   .["@context"] == "https://openvex.dev/ns/v0.2.0"
-  and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.618"
+  and .["@id"] == "https://github.com/PastureStack/server/security/openvex/v1.6.619"
   and (.statements | length) == 59
   and ([.statements[] | select(.vulnerability.name == "CVE-2026-82560")] | length) == 1
   and any(.statements[];
       .vulnerability.name == "CVE-2026-82560" and .status == "fixed"
       and (has("justification") | not)
       and ([.products[]."@id"] | sort) == [
-          "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04",
-          "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04",
-          "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.5?arch=all&distro=ubuntu-26.04",
-          "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.5?arch=amd64&distro=ubuntu-26.04"
+          "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.7?arch=amd64&distro=ubuntu-26.04",
+          "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.7?arch=amd64&distro=ubuntu-26.04",
+          "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.7?arch=all&distro=ubuntu-26.04",
+          "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.7?arch=amd64&distro=ubuntu-26.04"
       ])
   and ([.statements[] | .vulnerability.name as $cve | .products[] | [$cve, ."@id"]]
        | length == (unique | length))
@@ -2382,14 +2382,14 @@ jq -e '
   and all(.statements[] | select(.vulnerability.name as $cve | $curl_fixed_cves | index($cve));
           .status == "fixed"
           and (.vulnerability.name as $cve | .impact_statement | contains($cve))
-          and ([.products[]."@id"] | sort) == ["pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.8?arch=amd64&distro=ubuntu-26.04","pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.8?arch=amd64&distro=ubuntu-26.04","pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.8?arch=amd64&distro=ubuntu-26.04"]
+          and ([.products[]."@id"] | sort) == ["pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=amd64&distro=ubuntu-26.04","pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=amd64&distro=ubuntu-26.04","pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=amd64&distro=ubuntu-26.04"]
           and (.impact_statement | contains("https://ubuntu.com/security/notices/USN-8927-1")
-               and contains("8.18.0-1ubuntu2.8")
+               and contains("8.18.0-1ubuntu2.9")
                and contains("debian/patches/")
                and contains("https://github.com/curl/curl/commit/")
-               and contains("2c418a61d7165d0cde01d9cb05ae025cc41fc75ef6d3f095996bd045ba0945dc")
-               and contains("8db913e1fa5a694ca6ba7b828bd18c5204e6853ac07fe7ed9c6e1f94e3444d8e")
-               and contains("7c0b37592f83a629cc22f0c98effa176da9edbd6d77b3f38184a9d0ddc5e0266")))
+               and contains("e4b7e372b6c276decd03b2c355ce8793c6565df871f4200f99aee61fb5b4ce6c")
+               and contains("769cfaf793ab8a6f8c01e12dd5cf77f085719bcfe74e66bbb23eb815ada59cbb")
+               and contains("6cdaee677c3c8f56c081ff5dec02130ac63925801c3db3a6ee18b2b47f3d5a43")))
 
   and all(.statements[] | select(.vulnerability.name == "CVE-2026-109518");
           .status == "fixed" and (has("justification") | not)
@@ -2416,7 +2416,7 @@ jq -r '
   | @tsv
 ' "$runtime_vendor_pending" | LC_ALL=C sort -u >"$vendor_pending_fixture"
 bash "$vendor_pending_validator" "$runtime_vendor_pending" \
-    "$vendor_pending_fixture" v1.6.618 >/dev/null
+    "$vendor_pending_fixture" v1.6.619 >/dev/null
 bash scripts/test-vendor-pending-findings.sh >/dev/null
 rm -f "$vendor_pending_fixture"
 trap - EXIT
@@ -2507,9 +2507,9 @@ done
 
 for native_asset_marker in \
     'ARG ORCHESTRATION_ENGINE_ASSET_API_URL=https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/830732138' \
-    'ARG COMPOSE_EXECUTOR_ASSET_API_URL=https://api.github.com/repos/PastureStack/compose-cli/releases/assets/805738586' \
-    'ARG WEB_CONSOLE_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/870701255' \
-    'ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://api.github.com/repos/PastureStack/web-console/releases/assets/870701224'; do
+    'ARG COMPOSE_EXECUTOR_ASSET_API_URL=https://github.com/PastureStack/compose-cli/releases/download/v0.14.48/compose-executor-0.14.48-linux-amd64.gz' \
+    'ARG WEB_CONSOLE_ASSET_API_URL=https://github.com/PastureStack/web-console/releases/download/1.6.255/web-console-1.6.255.tar.gz' \
+    'ARG WEB_CONSOLE_SBOM_ASSET_API_URL=https://github.com/PastureStack/web-console/releases/download/1.6.255/web-console-1.6.255-runtime.cdx.json'; do
     require_marker "$release_dockerfile" "$native_asset_marker" SERVER_OFFICIAL_ASSET_API_COORDINATE_MISSING
 done
 require_marker server/artifacts/fetch-server-component.sh "--header 'Accept: application/octet-stream' --header 'Range: bytes=0-'" SERVER_OFFICIAL_ASSET_API_HEADERS_MISSING
@@ -2520,4 +2520,4 @@ require_marker server/artifacts/fetch-server-component.sh 'Component response mu
 # Execute the shared archive verifier controls before starting an image build.
 python3 -B "$repo_root/scripts/test-engine-archive-contract.py"
 
-printf 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.618 base=v1.6.460 engine=0.183.402 web_console=1.6.253 catalog_service=0.20.20 webhook_automation_service=0.10.7 authentication_service=0.4.48 curl=8.18.0-1ubuntu2.8 freemarker=2.3.35 artifact_scan=required vendor_pending=exact-set role_matrix=qa-required locale_layout=qa-required\n'
+printf 'SERVER_API_EXPLORER_PATCH_OK release=v1.6.619 base=v1.6.460 engine=0.183.402 web_console=1.6.255 catalog_service=0.20.21 webhook_automation_service=0.10.8 authentication_service=0.4.49 curl=8.18.0-1ubuntu2.9 freemarker=2.3.35 artifact_scan=required vendor_pending=exact-set role_matrix=qa-required locale_layout=qa-required\n'

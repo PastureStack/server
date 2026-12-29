@@ -1,0 +1,17 @@
+{
+  "artifact": {
+    "binarySha256": "fd201fc77275dd64bffcb41a7ce2c71c337eb38a21c2ddd3b86a052a6b3ac971",
+    "compiler": "go1.27.5",
+    "releaseGzipSha256": "e9816db1e209ecf125756436d6c56db9728598c6eed8f6e42958821e6a03862f",
+    "releaseVersion": "0.14.48",
+    "reproducibleArchive": true,
+    "source": "1ebc884c674b13ac44c94ebeadd7f2d59c2b7383"
+  },
+  "candidateOnly": true,
+  "evidence": {
+    "inputSha256": "d567520085ee83d533e65095d8b1e554111ca619e5bca70afdb48dd562dcbc56",
+    "tree": "65fd8eb4b04de696ed29dcc5a1df9a176c4eca8d"
+  },
+  "format": "pasturestack-reviewed-compose-release-v1",
+  "newVexExceptionsAdded": 0
+}

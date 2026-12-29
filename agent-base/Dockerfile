@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1.7
 FROM ghcr.io/pasturestack/ubuntu-security-backports:v0.1.1@sha256:45d6b507b63a18459ae5cf76afd4d9731f8ef43b9c40e4c3dbb01899e1752b19 AS ubuntu_security_backports
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS docker_cli
+FROM golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS docker_cli
 ADD --checksum=sha256:36d502ba53623c50c51fe44f916aeff4c4051b1132aabde2e8982895d0361651 https://codeload.github.com/docker/cli/tar.gz/5457199aa57c45e990c59c89cab5f02b817238d7 /tmp/docker-cli.tgz
 WORKDIR /build
 RUN set -eux; \
-    test "$(go env GOVERSION)" = go1.27.4; \
+    test "$(go env GOVERSION)" = go1.27.5; \
     tar -xzf /tmp/docker-cli.tgz --strip-components=1; \
     cp vendor.mod go.mod; \
     cp vendor.sum go.sum; \
@@ -25,7 +25,7 @@ RUN set -eux; \
         -ldflags '-X github.com/docker/cli/cli/version.GitCommit=5457199 -X github.com/docker/cli/cli/version.Version=29.9.3 -linkmode external -extldflags=-static' \
         -o /out/docker ./cmd/docker; \
     go version -m /out/docker > /out/docker-go-version.txt; \
-    grep -F 'go1.27.4' /out/docker-go-version.txt; \
+    grep -F 'go1.27.5' /out/docker-go-version.txt; \
     awk '$1=="dep" && $2=="golang.org/x/net" && $3=="v0.62.0" { found=1 } END { exit !found }' /out/docker-go-version.txt; \
     awk '$1=="dep" && $2 ~ /^go[.]opentelemetry[.]io[/]otel($|[/])/ { if ($3!="v1.47.0" || NF!=4) exit 1; if ($2=="go.opentelemetry.io/otel/sdk") sdk=1; if ($2=="go.opentelemetry.io/otel/trace") trace=1 } END { if (!sdk || !trace) exit 1 }' /out/docker-go-version.txt; \
     sha256sum /out/docker | cut -d' ' -f1 > /out/docker.sha256
